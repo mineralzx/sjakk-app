@@ -2,5 +2,1086 @@
   "id": "taktikk",
   "title": "Taktikk",
   "description": "Trekkene som vinner brikker.",
-  "lessons": []
+  "lessons": [
+    {
+      "id": "gaffel",
+      "title": "Gaffel",
+      "summary": "Angrip to ting med ett trekk.",
+      "level": 600,
+      "theme": "fork",
+      "intro": [
+        {
+          "text": "I en gaffel angriper én brikke to mål samtidig. Her kan springeren på d5 hoppe til c7.",
+          "fen": "r3k3/pp3ppp/8/3N4/8/8/PP3PPP/3R2K1 w - - 0 1",
+          "marked": ["e8", "a8"],
+          "arrows": ["d5c7"]
+        },
+        {
+          "text": "Nå sjakker springeren kongen og angriper tårnet på a8. Kongen må flytte, og så slår springeren tårnet.",
+          "fen": "r3k3/ppN2ppp/8/8/8/8/PP3PPP/3R2K1 b - - 1 1",
+          "marked": ["e8", "a8"],
+          "arrows": ["c7e8", "c7a8"]
+        },
+        {
+          "text": "Alle brikker kan lage gafler. Her angriper bonden på e5 både løperen på d6 og springeren på f6. Svart rekker bare å redde den ene.",
+          "fen": "4k3/pp3ppp/3b1n2/4P3/3P4/8/PP3PPP/6K1 b - - 0 1",
+          "marked": ["d6", "f6"],
+          "arrows": ["e5d6", "e5f6"]
+        },
+        {
+          "text": "Let etter brikker uten forsvar. Løperen på b4 er alene, så Da4+ angriper både kongen og løperen.",
+          "fen": "4k3/pp3ppp/8/8/1b6/8/PP3PPP/3Q2K1 w - - 0 1",
+          "marked": ["e8", "b4"],
+          "arrows": ["d1a4"]
+        }
+      ],
+      "example": {
+        "text": "Gaffelen er ikke alltid klar med én gang. Her må hvit først lokke kongen til riktig felt.",
+        "fen": "1r2kr2/1b6/4p3/2p1N3/2Pp4/1P4P1/1B3R1P/6K1 w - - 1 39",
+        "moves": [
+          {
+            "move": "f2f8",
+            "text": "Hvit slår tårnet på f8 med sjakk."
+          },
+          {
+            "move": "e8f8",
+            "text": "Kongen slår tilbake. Nå står kongen på f8 og tårnet på b8, og springeren når begge fra d7."
+          },
+          {
+            "move": "e5d7",
+            "text": "Gaffel. Springeren sjakker kongen og angriper tårnet på b8."
+          },
+          {
+            "move": "f8e7",
+            "text": "Kongen må flytte. Den angriper springeren, men det er for sent."
+          },
+          {
+            "move": "d7b8",
+            "text": "Springeren slår tårnet. Hvit har vunnet et helt tårn."
+          }
+        ],
+        "check": "good"
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "2r3k1/6pp/2N2p2/8/pP6/4P3/1K3PPP/8 w - - 2 32",
+          "prompt": "Finn springertrekket som angriper to brikker.",
+          "hint": "Se på kongen på g8 og tårnet på c8. Hvilket felt når springeren begge fra?",
+          "explanation": "Se7+ sjakker kongen og angriper tårnet på c8. Kongen må flytte, og springeren slår tårnet.",
+          "moves": ["c6e7", "g8f7", "e7c8"],
+          "check": "only",
+          "wrong": {
+            "c6a7": "Springeren angriper tårnet, men uten sjakk. Tårnet går til c7 og angriper springeren."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/6pp/8/3k4/p1pp4/P4P1P/1R1K2P1/8 b - - 1 36",
+          "prompt": "Svart trekker. Selv en bonde kan angripe to brikker.",
+          "hint": "Kongen og tårnet til hvit står på samme rad med ett felt mellom seg. Hvor må bonden stå?",
+          "explanation": "c3+ angriper kongen på d2 og tårnet på b2. Bonden på d4 dekker c3, så kongen må flytte. Du får et tårn for en bonde.",
+          "moves": ["c4c3", "d2c2", "c3b2"],
+          "check": "only",
+          "wrong": {
+            "d4d3": "Fra d3 angriper bonden ingen brikker, og tårnet slipper unna."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "1n6/7k/p2p1p1p/4qPp1/B2Q2P1/2P5/1P6/6K1 w - - 4 35",
+          "prompt": "Dronningene kan byttes, men det finnes noe bedre.",
+          "hint": "Springeren på b8 står uten forsvar. Finnes det en sjakk som også angriper den?",
+          "explanation": "Da7+ sjakker kongen på h7 langs 7. rad og angriper springeren på b8. Når kongen flytter, slår dronningen springeren.",
+          "moves": ["d4a7", "h7g8", "a7b8"],
+          "check": "only",
+          "wrong": {
+            "d4e5": "Bonden på f6 slår tilbake, og dere har bare byttet dronninger."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "4k3/3b2p1/3P3p/2N1b3/2P5/6PP/6B1/6K1 b - - 0 47",
+          "prompt": "Svart trekker. Hvilken løper kan lage en gaffel?",
+          "hint": "Springeren på c5 står uten forsvar. Kan du angripe den og sjakke samtidig?",
+          "explanation": "Ld4+ sjakker kongen på g1 og angriper springeren på c5. Kongen må flytte, og løperen slår springeren.",
+          "moves": ["e5d4", "g1f1", "d4c5"],
+          "check": "only",
+          "wrong": {
+            "e5g3": "Du vinner en bonde, men springeren slipper unna.",
+            "e5d6": "Du vinner en bonde, men springeren slår løperen på d7."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/p4q1p/kp4p1/3p4/1n1Pp3/4P3/P4QPP/2R3K1 b - - 1 30",
+          "prompt": "Svart trekker. Her må du gi noe for å få gaffelen.",
+          "hint": "Se hvor springeren på b4 kan hoppe. Hvor må kongen stå for at det skal bli sjakk?",
+          "explanation": "Dxf2+ lokker kongen til f2. Da angriper Sd3+ både kongen og tårnet på c1. Du gir dronningen, men får en dronning og et tårn.",
+          "moves": ["f7f2", "g1f2", "b4d3", "f2g3", "d3c1"],
+          "check": "only",
+          "wrong": {
+            "b4d3": "Springeren angriper dronningen og tårnet, men hvit slår dronningen din på f7 først."
+          }
+        }
+      ],
+      "recap": [
+        "En gaffel angriper to mål med ett trekk.",
+        "Gafler med sjakk er best, for da må motstanderen svare på sjakken først.",
+        "Se etter brikker uten forsvar før hvert trekk. De er de letteste målene."
+      ]
+    },
+    {
+      "id": "binding",
+      "title": "Binding",
+      "summary": "Hold en brikke fast foran noe viktigere.",
+      "level": 750,
+      "theme": "pin",
+      "intro": [
+        {
+          "text": "Springeren på c6 er bundet. Den står mellom løperen på b5 og kongen på e8, og har ikke lov til å flytte. Da ville kongen stått i sjakk.",
+          "fen": "4k3/pp3ppp/2n5/1B6/3P4/8/PP3PPP/6K1 b - - 0 1",
+          "marked": ["c6"],
+          "arrows": ["b5e8"]
+        },
+        {
+          "text": "Her er springeren på f6 bundet til dronningen. Den har lov til å flytte, men da slår løperen dronningen på d8.",
+          "fen": "3qk3/ppp2ppp/5n2/6B1/3P4/2P5/PP3PPP/6K1 b - - 0 1",
+          "marked": ["f6"],
+          "arrows": ["g5d8"]
+        },
+        {
+          "text": "En bundet brikke kan ikke rømme. Angrip den en gang til, helst med en bonde. Her vinner d5 springeren på c6.",
+          "fen": "4k3/pp3ppp/2n5/1B6/3P4/8/PP3PPP/6K1 w - - 0 1",
+          "marked": ["c6"],
+          "arrows": ["d4d5"]
+        },
+        {
+          "text": "En bundet brikke er også en dårlig forsvarer. Løperen på c4 binder bonden på f7, så den kan ikke slå på g6. Dronningen kan trygt ta springeren.",
+          "fen": "5rk1/5pp1/6n1/8/2B5/6Q1/5PPP/6K1 w - - 0 1",
+          "marked": ["f7"],
+          "arrows": ["c4g8", "g3g6"]
+        }
+      ],
+      "example": {
+        "text": "Tårnet på e1 binder springeren på e4 til kongen. Bonden på d5 dekker den, så hvit trenger en angriper til.",
+        "fen": "4k3/pp3ppp/8/3p4/4n3/8/PPP2PPP/4R1K1 w - - 0 1",
+        "moves": [
+          {
+            "move": "f2f3",
+            "text": "En bonde angriper den bundne springeren. Den kan ikke flytte."
+          },
+          {
+            "move": "f7f5",
+            "text": "Svart dekker springeren en gang til. Det hjelper lite når angriperen er en bonde."
+          },
+          {
+            "move": "f3e4",
+            "text": "Bonden slår springeren. Svart får bare en bonde tilbake."
+          }
+        ],
+        "check": "good"
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/6pp/8/p2n4/1p6/1P4P1/4B2P/5K2 w - - 0 40",
+          "prompt": "Hold springeren på d5 fast, så den ikke kan rømme.",
+          "hint": "Se på linjen mellom springeren og kongen på g8.",
+          "explanation": "Lc4 binder springeren til kongen på g8. Den kan ikke flytte, og svart rekker ikke å dekke den. Du slår den i neste trekk.",
+          "moves": ["e2c4", "g8f7", "c4d5"],
+          "check": "only",
+          "wrong": {
+            "e2f3": "Løperen angriper springeren, men den er ikke bundet. Den hopper til c3."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "2r4k/pp5p/3P2p1/8/5P1P/4P1P1/Pb6/3Q2K1 b - - 0 31",
+          "prompt": "Svart trekker. Finn trekket som vinner dronningen.",
+          "hint": "Dronningen og kongen til hvit står på samme rad.",
+          "explanation": "Tc1 binder dronningen på d1 til kongen på g1. Den kan slå tårnet, men løperen på b2 dekker c1. Du vinner en dronning for et tårn.",
+          "moves": ["c8c1", "d1c1", "b2c1"],
+          "check": "only",
+          "wrong": {
+            "c8d8": "Tårnet stopper d-bonden, men dronningen er fri og kan angripe løperen fra b3."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "1r3rk1/1p1N1pp1/1pp1p2p/3qP3/5PQ1/7P/6PK/5R2 w - - 2 25",
+          "prompt": "Bonden på g7 ser ut til å passe på f6. Gjør den egentlig det?",
+          "hint": "Dronningen på g4 og kongen på g8 står på samme linje. Hva betyr det for bonden på g7?",
+          "explanation": "Sf6+ angriper kongen og dronningen på d5. Bonden på g7 er bundet av dronningen på g4 og kan ikke slå. Kongen må flytte, og du tar dronningen.",
+          "moves": ["d7f6", "g8h8", "f6d5"],
+          "check": "only",
+          "wrong": {
+            "d7f8": "Du får et tårn for springeren, men det finnes noe som er verdt mer."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/2B1bkq1/5pn1/2p1p3/P1PpP3/3P1QP1/4N1KP/4N3 b - - 6 34",
+          "prompt": "Svart trekker. Finn en sjakk som bonden på g3 ikke kan svare på.",
+          "hint": "Hva skjer på g-linjen når springeren på g6 flytter?",
+          "explanation": "Sh4+ angriper kongen på g2 og dronningen på f3. Nå er g-linjen åpen, og dronningen på g7 binder bonden på g3. Den kan ikke slå springeren, og du vinner dronningen.",
+          "moves": ["g6h4", "g2f1", "h4f3"],
+          "check": "only",
+          "wrong": {
+            "g6f4": "Det er sjakk, men springeren på e2 slår på f4."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "4r1k1/p4p1p/1p1P2p1/8/8/4PK2/6PP/2R5 w - - 0 30",
+          "prompt": "Vinn tårnet på e8. Du trenger både d-bonden og tårnet ditt.",
+          "hint": "Begynn med å angripe tårnet. Hvor vil det gå for å stoppe bonden?",
+          "explanation": "d7 angriper tårnet. Går det til d8 for å stoppe bonden, binder Tc8 det til kongen på g8. Svart rekker ikke å redde det.",
+          "moves": ["d6d7", "e8d8", "c1c8", "g8f8", "c8d8"],
+          "check": "only",
+          "wrong": {
+            "c1c8": "Tårnet på e8 slår tårnet ditt. Du må få det til d8 først."
+          }
+        }
+      ],
+      "recap": [
+        "En bundet brikke står foran noe som er mer verdt.",
+        "Har du en binding? Angrip den bundne brikken en gang til.",
+        "Sjekk om en forsvarer er bundet. Da kan den kanskje ikke slå tilbake.",
+        "Pass på dine egne brikker som står på linje med kongen eller dronningen."
+      ]
+    },
+    {
+      "id": "spidd",
+      "title": "Spidd",
+      "summary": "Jag den viktigste brikken bort og ta den bak.",
+      "level": 800,
+      "theme": "skewer",
+      "intro": [
+        {
+          "text": "En spidd ligner på en binding, men her står den viktigste brikken fremst. Tårnet på e1 sjakker kongen, og dronningen står bak.",
+          "fen": "4q3/8/8/4k3/8/8/8/4R1K1 b - - 0 1",
+          "marked": ["e5", "e8"],
+          "arrows": ["e1e8"]
+        },
+        {
+          "text": "Kongen måtte flytte. Nå er linjen åpen, og tårnet slår dronningen på e8.",
+          "fen": "4q3/8/8/5k2/8/8/8/4R1K1 w - - 1 2",
+          "marked": ["e8"],
+          "arrows": ["e1e8"]
+        },
+        {
+          "text": "Det virker også mot dronningen. Løperen på a3 angriper den, og tårnet på f8 står bak. Bonden på b2 dekker løperen. Når dronningen flytter, slår løperen tårnet.",
+          "fen": "5rk1/pp3ppp/3q4/8/8/B7/1P3PPP/5RK1 b - - 0 1",
+          "marked": ["d6", "f8"],
+          "arrows": ["a3f8"]
+        }
+      ],
+      "example": {
+        "text": "Hvit vil gjøre a-bonden til dronning, men tårnet på a8 står i veien. En spidd løser problemet.",
+        "fen": "R7/P4k2/8/8/8/8/6K1/r7 w - - 0 1",
+        "moves": [
+          {
+            "move": "a8h8",
+            "text": "Tårnet går ut av veien. Nå truer hvit med a8=D."
+          },
+          {
+            "move": "a1a7",
+            "text": "Svart slår bonden, for ellers blir den dronning."
+          },
+          {
+            "move": "h8h7",
+            "text": "Kongen på f7 og tårnet på a7 står på samme rad. Kongen står fremst, så dette er en spidd."
+          },
+          {
+            "move": "f7g6",
+            "text": "Kongen må flytte. Den angriper tårnet, men det er hvits tur."
+          },
+          {
+            "move": "h7a7",
+            "text": "Tårnet på a7 faller, og hvit har et helt tårn mer."
+          }
+        ],
+        "check": "good"
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "8/1r3k2/6p1/7R/8/8/2K5/8 w - - 0 56",
+          "prompt": "Kongen og tårnet til svart står på samme rad. Utnytt det.",
+          "hint": "Tårnet ditt er angrepet av bonden på g6. Kan det flytte med sjakk?",
+          "explanation": "Th7+ sjakker kongen på f7, og tårnet på b7 står bak på samme rad. Kongen må flytte, og du slår tårnet.",
+          "moves": ["h5h7", "f7f6", "h7b7"],
+          "check": "only",
+          "wrong": {
+            "h5f5": "Bonden på g6 slår tårnet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/6R1/2pbk3/p6R/1p4K1/1P6/r7/8 b - - 0 39",
+          "prompt": "Svart trekker. To hvite brikker står på samme linje.",
+          "hint": "Kongen på g4 står foran tårnet på g7. Hvem kan sjakke fra riktig side?",
+          "explanation": "Tg2+ sjakker kongen på g4, og tårnet på g7 står bak. Kongen må bort fra g-linjen, og du slår tårnet.",
+          "moves": ["a2g2", "g4f3", "g2g7"],
+          "check": "only",
+          "wrong": {
+            "d6e5": "Løperen angriper tårnet, men det kan gå til g6 med sjakk og slippe unna."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "4n3/p4ppp/1pk5/3pP3/P2K4/8/4B1PP/8 w - - 0 29",
+          "prompt": "Nå er det løperens tur. Finn en spidd på en diagonal.",
+          "hint": "Hvilken svart brikke står på samme diagonal som kongen på c6?",
+          "explanation": "Lb5+ sjakker kongen, og springeren på e8 står bak. Bonden på a4 dekker løperen, så kongen må flytte. Da slår du springeren.",
+          "moves": ["e2b5", "c6c7", "b5e8"],
+          "check": "only",
+          "wrong": {
+            "e2h5": "Løperen angriper bonden på f7, men svart svarer g6."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "4r1k1/1p4pp/4P1b1/p1p5/2n2P2/P1B2K2/1P2R3/R7 b - - 2 33",
+          "prompt": "Svart trekker. Kongen på f3 er ikke alene på diagonalen.",
+          "hint": "Tårnet på e2 må stå bak kongen. Fra hvilken side må løperen sjakke?",
+          "explanation": "Lh5+ sjakker kongen på f3, og tårnet på e2 står bak. Kongen må flytte, og løperen slår tårnet. Hvit kan slå tilbake, men du har fått et tårn for en løper.",
+          "moves": ["g6h5", "f3f2", "h5e2"],
+          "check": "only",
+          "wrong": {
+            "g6e4": "Løperen sjakker fra feil side, og hvit slår den på e4.",
+            "e8e6": "Tårnet på e2 slår tilbake på e6."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/1R6/8/8/7k/5K1p/8/6q1 w - - 0 59",
+          "prompt": "Svart har dronning, men du kan vinne den med to sjakker.",
+          "hint": "Kongen må havne på samme linje som dronningen. Hvilken sjakk tvinger den dit?",
+          "explanation": "Th7+ tvinger kongen til g5, på samme linje som dronningen. Så kommer Tg7+. Kongen må flytte, og tårnet slår dronningen på g1.",
+          "moves": ["b7h7", "h4g5", "h7g7", "g5f5", "g7g1"],
+          "check": "only",
+          "wrong": {
+            "b7b4": "Kongen går til g5, men fra b4 kan ikke tårnet sjakke på g-linjen uten å bli slått."
+          }
+        }
+      ],
+      "recap": [
+        "I en spidd står den viktigste brikken fremst. I en binding står den bak.",
+        "Se etter konge, dronning og tårn på samme linje, rad eller diagonal.",
+        "En sjakk kan drive kongen inn på linjen der du trenger den."
+      ]
+    },
+    {
+      "id": "avdekket-angrep",
+      "title": "Avdekket angrep",
+      "summary": "Flytt én brikke og åpne for en annen.",
+      "level": 850,
+      "theme": "discoveredAttack",
+      "intro": [
+        {
+          "text": "Springeren på e5 står mellom tårnet på e1 og kongen på e8. Når den flytter, åpner e-linjen seg.",
+          "fen": "3qk3/p4ppp/8/4N3/8/8/PP3PPP/4R1K1 w - - 0 1",
+          "marked": ["e5"],
+          "arrows": ["e1e8", "e5c6"]
+        },
+        {
+          "text": "Springeren hoppet til c6. Tårnet sjakker kongen, og springeren angriper dronningen på d8. Svart rekker ikke å svare på begge truslene.",
+          "fen": "3qk3/p4ppp/2N5/8/8/8/PP3PPP/4R1K1 b - - 1 1",
+          "marked": ["e8", "d8"],
+          "arrows": ["e1e8", "c6d8"]
+        },
+        {
+          "text": "Brikken foran bør flytte med en trussel. Lxh7+ er sjakk, og samtidig åpner d-linjen seg mellom dronningene. Svart må svare på sjakken og mister dronningen.",
+          "fen": "6k1/5ppp/8/8/3q4/3B4/5PPP/3Q2K1 w - - 0 1",
+          "marked": ["d4"],
+          "arrows": ["d3h7", "d1d4"]
+        }
+      ],
+      "example": {
+        "text": "En kjent felle i fransk forsvar. Svart har nettopp slått en bonde på d4 med springeren.",
+        "fen": "r1b1kbnr/pp3ppp/1q2p3/3pP3/3n4/3B1N2/PP3PPP/RNBQK2R w KQkq - 0 8",
+        "moves": [
+          {
+            "move": "f3d4",
+            "text": "Hvit slår springeren på d4."
+          },
+          {
+            "move": "b6d4",
+            "text": "Dronningen slår tilbake. Det ser ut som svart har vunnet en bonde."
+          },
+          {
+            "move": "d3b5",
+            "text": "Løperen flytter med sjakk. Nå er d-linjen åpen, og dronningen på d1 angriper dronningen på d4."
+          },
+          {
+            "move": "c8d7",
+            "text": "Svart må svare på sjakken og rekker ikke å redde dronningen."
+          },
+          {
+            "move": "d1d4",
+            "text": "Hvit slår dronningen."
+          }
+        ],
+        "check": "good"
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "4r1k1/p2N1p1p/6p1/4b3/6P1/P6P/b4PB1/4R1K1 b - - 3 32",
+          "prompt": "Svart trekker. Løperen på e5 står i veien for tårnet på e8.",
+          "hint": "Kan løperen flytte slik at hvit må svare på sjakk?",
+          "explanation": "Lh2+ sjakker kongen og åpner e-linjen. Hvit må svare på sjakken, og du slår tårnet på e1. Du får et tårn for en løper.",
+          "moves": ["e5h2", "g1h2", "e8e1"],
+          "check": "only",
+          "wrong": {
+            "e8d8": "Tårnet angriper springeren, men den slår løperen på e5."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/8/2b1pkp1/8/pK1P1P2/1p4P1/7P/B7 w - - 0 57",
+          "prompt": "Løperen på a1 ser mot kongen på f6, men en bonde står i veien.",
+          "hint": "Kan bonden flytte og angripe noe samtidig?",
+          "explanation": "d5+ åpner diagonalen, og løperen på a1 sjakker kongen. Samtidig angriper bonden løperen på c6. Svart må svare på sjakken, og du slår løperen.",
+          "moves": ["d4d5", "f6e7", "d5c6"],
+          "check": "only",
+          "wrong": {
+            "b4c5": "Kongen angriper løperen, men den kan gå til d5, der bonden på e6 dekker den."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "2r3k1/5ppp/2pQ4/2N1n3/5q2/1P5P/2P2PP1/3B1RK1 b - - 0 22",
+          "prompt": "Svart trekker. Springeren på e5 står mellom dronningene.",
+          "hint": "Når springeren flytter, kan begge dronningene slås. Hvordan får du slå først?",
+          "explanation": "Sf3+ åpner diagonalen mellom dronningene med sjakk. Hvit må svare på sjakken, og du slår dronningen på d6.",
+          "moves": ["e5f3", "d1f3", "f4d6"],
+          "check": "only",
+          "wrong": {
+            "e5g6": "Da er det hvits tur, og dronningene blir byttet. Springeren må flytte med sjakk."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "5R2/pp1k4/2pn4/3p4/3P4/KP3N2/PP3r2/8 w - - 5 40",
+          "prompt": "Tårnet på f2 står uten forsvar. Hva hindrer deg i å slå det?",
+          "hint": "Brikken som står i veien, bør flytte med en trussel.",
+          "explanation": "Se5+ sjakker kongen på d7 og åpner f-linjen. Kongen må flytte, og tårnet på f8 slår tårnet på f2.",
+          "moves": ["f3e5", "d7e6", "f8f2"],
+          "check": "only",
+          "wrong": {
+            "f8f7": "Springeren på d6 slår tårnet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "2rN2k1/pp5p/5p2/8/7P/2p5/P4PP1/n3R1K1 w - - 0 23",
+          "prompt": "Tårnet på c8 angriper springeren på d8. Finn en måte å vinne tårnet på.",
+          "hint": "Få først tårnet ditt til 8. rad med sjakk. Hva står da mellom tårnene?",
+          "explanation": "Te8+ dekker springeren og tvinger kongen til g7. Så hopper springeren til e6 med sjakk og åpner 8. rad. Etterpå slår tårnet på e8 tårnet på c8.",
+          "moves": ["e1e8", "g8g7", "d8e6", "g7f7", "e8c8"],
+          "check": "only",
+          "wrong": {
+            "e1a1": "Tårnet på c8 slår springeren på d8, og c-bonden til svart blir farlig.",
+            "d8e6": "Riktig idé, men tårnet ditt må stå på 8. rad først. Nå går springeren på a1 til c2 og angriper tårnet."
+          }
+        }
+      ],
+      "recap": [
+        "Et avdekket angrep åpner linjen for en brikke som står bak.",
+        "Flytt brikken foran med sjakk eller en stor trussel.",
+        "Se etter tårn, løper og dronning som har en av dine egne brikker foran seg."
+      ]
+    },
+    {
+      "id": "dobbeltsjakk",
+      "title": "Dobbeltsjakk",
+      "summary": "To sjakker på én gang, så kongen må flytte.",
+      "level": 950,
+      "theme": "doubleCheck",
+      "intro": [
+        {
+          "text": "Springeren på e4 står foran tårnet på e1. Når den flytter, sjakker tårnet. På f6 sjakker springeren også.",
+          "fen": "4k3/ppp2ppp/8/8/4N3/8/PPP2PPP/4R1K1 w - - 0 1",
+          "marked": ["e8"],
+          "arrows": ["e4f6"]
+        },
+        {
+          "text": "To brikker sjakker samtidig. Bonden på g7 kan ikke slå springeren, for tårnet sjakker fortsatt. Kongen må flytte, og så er Te8 matt.",
+          "fen": "4k3/ppp2ppp/5N2/8/8/8/PPP2PPP/4R1K1 b - - 1 1",
+          "marked": ["e8"],
+          "arrows": ["e1e8", "f6e8"]
+        },
+        {
+          "text": "Her er den samme sjakken matt med én gang. Egne brikker står på d8, f8 og f7. Springeren dekker d7, og tårnet dekker e7.",
+          "fen": "3qkb2/ppp2ppp/5N2/8/8/8/PPP2PPP/4R1K1 b - - 1 1",
+          "marked": ["e8", "d7", "e7"],
+          "arrows": ["e1e8", "f6e8"]
+        }
+      ],
+      "example": {
+        "text": "Et berømt kort parti: Réti mot Tartakower i 1910. Hvit gir dronningen for å få dobbeltsjakk.",
+        "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+        "moves": [
+          {
+            "move": "d3d8",
+            "text": "Hvit ofrer dronningen. Kongen må slå."
+          },
+          {
+            "move": "e8d8",
+            "text": "Nå står kongen på d-linjen, der hvit har tårnet på d1 og løperen på d2."
+          },
+          {
+            "move": "d2g5",
+            "text": "Dobbeltsjakk. Løperen sjakker fra g5, og tårnet sjakker langs d-linjen."
+          },
+          {
+            "move": "d8c7",
+            "text": "Kongen må flytte. Etter Ke8 er Td8 matt."
+          },
+          {
+            "move": "g5d8",
+            "text": "Matt. Tårnet på d1 dekker løperen, og kongen har ingen felt."
+          }
+        ],
+        "check": "good"
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "5rk1/p1p3pp/8/2b5/8/2NP4/PP3rPP/R3R1K1 b - - 3 21",
+          "prompt": "Svart setter matt i ett trekk, med to sjakker samtidig.",
+          "hint": "Tårnet på f2 står foran løperen på c5. Hvor kan tårnet gå og sjakke selv?",
+          "explanation": "Tf1 er matt. Tårnet sjakker, og løperen på c5 sjakker langs diagonalen. Hvit kan ikke slå tårnet med sitt eget, for løperen sjakker fortsatt. Kongen kan ikke slå, for tårnet på f8 dekker f1.",
+          "moves": ["f2f1"],
+          "check": "mate",
+          "wrong": {
+            "f2g2": "Kongen slår tårnet på g2.",
+            "f2b2": "Du vinner en bonde med avdekket sjakk, men kongen går til h1. Det finnes matt."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "5k2/p2r2pp/1p2b1q1/8/3ppB2/7P/PP4P1/5R1K w - - 0 31",
+          "prompt": "Matt i 2. Løperen på f4 står foran tårnet.",
+          "hint": "Løperen må sjakke selv når den flytter. Hvilket felt velger du?",
+          "explanation": "Ld6+ er dobbeltsjakk. Tårnet på d7 kan ikke slå løperen, for tårnet ditt sjakker også. Kongen må til g8 eller e8, og da er Tf8 matt.",
+          "moves": ["f4d6", "f8g8", "f1f8"],
+          "check": "mate",
+          "wrong": {
+            "f4e5": "Nå sjakker bare tårnet, og løperen dekker ikke f8. Kongen går til e8."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "5r2/p6k/1p6/3pN3/3P1n2/1P6/P4K2/2R5 b - - 1 45",
+          "prompt": "Svart trekker. Vinn tårnet på c1.",
+          "hint": "Springeren på f4 står foran tårnet på f8. Hvor sjakker springeren og angriper tårnet?",
+          "explanation": "Sd3+ er dobbeltsjakk fra springeren og tårnet på f8. Derfor kan ikke springeren på e5 slå på d3. Kongen må flytte, og du slår tårnet på c1.",
+          "moves": ["f4d3", "f2e3", "d3c1"],
+          "check": "only",
+          "wrong": {
+            "f4e2": "Springeren angriper tårnet herfra også, men kongen slår den."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/5ppk/p6p/8/2p1Nq2/5P2/PnQ4P/5K2 w - - 4 34",
+          "prompt": "Matt i 2. Finn riktig dobbeltsjakk.",
+          "hint": "Dronningen på c2 og kongen på h7 står på samme diagonal. Hvor kan springeren hoppe og dekke g8?",
+          "explanation": "Sf6+ sjakker med både springeren og dronningen på c2. Bonden på g7 kan ikke slå, for dronningen sjakker fortsatt. Kongen må til h8, og Dh7 er matt.",
+          "moves": ["e4f6", "h7h8", "c2h7"],
+          "check": "mate",
+          "wrong": {
+            "e4g5": "Dette er også dobbeltsjakk, men kongen går til g8 og kan rømme videre over f8."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "4r1k1/pp4pp/2p2p2/8/3P1q2/P1P2NnP/1P1Q2PK/3R4 b - - 7 27",
+          "prompt": "Svart kan bytte dronninger, men har noe mye bedre.",
+          "hint": "Springeren på g3 står mellom dronningen på f4 og kongen på h2. Hvor kan den sjakke selv?",
+          "explanation": "Sf1+ er dobbeltsjakk fra springeren og dronningen på f4. Hvit kan ikke slå noen av dem, for den andre sjakker fortsatt. Kongen må flytte, og springeren slår dronningen på d2.",
+          "moves": ["g3f1", "h2h1", "f1d2"],
+          "check": "only",
+          "wrong": {
+            "f4d2": "Springeren på f3 slår tilbake, og dere har bare byttet dronninger."
+          }
+        }
+      ],
+      "recap": [
+        "I en dobbeltsjakk sjakker to brikker samtidig, og kongen må flytte.",
+        "Brikkene som sjakker, kan stå på felt der de ellers ville blitt slått.",
+        "Har du en avdekket sjakk? Se om brikken foran også kan sjakke."
+      ]
+    },
+    {
+      "id": "fjerne-forsvareren",
+      "title": "Fjerne forsvareren",
+      "summary": "Slå brikken som passer på målet.",
+      "level": 950,
+      "theme": "capturingDefender",
+      "intro": [
+        {
+          "text": "Tårnet på d1 angriper løperen på d5, men springeren på f6 passer på den. Springeren er forsvareren.",
+          "fen": "6k1/5ppp/5n2/3b2B1/8/6P1/5P1P/3R2K1 w - - 0 1",
+          "marked": ["f6", "d5"],
+          "arrows": ["f6d5", "g5f6"]
+        },
+        {
+          "text": "Hvit slo forsvareren. Tar svart tilbake på f6, står løperen på d5 uten forsvar, og tårnet slår den.",
+          "fen": "6k1/5ppp/5B2/3b4/8/6P1/5P1P/3R2K1 b - - 0 1",
+          "marked": ["d5"],
+          "arrows": ["d1d5"]
+        },
+        {
+          "text": "En forsvarer kan også passe på et mattfelt. Dronningen på d3 vil til h7 med støtte fra løperen på c2. Bare springeren på f6 hindrer matten.",
+          "fen": "5rk1/5ppp/5n2/6B1/8/3Q4/2B2PPP/6K1 w - - 0 1",
+          "marked": ["h7", "f6"],
+          "arrows": ["d3h7", "f6h7"]
+        }
+      ],
+      "example": {
+        "text": "Vi fortsetter fra den siste stillingen. Hvem kan slå springeren på f6?",
+        "fen": "5rk1/5ppp/5n2/6B1/8/3Q4/2B2PPP/6K1 w - - 0 1",
+        "moves": [
+          {
+            "move": "g5f6",
+            "text": "Løperen slår forsvareren. Nå truer Dxh7 matt."
+          },
+          {
+            "move": "g7f6",
+            "text": "Svart slår tilbake og overser trusselen. Med g6 hadde svart stoppet matten, men tapt en springer."
+          },
+          {
+            "move": "d3h7",
+            "text": "Matt. Løperen på c2 dekker dronningen, så kongen kan ikke slå."
+          }
+        ],
+        "check": "good"
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "8/p4pk1/1p4p1/4p3/3qn3/5BP1/PQ3PK1/8 w - - 2 38",
+          "prompt": "Springeren på e4 har bare én forsvarer. Fjern den.",
+          "hint": "Hvilken svart brikke passer på e4?",
+          "explanation": "Dxd4 slår dronningen som passet på e4. Svart slår tilbake med e-bonden, og løperen på f3 tar springeren.",
+          "moves": ["b2d4", "e5d4", "f3e4"],
+          "check": "only",
+          "wrong": {
+            "f3e4": "Dronningen på d4 slår dronningen din på b2."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/p3b2p/6p1/4np2/P7/3B2P1/R3PPKP/1Nr5 b - - 1 28",
+          "prompt": "Svart trekker. Springeren på b1 er angrepet, men dekket.",
+          "hint": "Følg diagonalen fra b1. Hvem passer på springeren?",
+          "explanation": "Sxd3 fjerner løperen som dekket b1. Hvit slår tilbake på d3, og tårnet på c1 tar springeren.",
+          "moves": ["e5d3", "e2d3", "c1b1"],
+          "check": "only",
+          "wrong": {
+            "c1b1": "Løperen på d3 slår tårnet. Du gir et tårn for en springer."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "4r1k1/4bppp/1p2p3/8/1n1P4/B3PPP1/2bR3P/R5K1 w - - 3 30",
+          "prompt": "Tårnet ditt angriper løperen på c2. Hva hindrer deg i å slå den?",
+          "hint": "Hvilken svart brikke dekker c2, og hvem kan slå den?",
+          "explanation": "Lxb4 slår springeren som dekket c2. Løperen på e7 slår tilbake, men da tar tårnet på d2 løperen på c2.",
+          "moves": ["a3b4", "e7b4", "d2c2"],
+          "check": "only",
+          "wrong": {
+            "d2c2": "Springeren på b4 slår tårnet og angriper både tårnet på a1 og løperen på a3."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "3r1k2/pp5p/2p5/8/4N3/1P1B2P1/P4P1r/3R1K2 b - - 0 27",
+          "prompt": "Svart trekker. Tårnet på d1 passer på løperen på d3.",
+          "hint": "Du vil bytte tårn på d1. Hvordan kommer du dit med sjakk?",
+          "explanation": "Th1+ sjakker kongen, og tårnet på d1 står bak. Etter Ke2 slår du tårnet, og kongen slår tilbake. Nå er løperen på d3 uten forsvar, og tårnet på d8 tar den med sjakk.",
+          "moves": ["h2h1", "f1e2", "h1d1", "e2d1", "d8d3"],
+          "check": "only",
+          "wrong": {
+            "d8d3": "Tårnet på d1 slår tilbake. Du får bare en løper for tårnet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "2q4k/2p5/R1n3rp/1p2p3/1P1r4/3PQ1PP/2P2P2/5RK1 w - - 2 32",
+          "prompt": "Springeren på c6 passer på bonden på e5 og tårnet på d4. Hva skjer når den er borte?",
+          "hint": "Slå springeren først. Se så etter en gaffel med dronningen.",
+          "explanation": "Txc6 fjerner forsvareren. Svart slår tilbake, og Dxe5+ angriper både kongen på h8 og tårnet på d4. Dronningen tar tårnet i neste trekk.",
+          "moves": ["a6c6", "g6c6", "e3e5", "h8g8", "e5d4"],
+          "check": "only",
+          "wrong": {
+            "e3e5": "Springeren på c6 slår dronningen. Den må bort først.",
+            "e3d4": "Du får et tårn for dronningen, og det er for lite."
+          }
+        }
+      ],
+      "recap": [
+        "Er målet dekket? Finn ut hvem som dekker det.",
+        "Kan du slå forsvareren, faller ofte målet i neste trekk.",
+        "Du kan også jage forsvareren bort eller lokke den til et annet felt."
+      ]
+    },
+    {
+      "id": "matt-i-1",
+      "title": "Matt i 1",
+      "summary": "Finn trekket som avslutter partiet.",
+      "level": 500,
+      "theme": "mateIn1",
+      "intro": [
+        {
+          "text": "Matt betyr at kongen står i sjakk og ikke kan reddes. Dronningen på g7 sjakker, og bonden på h6 dekker den. Derfor kan ikke kongen slå.",
+          "fen": "5rk1/5pQp/7P/8/8/8/8/6K1 b - - 0 1",
+          "marked": ["g8"],
+          "arrows": ["g7g8", "h6g7"]
+        },
+        {
+          "text": "Still tre spørsmål ved hver sjakk: Kan kongen flytte? Kan noe sperre? Kan noen slå brikken som sjakker? Her er Te8+ ikke matt, for kongen går til h7.",
+          "fen": "6k1/5pp1/7p/8/8/8/8/4R1K1 w - - 0 1",
+          "marked": ["h7"],
+          "arrows": ["e1e8", "g8h7"]
+        },
+        {
+          "text": "Egne brikker kan stenge kongen inne. Her er Sf7 matt, for tårnet og bøndene til svart tar alle feltene rundt kongen.",
+          "fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+          "marked": ["g8", "g7", "h7"],
+          "arrows": ["e5f7"]
+        }
+      ],
+      "example": {
+        "text": "Svart trekker. Vi stiller de tre spørsmålene ved hver sjakk.",
+        "fen": "2r3k1/5p2/4bP2/3q4/6pp/P2B4/1PPQ3P/1K3R2 b - - 5 39",
+        "moves": [
+          {
+            "move": "d5a2",
+            "text": "Sjakk. Løperen på e6 dekker dronningen, så kongen kan ikke slå. Men c1 er ledig, så det er ikke matt."
+          },
+          {
+            "move": "b1c1",
+            "text": "Kongen går til c1, det eneste feltet den har."
+          },
+          {
+            "move": "a2a1",
+            "text": "Matt. Dronningen dekker b1 og d1. Hvits egne brikker står på b2, c2 og d2. Ingen kan sperre på b1 eller slå dronningen."
+          }
+        ],
+        "check": "good"
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "5k2/4p3/6P1/p1pp3Q/P7/4b2P/6PK/5q2 w - - 0 34",
+          "prompt": "Hvit setter matt i ett trekk.",
+          "hint": "Bonden på g6 dekker f7. Hvilken sjakk tar resten av feltene?",
+          "explanation": "Dh8 er matt. Dronningen dekker g8, e8 og g7, og bonden på g6 dekker f7. På e7 står svarts egen bonde.",
+          "moves": ["h5h8"],
+          "check": "mate",
+          "wrong": {
+            "g6g7": "Kongen slår bonden på g7.",
+            "h5f5": "Dronningen på f1 slår dronningen din på f5."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/pk6/1p2p3/6R1/3r1n2/P5bP/1PR3P1/6K1 b - - 0 33",
+          "prompt": "Svart setter matt i ett trekk.",
+          "hint": "Løperen på g3 dekker f2 og h2. Hvilken sjakk mangler?",
+          "explanation": "Td1 er matt. Tårnet dekker f1 og h1, og løperen på g3 dekker f2 og h2. Bonden på g2 står i veien for kongen.",
+          "moves": ["d4d1"],
+          "check": "mate",
+          "wrong": {
+            "f4e2": "Kongen går til f1.",
+            "g3h2": "Kongen slår løperen på h2."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r5nk/p2n2pp/2q4N/8/3P4/8/P4PPK/5R2 w - - 0 27",
+          "prompt": "Svart har mange flere brikker, men du kan sette matt med én gang.",
+          "hint": "Kongen på h8 er stengt inne av sine egne brikker. Hvilken brikke kan sjakke den likevel?",
+          "explanation": "Sf7 er matt. Springeren på g8 og bøndene på g7 og h7 stenger kongen inne, og ingen kan slå på f7. Dette kalles kvelermatt.",
+          "moves": ["h6f7"],
+          "check": "mate",
+          "wrong": {
+            "h6g8": "Du vinner en springer, men det er ikke sjakk. Svart får tid til å redde seg."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "5k2/p4ppp/8/2p5/3b1P2/8/P1B1b2P/1R5K b - - 2 28",
+          "prompt": "Svart trekker. To løpere kan sette matt sammen.",
+          "hint": "Løperen på d4 dekker g1. Hva kan den andre løperen gjøre?",
+          "explanation": "Lf3 er matt. Løperen sjakker kongen på h1 og dekker g2. Løperen på d4 dekker g1, og på h2 står hvits egen bonde.",
+          "moves": ["e2f3"],
+          "check": "mate",
+          "wrong": {
+            "e2c4": "Løperen truer med sjakk fra d5, men kongen rekker å gå til g2."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r3rk2/p5Rp/1n6/3pB3/8/8/P5PP/4K2R w K - 1 30",
+          "prompt": "Finn matt i ett trekk. Husk alle trekkene kongen kan gjøre.",
+          "hint": "Tårnet på h1 trengs på f-linjen.",
+          "explanation": "0-0 er matt. Tårnet kommer til f1 og sjakker langs f-linjen. Tårnet på g7 dekker e7, f7 og g8, og løperen på e5 dekker tårnet på g7. Tf1 uten rokade er også matt.",
+          "moves": ["e1g1"],
+          "check": "mate",
+          "wrong": {
+            "g7f7": "Kongen slår tårnet på f7."
+          }
+        }
+      ],
+      "recap": [
+        "Se på alle sjakkene du har før hvert trekk.",
+        "Spør: Kan kongen flytte? Kan noe sperre? Kan noen slå brikken som sjakker?",
+        "Er svaret nei på alle tre, er det matt."
+      ]
+    },
+    {
+      "id": "matt-i-2",
+      "title": "Matt i 2",
+      "summary": "Tving fram matten med ett trekk først.",
+      "level": 900,
+      "theme": "mateIn2",
+      "intro": [
+        {
+          "text": "I matt i 2 må det første trekket tvinge motstanderen. Her ofrer hvit dronningen på h7. Det er sjakk, og kongen må slå.",
+          "fen": "5r1k/4Nppp/8/7Q/8/4R3/8/6K1 w - - 0 1",
+          "marked": ["h8"],
+          "arrows": ["h5h7"]
+        },
+        {
+          "text": "Nå er kongen lokket ut på h7, og Th3 er matt. Springeren på e7 dekker både g6 og g8.",
+          "fen": "5r2/4Nppk/8/8/8/4R3/8/6K1 w - - 0 2",
+          "marked": ["g6", "g8"],
+          "arrows": ["e3h3"]
+        },
+        {
+          "text": "Det første trekket trenger ikke å være sjakk. Etter Kf7 har svart bare Kh7, og da er Th1 matt.",
+          "fen": "7k/8/5K2/8/8/8/8/6R1 w - - 0 1",
+          "marked": ["h7"],
+          "arrows": ["f6f7", "g1h1"]
+        }
+      ],
+      "example": {
+        "text": "Svart har flest brikker, men kongen på h6 har få felt.",
+        "fen": "8/R7/6pk/p3rp2/6PP/P4K2/4n3/8 w - - 2 39",
+        "moves": [
+          {
+            "move": "g4g5",
+            "text": "Bonden sjakker. Bonden på h4 dekker den, og tårnet på a7 dekker hele 7. rad."
+          },
+          {
+            "move": "h6h5",
+            "text": "Kongen har bare h5."
+          },
+          {
+            "move": "a7h7",
+            "text": "Matt. Tårnet dekker h-linjen, kongen på f3 dekker g4, og svarts egen bonde står på g6."
+          }
+        ],
+        "check": "good"
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "1r5k/4q1p1/p6p/2ppPR2/7P/3Q2P1/PrB3K1/8 w - - 0 38",
+          "prompt": "Matt i 2. Dronningen vil til h7, men noe står i veien.",
+          "hint": "Hvilken brikke stenger diagonalen fra d3 til h7? Kan den flytte med sjakk?",
+          "explanation": "Tf8+ åpner diagonalen med sjakk. Svart må slå på f8, og så er Dh7 matt. Løperen på c2 dekker dronningen.",
+          "moves": ["f5f8", "b8f8", "d3h7"],
+          "check": "mate",
+          "wrong": {
+            "f5h5": "Diagonalen åpner seg, men svart slår løperen på c2 med sjakk."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/5pk1/6p1/1Q5p/8/2qr3P/B5P1/6RK b - - 9 55",
+          "prompt": "Svart trekker. Matt i 2.",
+          "hint": "Bonden på g2 beskytter kongen på h1. Hvordan kan du tvinge den bort?",
+          "explanation": "Txh3+ tvinger g-bonden til å slå. Da er h3 klar for dronningen, og Dxh3 er matt.",
+          "moves": ["d3h3", "g2h3", "c3h3"],
+          "check": "mate",
+          "wrong": {
+            "c3e5": "Dronningen på b5 slår dronningen din på e5."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/ppp3pp/3p4/2bN4/4P3/5Q2/PqP3PP/7K w - - 0 20",
+          "prompt": "Matt i 2. Svart truer på 1. rad, så du må bruke sjakker.",
+          "hint": "Dronningen vil til f8. Hvilken brikke kan hjelpe med en sjakk først?",
+          "explanation": "Se7+ driver kongen til h8 og dekker g8. Så er Df8 matt. Bonden på d6 sperrer for løperen på c5, så den kan ikke slå.",
+          "moves": ["d5e7", "g8h8", "f3f8"],
+          "check": "mate",
+          "wrong": {
+            "d5c7": "Svart kommer først: Db1+, og så matt på f1.",
+            "f3f7": "Kongen slår dronningen."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/R7/2pk4/p2p3b/P2P4/K1PN4/1P6/7r b - - 2 36",
+          "prompt": "Svart trekker. Tårnet og løperen setter matt i 2.",
+          "hint": "Driv kongen til b3. Hvilken sjakk mangler du da?",
+          "explanation": "Ta1+ driver kongen til b3. Så er Ld1 matt. Tårnet dekker a-linjen, løperen dekker c2, og bøndene på a5 og d5 dekker b4 og c4.",
+          "moves": ["h1a1", "a3b3", "h5d1"],
+          "check": "mate",
+          "wrong": {
+            "h1d1": "Tårnet angriper springeren, men den hopper til f2 og angriper tårnet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "k7/P4p2/1K2pp2/8/1N6/5n1p/5P2/8 w - - 1 43",
+          "prompt": "Matt i 2, men det første trekket er ikke sjakk.",
+          "hint": "Kongen på a8 kan ikke flytte. Hvor vil springeren sette matt, og hvordan kommer den dit trygt?",
+          "explanation": "Sa6 truer Sc7 matt, og svart rekker ikke å stoppe det. Bonden på a7 dekker b8, og kongen din dekker b7 og bonden.",
+          "moves": ["b4a6", "h3h2", "a6c7"],
+          "check": "mate",
+          "wrong": {
+            "b4d5": "Springeren når c7 herfra også, men bonden på e6 slår den."
+          }
+        }
+      ],
+      "recap": [
+        "Prøv sjakkene først, også de som ofrer en brikke.",
+        "Når du ofrer: Sjekk hva motstanderen er tvunget til å svare.",
+        "Virker ingen sjakk? Let etter et stille trekk som truer matt."
+      ]
+    },
+    {
+      "id": "matt-i-3",
+      "title": "Matt i 3",
+      "summary": "Regn på tvungne trekk, ett svar om gangen.",
+      "level": 1500,
+      "theme": "mateIn3",
+      "intro": [
+        {
+          "text": "Nå må du se tre egne trekk fram. Begynn med sjakkene, for da har motstanderen få svar. Her står dronningen på c4 klar bak springeren på f7.",
+          "fen": "5rk1/5Npp/8/8/2Q5/8/8/6K1 w - - 0 1",
+          "marked": ["f7", "g8"],
+          "arrows": ["c4g8"]
+        },
+        {
+          "text": "Tenk også bakover fra matten. Dette er kvelermatt: Svarts egne brikker stenger kongen inne, og springeren på f7 sjakker.",
+          "fen": "6rk/5Npp/8/8/8/8/8/6K1 b - - 0 1",
+          "marked": ["h8", "g8", "g7", "h7"],
+          "arrows": ["f7h8"]
+        },
+        {
+          "text": "Hvordan får hvit tårnet til g8? Ved å ofre dronningen der. Springeren på h6 dekker g8, så kongen kan ikke slå.",
+          "fen": "5r1k/6pp/7N/8/2Q5/8/8/6K1 w - - 0 1",
+          "marked": ["g8"],
+          "arrows": ["c4g8", "h6g8"]
+        }
+      ],
+      "example": {
+        "text": "Her er hele ideen i et parti.",
+        "fen": "5rk1/5Npp/2p5/p1P5/2Qp4/P4P2/4KP2/q7 w - - 8 40",
+        "moves": [
+          {
+            "move": "f7h6",
+            "text": "Dobbeltsjakk fra springeren på h6 og dronningen på c4. Kongen må flytte."
+          },
+          {
+            "move": "g8h8",
+            "text": "Kongen har bare h8."
+          },
+          {
+            "move": "c4g8",
+            "text": "Hvit ofrer dronningen. Springeren dekker g8, så kongen kan ikke slå."
+          },
+          {
+            "move": "f8g8",
+            "text": "Tårnet må slå, og nå står det i veien for kongen."
+          },
+          {
+            "move": "h6f7",
+            "text": "Kvelermatt. Kongen har ingen felt, og ingen kan slå springeren."
+          }
+        ],
+        "check": "good"
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "r7/pp4k1/1bp5/7n/5P2/5B2/P1P3PP/4RR1K b - - 1 27",
+          "prompt": "Svart trekker. Matt i 3. Åpne en linje mot kongen på h1.",
+          "hint": "Tårnet på a8 vil til h-linjen. Hvilken hvit bonde må bort?",
+          "explanation": "Sg3+ tvinger h-bonden til å slå. Da er h-linjen åpen, og Th8+ avgjør. Løperen på b6 dekker g1, og Lh5 utsetter bare matten.",
+          "moves": ["h5g3", "h2g3", "a8h8", "f3h5", "h8h5"],
+          "check": "mate",
+          "wrong": {
+            "a8h8": "Riktig linje, men løperen på f3 slår springeren på h5.",
+            "h5f4": "Du vinner en bonde, men hvit får tid til å forsvare seg."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "3r3k/b1p2Bpp/8/8/PP1n4/B2K4/6r1/5R1R w - - 1 36",
+          "prompt": "Matt i 3. Lokk kongen ut.",
+          "hint": "Løperen på f7 dekker g6 og g8. Hvor må kongen stå for at tårnet skal kunne sette matt?",
+          "explanation": "Txh7+ lokker kongen til h7. Så sjakker det andre tårnet på h1, og løperen på f7 dekker g6 og g8. Th2 utsetter bare matten.",
+          "moves": ["h1h7", "h8h7", "f1h1", "g2h2", "h1h2"],
+          "check": "mate",
+          "wrong": {
+            "f7g6": "Løperen angriper bonden på h7, men tårnet på g2 slår den."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "7k/7p/Q7/8/3q4/8/PP3nPP/5RK1 b - - 3 34",
+          "prompt": "Svart trekker. Matt i 3. Kjenner du igjen mønsteret?",
+          "hint": "Begynn med en dobbeltsjakk. Hvor vil du ha det hvite tårnet til slutt?",
+          "explanation": "Sh3+ er dobbeltsjakk og tvinger kongen til h1. Dg1+ tvinger tårnet til g1, og Sf2 er kvelermatt.",
+          "moves": ["f2h3", "g1h1", "d4g1", "f1g1", "h3f2"],
+          "check": "mate",
+          "wrong": {
+            "f2g4": "Kongen går til h1. Herfra dekker ikke springeren g1, så offeret på g1 virker ikke."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "4r2k/4qQp1/6Pp/p2pr3/1p6/1P6/P1P5/1K1R3R w - - 12 37",
+          "prompt": "Matt i 3. Dronningen står allerede godt på f7.",
+          "hint": "Bonden på g6 vil fram. Hvordan kan du tvinge bort bonden på g7?",
+          "explanation": "Txh6+ tvinger g-bonden til å slå. Så kommer g7+, og kongen må til h7. Bonden blir dronning på g8 med matt, dekket av dronningen på f7.",
+          "moves": ["h1h6", "g7h6", "g6g7", "h8h7", "g7g8q"],
+          "check": "mate",
+          "wrong": {
+            "f7e7": "Dere bytter dronninger, og angrepet er over.",
+            "f7e8": "Dronningen på e7 slår tilbake."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/5p2/2N5/3pB1pp/2bP4/P3qP2/6PP/1R5K w - - 2 30",
+          "prompt": "Matt i 3. Tårnet, løperen og springeren jager kongen sammen.",
+          "hint": "Hver sjakk skal ta fra kongen flere felt. Hvem bør begynne?",
+          "explanation": "Tb8+ og Th8+ driver kongen til g6, og løperen på e5 dekker tårnet på h8. Så er Se7 matt. Springeren dekker f5, løperen dekker f6 og g7, og tårnet dekker h6 og h7.",
+          "moves": ["b1b8", "g8h7", "b8h8", "h7g6", "c6e7"],
+          "check": "mate",
+          "wrong": {
+            "c6e7": "Kongen går til h7, og matten er borte. Tårnet må sjakke først."
+          }
+        }
+      ],
+      "recap": [
+        "Regn på sjakker, slag og trusler, i den rekkefølgen.",
+        "Finn alle svarene motstanderen har før du går videre.",
+        "Lær deg mattbilder som kvelermatt. Da vet du hva du leter etter."
+      ]
+    }
+  ]
 }
