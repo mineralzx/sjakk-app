@@ -12,12 +12,13 @@ interface Weakness {
   limit: number;
 }
 
+/** Tuned by letting the bots play each other and Stockfish at its lowest level (1320). */
 const WEAKNESS: [rating: number, weakness: Weakness][] = [
-  [400, { depth: 3, spread: 14, limit: 55 }],
-  [600, { depth: 4, spread: 9, limit: 45 }],
-  [800, { depth: 5, spread: 6, limit: 36 }],
-  [1000, { depth: 6, spread: 4, limit: 28 }],
-  [1200, { depth: 7, spread: 2.6, limit: 20 }],
+  [400, { depth: 3, spread: 33, limit: 82 }],
+  [600, { depth: 4, spread: 23, limit: 62 }],
+  [800, { depth: 4, spread: 13, limit: 46 }],
+  [1000, { depth: 5, spread: 12, limit: 42 }],
+  [1200, { depth: 6, spread: 9, limit: 35 }],
 ];
 
 function weaknessFor(rating: number): Weakness {
