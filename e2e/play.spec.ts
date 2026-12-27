@@ -51,6 +51,16 @@ test('plays against a bot, takes back a move, gets a hint and gives up', async (
   expect(errors).toEqual([]);
 });
 
+test('says so when the engine cannot be loaded, and can try again', async ({ page, context }) => {
+  await context.route('**/stockfish.wasm', (route) => route.abort());
+  await seed(page, { ...player(1000), currentGame: { botId: 'nora', color: 'w', moves: ['a2a3', 'a7a6', 'h2h3'], helped: false } });
+  await page.goto('./#/spill/parti');
+  await expect(page.getByText('Sjakkmotoren startet ikke')).toBeVisible();
+  await context.unroute('**/stockfish.wasm');
+  await page.getByRole('button', { name: 'Prøv igjen' }).click();
+  await yourTurn(page);
+});
+
 test('stays responsive through many moves', async ({ page }) => {
   await seed(page, { ...player(1000), currentGame: { botId: 'henrik', color: 'w', moves: [], helped: false } });
   await page.goto('./#/spill/parti');
