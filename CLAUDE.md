@@ -22,11 +22,12 @@ A PWA that teaches chess and adapts to the player's level. The full spec is in [
 - `src/adaptive/` – Glicko-2, level test, what to serve next, repetition. Pure functions, no UI
 - `src/board/` – the shared board (drag, tap, promotion), our own piece set, Norwegian notation
 - `src/puzzles/` – puzzle logic (`solver.ts`, `pick.ts` are pure functions) and UI
-- `src/engine/` – Stockfish in a Web Worker, analysis of games, detection of tactics
-- `src/play/` – bots, games and review of mistakes. Bot strength is tuned in `bot-move.ts`
+- `src/engine/` – Stockfish in a Web Worker, detection of tactics
+- `src/play/` – bots, games, and positions to play on from. Bot strength is tuned in `bot-move.ts`
+- `src/review/` – the game reviewer. `verdict.ts` decides what is brilliant, good or a blunder (pure functions, limits at the top)
 - `src/lessons/`, `src/openings/` – lesson player and opening trainer. `types.ts` describes the content files
-- `src/session/`, `src/progress/` – the daily session, progress, export and import
-- `src/content/` – lessons, openings, bots and videos as JSON, made to be edited by hand
+- `src/session/`, `src/progress/` – the daily session (`plan.ts` decides what is in it), progress, export and import
+- `src/content/` – lessons, openings, bots, positions and videos as JSON, made to be edited by hand
 - `src/pages/` – home, level test and settings
 - `src/storage/` – all saved data goes through the `AppStorage` interface
 - `scripts/` – builds the puzzle files, copies Stockfish to `public/stockfish/` (not in Git), and checks content
@@ -39,7 +40,7 @@ A PWA that teaches chess and adapts to the player's level. The full spec is in [
 - Small, clear Git commits. Work on a branch, and ask before pushing to `main`, because that publishes the app.
 - All text in the app is Norwegian bokmål. Code, file names and commits are in English.
 - `chess.js` decides legal moves, mate and stalemate. Never write our own rules.
-- After changing anything in `src/content/`: run `npx vitest run src/lessons/content.test.ts -t "Taktikk"` (or the opening's name in `src/openings/content.test.ts`). Fix the content, not the test.
+- After changing anything in `src/content/`: run `npx vitest run src/lessons/content.test.ts -t "Taktikk"` (or the opening's name in `src/openings/content.test.ts`, or `src/play/positions.test.ts` for positions). Fix the content, not the test.
 - Lesson, opening and line ids are part of saved data. Do not rename them.
 - Videos: one or two specific videos per lesson and opening in `videos.json`, GothamChess first, then other well-known chess channels. Never a search link, never an invented one: add only the `url` and run `npm run videos`, which checks it and fills in title and channel.
 - Load runtime files through `import.meta.env.BASE_URL`, never with a leading slash, or they break on GitHub Pages.

@@ -81,12 +81,11 @@ function PositionResult({ review: { moves }, color }: { review: Review; color: '
   const chances = winChances(moves, color);
   const [first, last] = [chances[0]!, chances.at(-1)!];
   const difference = last - first;
+  const title = moves.at(-1)!.san.endsWith('#') ? (last > 50 ? 'Du satte matt!' : 'Du ble satt matt')
+    : difference > SAME ? 'Du gjorde stillingen bedre'
+    : difference < -SAME ? 'Stillingen ble vanskeligere' : 'Du holdt stillingen';
   return (
-    <Status
-      tone={difference < -SAME ? 'neutral' : 'good'}
-      title={moves.at(-1)!.san.endsWith('#') && last > 50 ? 'Du satte matt!'
-        : difference > SAME ? 'Du gjorde stillingen bedre' : difference < -SAME ? 'Stillingen ble vanskeligere' : 'Du holdt stillingen'}
-    >
+    <Status tone={difference < -SAME ? 'neutral' : 'good'} title={title}>
       <p>Vinnersjansen din gikk fra omtrent {Math.round(first)} % til {Math.round(last)} %.</p>
     </Status>
   );
