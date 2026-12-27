@@ -3,12 +3,22 @@ import { HomeIcon, LearnIcon, PlayIcon, ProgressIcon, PuzzleIcon } from './app/i
 import { href, usePath } from './app/router.ts';
 import { loadData, useData } from './app/store.ts';
 import { PieceDefs } from './board/pieces.tsx';
+import { LearnPage } from './lessons/LearnPage.tsx';
+import { LessonPage } from './lessons/LessonPage.tsx';
+import { LinePage } from './openings/LinePage.tsx';
+import { OpeningPage } from './openings/OpeningPage.tsx';
+import { OpeningsPage } from './openings/OpeningsPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { PlacementPage } from './pages/PlacementPage.tsx';
+import { GamePage } from './play/GamePage.tsx';
+import { PlayPage } from './play/PlayPage.tsx';
+import { ReviewPage } from './play/ReviewPage.tsx';
+import { ProgressPage } from './progress/ProgressPage.tsx';
 import { PuzzlesPage } from './puzzles/PuzzlesPage.tsx';
 import { THEMES } from './puzzles/themes.ts';
 import { TrainingPage } from './puzzles/TrainingPage.tsx';
+import { SessionPage } from './session/SessionPage.tsx';
 
 /** Every section has its own accent colour, set in styles.css. */
 const TABS = [
@@ -57,7 +67,7 @@ export function App() {
   );
 }
 
-function renderPage([page, first, second]: string[]) {
+function renderPage([page, first, second, third]: string[]) {
   switch (page) {
     case 'puzzles': {
       if (first === 'anbefalt') return <TrainingPage key="anbefalt" mode={{ kind: 'recommended' }} />;
@@ -65,6 +75,19 @@ function renderPage([page, first, second]: string[]) {
       const theme = first === 'tema' && THEMES.find(({ id }) => id === second);
       return theme ? <TrainingPage key={theme.id} mode={{ kind: 'theme', theme: theme.id }} /> : <PuzzlesPage />;
     }
+    case 'laer':
+      if (first === 'kurs' && second) return <LessonPage key={second} lessonId={second} />;
+      if (first !== 'apninger') return <LearnPage />;
+      if (second === 'repeter') return <LinePage key="repeter" />;
+      if (second && third) return <LinePage key={`${second}/${third}`} openingId={second} lineId={third} />;
+      return second ? <OpeningPage key={second} openingId={second} /> : <OpeningsPage />;
+    case 'spill':
+      if (first === 'parti') return <GamePage />;
+      return first === 'analyse' && second ? <ReviewPage key={second} gameId={second} /> : <PlayPage />;
+    case 'fremgang':
+      return <ProgressPage />;
+    case 'okt':
+      return <SessionPage />;
     case 'nivatest':
       return <PlacementPage />;
     case 'innstillinger':
