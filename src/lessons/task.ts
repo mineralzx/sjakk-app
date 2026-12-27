@@ -135,7 +135,8 @@ export interface Defence {
 
 /** The engine's answer to the player's move. */
 export async function defend(engine: Engine, { goal }: PlayTask, fen: string): Promise<Defence> {
-  let { best, lines } = await engine.search(fen, { depth: 12 });
+  // The time limit is for slow phones: with a queen on the board, a search by depth alone can take many seconds.
+  let { best, lines } = await engine.search(fen, { depth: 12, movetime: 1500 });
   let outOfReach = isOutOfReach(goal, lines[0]!.score);
   if (outOfReach) {
     // Look deeper before telling the player that it is over.
