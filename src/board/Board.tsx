@@ -1,6 +1,6 @@
 import { Chess, type Square } from 'chess.js';
 import { useMemo, useState, type CSSProperties } from 'react';
-import { Chessboard } from 'react-chessboard';
+import { Chessboard, defaultArrowOptions } from 'react-chessboard';
 import { PieceImage, pieces } from './pieces.tsx';
 
 const PROMOTIONS = ['q', 'r', 'b', 'n'] as const;
@@ -12,12 +12,13 @@ interface BoardProps {
   lastMove?: { from: string; to: string } | null;
   /** Squares to point out, for hints. */
   marked?: string[];
+  arrows?: { from: string; to: string; tone: 'good' | 'bad' | 'hint' }[];
   /** Called with a legal move in UCI. Leave it out to lock the board. */
   onMove?: (uci: string) => void;
 }
 
 /** The board used everywhere in the app: drag or tap to move, with promotion. */
-export function Board({ fen, orientation, lastMove, marked = [], onMove }: BoardProps) {
+export function Board({ fen, orientation, lastMove, marked = [], arrows = [], onMove }: BoardProps) {
   const game = useMemo(() => new Chess(fen), [fen]);
   // Tied to the position, so they disappear by themselves when it changes.
   const [selection, setSelection] = useState<{ fen: string; square: Square } | null>(null);
@@ -77,6 +78,8 @@ export function Board({ fen, orientation, lastMove, marked = [], onMove }: Board
           boardOrientation: orientation === 'w' ? 'white' : 'black',
           allowDragging: Boolean(onMove) && !pending,
           allowDrawingArrows: false,
+          arrows: arrows.map(({ from, to, tone }) => ({ startSquare: from, endSquare: to, color: `var(--arrow-${tone})` })),
+          arrowOptions: { ...defaultArrowOptions, opacity: 0.88 },
           dragActivationDistance: 6,
           animationDurationInMs: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200,
           canDragPiece: ({ piece }) => piece.pieceType[0] === game.turn(),

@@ -31,6 +31,9 @@
   --board-check: rgb(225 30 50 / 0.9);
   --board-hint: #d81b72;
   --board-radius: 12px;
+  --arrow-good: #0a8f5f;
+  --arrow-bad: #d6243f;
+  --arrow-hint: #d81b72;
   --board-notation: 0.625rem;
 
   --nav-height: 62px;
@@ -784,6 +787,140 @@ input[type='number'] {
   font: inherit;
   font-size: 0.8125rem;
   cursor: pointer;
+}
+
+/* ---------- Bots ---------- */
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.avatar .piece {
+  width: 78%;
+  height: 78%;
+}
+
+.board-aside .avatar {
+  width: 38px;
+  height: 38px;
+}
+
+.bot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.bot {
+  display: grid;
+  justify-items: center;
+  gap: 0.125rem;
+  padding: 0.75rem 0.25rem 0.625rem;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bot .avatar {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.25rem;
+}
+
+.bot span:last-child {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bot[aria-pressed='true'] {
+  border-color: var(--accent);
+  outline: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.segmented {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 17px;
+  background: var(--accent-soft);
+}
+
+.segmented button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.compare p {
+  padding: 0.5rem 0.875rem 0.625rem;
+  border-radius: 16px;
+}
+
+.compare span {
+  display: block;
+  font-size: 0.875rem;
+}
+
+.compare strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.compare-bad {
+  background: color-mix(in oklab, var(--bad) 13%, var(--surface));
+}
+
+.compare-good {
+  background: color-mix(in oklab, var(--good) 13%, var(--surface));
+}
+
+dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(18 8 45 / 0.6);
+}
+
+dialog .row {
+  margin-top: 1rem;
+}
+
+dialog .row .button {
+  flex: 1;
+  padding: 0 0.5rem;
 }
 
 /* The board is as wide as the screen allows, with the buttons in thumb reach. */
