@@ -45,6 +45,8 @@ describe('storage', () => {
   });
 });
 
+const damaged = (data: object) => JSON.stringify({ app: 'sjakktrener', version: 1, data: { ...FULL, ...data } });
+
 describe('backup', () => {
   it('survives a round trip', () => {
     expect(readBackup(createBackup(FULL))).toEqual(FULL);
@@ -54,6 +56,10 @@ describe('backup', () => {
     ['not JSON', 'hei', /gyldig JSON/],
     ['another file', '{"a":1}', /ikke en sikkerhetskopi/],
     ['a newer version', JSON.stringify({ app: 'sjakktrener', version: 99, data: {} }), /nyere versjon/],
+    ['an unknown theme', damaged({ ratings: { ...FULL.ratings, themes: { tull: newRating(900) } } }), /skadet/],
+    ['a game without moves', damaged({ currentGame: { botId: 'ella', color: 'w', helped: false } }), /skadet/],
+    ['a review without a puzzle', damaged({ reviews: [{ id: 'puzzle:x', kind: 'puzzle', step: 0, due: 5 }] }), /skadet/],
+    ['a broken profile', damaged({ settings: { ...FULL.settings, profile: 'x' } }), /skadet/],
     ['damaged ratings', JSON.stringify({ app: 'sjakktrener', version: 1, data: { ratings: { puzzles: 5 } } }), /skadet/],
   ])('refuses %s', (_, text, message) => {
     expect(() => readBackup(text)).toThrow(message);

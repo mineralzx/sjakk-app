@@ -29,23 +29,35 @@ export function readBackup(text: string): AppData {
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
+const isList = (value: unknown, of: 'string' | 'number'): value is unknown[] =>
+  Array.isArray(value) && value.every((item) => typeof item === of);
 const isRating = (value: unknown) =>
   isObject(value) && [value.rating, value.deviation, value.volatility].every((n) => Number.isFinite(n));
 
 function isValid(data: AppData): boolean {
   const themeIds = new Set<string>(THEMES.map(({ id }) => id));
+  const isThemes = (value: unknown) => isList(value, 'string') && value.every((id) => themeIds.has(id as string));
+  const isGame = (value: unknown) => isObject(value) && typeof value.botId === 'string' && isList(value.moves, 'string');
+  const { settings } = data;
+  const test = settings?.profile?.test;
   const lists = [data.attempts, data.reviews, data.lessons, data.games];
   return (
-    isObject(data.settings) &&
+    isObject(settings) &&
+    (settings.profile === null || isObject(settings.profile)) &&
+    (!test || (Number.isFinite(test.rating) && isThemes(test.strengths) && isThemes(test.weaknesses))) &&
     isObject(data.ratings) &&
     isRating(data.ratings.puzzles) &&
     isRating(data.ratings.bots) &&
     isObject(data.ratings.themes) &&
     Object.entries(data.ratings.themes).every(([id, rating]) => themeIds.has(id) && isRating(rating)) &&
     lists.every((list) => Array.isArray(list) && list.every((item) => isObject(item) && typeof item.id === 'string')) &&
-    data.attempts.every(({ time, ratingAfter }) => Number.isFinite(time) && Number.isFinite(ratingAfter)) &&
-    data.games.every(({ time, moves }) => Number.isFinite(time) && Array.isArray(moves)) &&
-    data.reviews.every((r) => Number.isFinite(r.due) && (r.kind === 'line' || (isObject(r.puzzle) && Array.isArray(r.puzzle.moves)))) &&
-    Array.isArray(data.sessionDays)
+    data.attempts.every(({ time, ratingAfter, themes }) => Number.isFinite(time) && Number.isFinite(ratingAfter) && isThemes(themes)) &&
+    data.lessons.every(({ time, firstTry, tasks }) => [time, firstTry, tasks].every(Number.isFinite)) &&
+    data.games.every((game) => Number.isFinite(game.time) && Number.isFinite(game.ratingAfter) && isGame(game)) &&
+    (data.currentGame === null || isGame(data.currentGame)) &&
+    data.reviews.every((r) => Number.isFinite(r.due) && (r.kind === 'line'
+      ? typeof r.opening === 'string' && typeof r.line === 'string'
+      : isObject(r.puzzle) && typeof r.puzzle.fen === 'string' && isList(r.puzzle.moves, 'string') && isThemes(r.puzzle.themes))) &&
+    isList(data.sessionDays, 'string')
   );
 }

@@ -63,6 +63,7 @@ export function AboutPage() {
       </p>
       <h2>Personvern</h2>
       <p>Fremgangen din lagres bare i denne nettleseren. Appen har ingen innlogging og sender ingen data om deg.</p>
+      <p>Nettleseren kan slette det som er lagret. <a href={href('fremgang')}>Last ned en sikkerhetskopi</a> av og til.</p>
     </div>
   );
 }

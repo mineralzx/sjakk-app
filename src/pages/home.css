@@ -1,0 +1,29 @@
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-header .icon-link {
+  margin: 0 -0.5rem 0 0;
+}
+
+.card.home-figure {
+  gap: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home-figure strong {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.home-figure span {
+  color: var(--muted);
+}
+
+a.home-figure:hover {
+  outline: 1.5px solid var(--accent);
+}
