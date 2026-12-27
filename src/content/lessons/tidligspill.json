@@ -2,5 +2,666 @@
   "id": "tidligspill",
   "title": "Tidligspill",
   "description": "Kom godt i gang de første ti trekkene.",
-  "lessons": []
+  "lessons": [
+    {
+      "id": "sentrum",
+      "title": "Sentrum",
+      "summary": "Derfor begynner partiet midt på brettet.",
+      "level": 500,
+      "intro": [
+        {
+          "text": "De fire feltene midt på brettet kalles sentrum. I åpningen kjemper begge spillerne om dem.",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "marked": ["d4", "e4", "d5", "e5"]
+        },
+        {
+          "text": "Brikker i midten når lengst. Springeren på e4 dekker åtte felt, men springeren i hjørnet dekker bare to.",
+          "fen": "6k1/8/8/8/4N3/8/8/N5K1 w - - 0 1",
+          "marked": ["c3", "c5", "d2", "d6", "f2", "f6", "g3", "g5", "b3", "c2"]
+        },
+        {
+          "text": "Bonden på e4 tar plass i sentrum. Den åpner også veien for løperen og dronningen.",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "orientation": "w",
+          "arrows": ["f1a6", "d1h5"]
+        },
+        {
+          "text": "Bonden dekker dessuten d5 og f5. Setter svart en brikke der, kan bonden slå den.",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "orientation": "w",
+          "marked": ["d5", "f5"],
+          "arrows": ["e4d5", "e4f5"]
+        }
+      ],
+      "example": {
+        "text": "Her bruker svart tiden på kanten. Se hvor mye plass hvit får.",
+        "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "check": "good",
+        "moves": [
+          {
+            "move": "e2e4",
+            "text": "Hvit setter en bonde i sentrum med en gang."
+          },
+          {
+            "move": "a7a6",
+            "text": "Svart flytter en bonde på kanten. Det gir ingen plass i midten."
+          },
+          {
+            "move": "d2d4",
+            "text": "Da får hvit begge bøndene i sentrum. Sammen dekker de c5, d5, e5 og f5."
+          },
+          {
+            "move": "h7h6",
+            "text": "Enda et trekk på kanten."
+          },
+          {
+            "move": "g1f3",
+            "text": "Springeren beskytter d4 og ser mot e5. Hvit står allerede bedre."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "prompt": "Start partiet: Flytt en bonde to felt, rett inn i sentrum.",
+          "moves": ["e2e4"],
+          "also": ["d2d4"],
+          "check": "good",
+          "hint": "Sentrum er feltene d4, e4, d5 og e5.",
+          "explanation": "Bonden tar plass i midten og åpner veien for brikkene bak.",
+          "wrong": {
+            "a2a4": "Det er langt fra sentrum. Velg en av de to bøndene i midten.",
+            "h2h4": "Det er langt fra sentrum. Velg en av de to bøndene i midten.",
+            "c2c4": "Det er et godt trekk, men bonden havner ved siden av sentrum.",
+            "f2f4": "Bonden havner ved siden av sentrum, og kongen blir litt mer utsatt."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+          "prompt": "Du har svart. Ta din del av sentrum: Flytt en bonde to felt, rett inn i midten.",
+          "moves": ["e7e5"],
+          "also": ["d7d5"],
+          "check": "good",
+          "hint": "De ledige sentrumsfeltene på din side er d5 og e5.",
+          "explanation": "Nå har også svart en bonde i midten, og hvit får ikke hele sentrum gratis.",
+          "wrong": {
+            "c7c5": "Det er en kjent åpning, men bonden havner ved siden av sentrum. Prøv et av feltene i midten.",
+            "e7e6": "Det er et godt trekk, men bonden gikk bare ett felt. Prøv å gå helt inn i midten.",
+            "a7a5": "Det er langt fra sentrum. Velg en av de to bøndene i midten.",
+            "h7h5": "Det er langt fra sentrum. Velg en av de to bøndene i midten."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "prompt": "Svart gikk bare ett felt. Sett enda en bonde i sentrum, ved siden av den du har.",
+          "moves": ["d2d4"],
+          "check": "good",
+          "hint": "Bonden på e4 vil ha en makker på d4.",
+          "explanation": "To bønder side om side i midten gir god plass og dekker c5, d5, e5 og f5.",
+          "wrong": {
+            "d2d3": "Det beskytter e4, men her kan du ta mer plass. Gå to felt.",
+            "f2f4": "Bonden står ved siden av e4, men ikke i sentrum. Se på den andre siden."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+          "prompt": "Du har svart. Hvit angriper bonden på e5. Beskytt den med en springer.",
+          "moves": ["b8c6"],
+          "check": "good",
+          "hint": "Den ene springeren kan gå til et felt der den ser e5.",
+          "explanation": "Fra c6 beskytter springeren e5 og ser også mot d4. Du holder sentrum og får ut en brikke.",
+          "wrong": {
+            "g8f6": "Springeren angriper e4, men den beskytter ikke e5.",
+            "f7f6": "Det beskytter e5, men åpner veien mot kongen din. Bruk en springer.",
+            "d7d6": "Det beskytter e5, men her skal du bruke en springer."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "prompt": "Svart slo bonden din i sentrum. Slå tilbake med riktig brikke.",
+          "moves": ["f3d4"],
+          "check": "good",
+          "hint": "Springeren på c6 passer på d4. Hvilken brikke tåler du at svart slår?",
+          "explanation": "Nå står springeren midt på brettet. Slår svart den, slår dronningen din tilbake.",
+          "wrong": {
+            "d1d4": "Da slår springeren på c6 dronningen din."
+          }
+        }
+      ],
+      "recap": [
+        "Sentrum er feltene d4, e4, d5 og e5.",
+        "Start med en bonde i midten. Det gir plass og åpner for brikkene.",
+        "Brikker i midten når flere felt enn brikker på kanten."
+      ]
+    },
+    {
+      "id": "utvikling",
+      "title": "Utvikling",
+      "summary": "Få alle brikkene med i spillet.",
+      "level": 600,
+      "intro": [
+        {
+          "text": "Å utvikle betyr å flytte brikkene ut til gode felt. Begynn med springerne og løperne. De kalles lette brikker.",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "marked": ["b1", "c1", "f1", "g1"]
+        },
+        {
+          "text": "Springerne passer ofte på f3 og c3. Derfra dekker de alle de fire feltene i sentrum.",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "marked": ["d4", "e4", "d5", "e5"],
+          "arrows": ["g1f3", "b1c3"]
+        },
+        {
+          "text": "Løperne vil ha lange, åpne diagonaler. Fra c4 ser løperen helt til f7, rett ved den svarte kongen.",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "marked": ["f7"],
+          "arrows": ["f1c4", "c4f7"]
+        },
+        {
+          "text": "Flytt helst hver brikke bare én gang i starten. Her har hvit tre brikker ute. Svart har flyttet den samme springeren tre ganger og har bare én.",
+          "fen": "r1bqkbnr/pppppppp/2n5/8/2B1P3/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 6 4",
+          "orientation": "w",
+          "marked": ["c3", "f3", "c4", "c6"]
+        },
+        {
+          "text": "Når de lette brikkene og dronningen er ute og kongen har rokert, ser tårnene hverandre. Da er utviklingen ferdig.",
+          "fen": "r1bq1rk1/ppp2ppp/1bnp1n2/4p3/2B1P3/2NPBN2/PPPQ1PPP/R4RK1 b - - 5 8",
+          "orientation": "w",
+          "marked": ["a1", "f1"],
+          "arrows": ["a1f1"]
+        }
+      ],
+      "example": {
+        "text": "Begge spillerne får ut en ny brikke i hvert trekk.",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "check": "good",
+        "moves": [
+          {
+            "move": "g1f3",
+            "text": "Springeren går ut og angriper bonden på e5 samtidig."
+          },
+          {
+            "move": "b8c6",
+            "text": "Svart beskytter bonden og utvikler en springer."
+          },
+          {
+            "move": "b1c3",
+            "text": "Den andre springeren går også mot midten og beskytter e4."
+          },
+          {
+            "move": "g8f6",
+            "text": "Svart gjør det samme og ser mot e4."
+          },
+          {
+            "move": "f1b5",
+            "text": "Løperen går ut og presser springeren som beskytter e5. Nå kan hvit rokere i neste trekk."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+          "prompt": "Utvikle en springer og angrip bonden på e5.",
+          "moves": ["g1f3"],
+          "check": "good",
+          "hint": "Fra f3 ser springeren både d4 og e5.",
+          "explanation": "Springeren er ute, og svart må bruke et trekk på å passe på e5.",
+          "wrong": {
+            "b1c3": "Det er god utvikling, men fra c3 angriper ikke springeren e5.",
+            "g1e2": "Springeren er ute, men den angriper ikke e5. Den sperrer også for løperen og dronningen.",
+            "d1h5": "Dronningen angriper e5, men så tidlig blir den lett jaget. Bruk en springer."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "prompt": "Flytt løperen på f1 til et aktivt felt.",
+          "moves": ["f1c4"],
+          "also": ["f1b5"],
+          "check": "good",
+          "hint": "Gå lenger enn til d3, men stopp før feltet der en bonde kan slå løperen.",
+          "explanation": "Løperen har fått en åpen diagonal, og det er klart for kort rokade.",
+          "wrong": {
+            "f1d3": "Der sperrer løperen for bonden på d2, og da blir den andre løperen stengt inne.",
+            "f1e2": "Det er trygt, men litt passivt. Løperen når lenger fra et annet felt.",
+            "f1a6": "Der kan bonden på b7 slå løperen."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+          "prompt": "Du har svart. Utvikle en ny brikke på kongesiden, så du snart kan rokere.",
+          "moves": ["g8f6"],
+          "also": ["f8c5", "f8e7"],
+          "check": "good",
+          "hint": "Løperen på f8 og springeren på g8 må bort før du kan rokere.",
+          "explanation": "En ny brikke er i spill, og du er ett skritt nærmere rokade.",
+          "wrong": {
+            "c6d4": "Springeren er allerede ute. Flytt heller en brikke som ikke har flyttet.",
+            "f8d6": "Der sperrer løperen for bonden på d7, og da blir den andre løperen stengt inne.",
+            "d8f6": "Vent med dronningen. Springeren på g8 trenger feltet f6.",
+            "h7h6": "Det utvikler ingen brikke. Få ut springeren eller løperen først."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+          "prompt": "Utvikle en brikke og angrip den svarte dronningen samtidig.",
+          "moves": ["b1c3"],
+          "check": "good",
+          "hint": "En av springerne kan gå til et felt der den ser d5.",
+          "explanation": "Du fikk ut en springer, og svart må bruke et trekk på å flytte dronningen. Du vant tid.",
+          "wrong": {
+            "c2c4": "Det angriper dronningen, men utvikler ingen brikke.",
+            "g1f3": "Det er god utvikling, men springeren angriper ikke dronningen fra f3.",
+            "d1f3": "Da angriper dronningene hverandre, og svart kan bytte dem. Bruk en springer."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 7",
+          "prompt": "Én av de lette brikkene dine står igjen hjemme. Flytt den til et aktivt felt.",
+          "moves": ["c1g5"],
+          "also": ["c1e3"],
+          "check": "good",
+          "hint": "Bonden på d3 har åpnet diagonalen for den siste løperen.",
+          "explanation": "Nå er alle springerne og løperne ute, og kongen er trygg. Neste skritt er å få med dronningen og tårnene.",
+          "wrong": {
+            "c1d2": "Løperen er ute, men her når den lite. Gå lenger på diagonalen.",
+            "c1f4": "Der kan bonden på e5 slå løperen.",
+            "c1h6": "Der kan bonden på g7 slå løperen.",
+            "f3g5": "Den springeren er allerede ute. Finn brikken som ikke har flyttet."
+          }
+        }
+      ],
+      "recap": [
+        "Få ut springerne og løperne først.",
+        "Flytt en ny brikke i hvert trekk hvis du kan.",
+        "Aller best er et trekk som utvikler og truer noe samtidig."
+      ]
+    },
+    {
+      "id": "kongesikkerhet",
+      "title": "Kongesikkerhet",
+      "summary": "Rokér tidlig, og pass på bøndene foran kongen.",
+      "level": 700,
+      "intro": [
+        {
+          "text": "Midt på brettet er kongen lett å nå. Her er e-linjen åpen, og tårnet gir sjakk til kongen som ble stående i midten.",
+          "fen": "r2qkb1r/ppp2ppp/2n2n2/3p4/3P2b1/3B1N2/PPP2PPP/RNBQR1K1 b kq - 7 7",
+          "orientation": "w",
+          "marked": ["e8"],
+          "arrows": ["e1e8"]
+        },
+        {
+          "text": "Rokér derfor tidlig. Kongen kommer bort fra midten, og tårnet kommer med i spillet.",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "arrows": ["e1g1", "h1f1"]
+        },
+        {
+          "text": "Etter rokaden er bøndene foran kongen et skjold. La dem helst stå i ro.",
+          "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4",
+          "orientation": "w",
+          "marked": ["f2", "g2", "h2"]
+        },
+        {
+          "text": "Her har hvit flyttet g-bonden. Nå dekker ingen bonde f3 og h3 lenger, og svarte brikker kan slippe inn til kongen.",
+          "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P1P1/3P1N2/PPP2P1P/RNBQ1RK1 b kq - 0 6",
+          "orientation": "w",
+          "marked": ["f3", "h3"]
+        }
+      ],
+      "example": {
+        "text": "Svart har ikke rokert, og bøndene på e-linjen er borte. Se hvor fort det blir farlig.",
+        "fen": "rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+        "check": "good",
+        "moves": [
+          {
+            "move": "d1e2",
+            "text": "Dronningen angriper springeren på e4. Lenger bak på samme linje står den svarte kongen."
+          },
+          {
+            "move": "e4f6",
+            "text": "Svart redder springeren, men glemmer kongen."
+          },
+          {
+            "move": "e5c6",
+            "text": "Springeren flytter, og da gir dronningen sjakk. Samtidig angriper springeren dronningen på d8."
+          },
+          {
+            "move": "d8e7",
+            "text": "Svart må svare på sjakken og setter dronningen imellom."
+          },
+          {
+            "move": "c6e7",
+            "text": "Hvit vinner dronningen. Det gikk bare fordi kongen sto i midten."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 1 5",
+          "prompt": "Få kongen i sikkerhet.",
+          "moves": ["e1g1"],
+          "check": "good",
+          "hint": "Det er tomt mellom kongen og tårnet på h1.",
+          "explanation": "Kongen står trygt bak tre bønder, og tårnet er kommet ut av hjørnet.",
+          "wrong": {
+            "e1e2": "Kongen står fortsatt i midten, og nå kan du ikke rokere lenger.",
+            "e1f1": "Nå kan du ikke rokere lenger, og tårnet blir stengt inne i hjørnet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+          "prompt": "Du har svart. Hvit har flyttet bøndene ved kongen. Sett matt i ett trekk.",
+          "moves": ["d8h4"],
+          "check": "mate",
+          "hint": "Diagonalen fra h4 til e1 er åpen.",
+          "explanation": "f-bonden og g-bonden hadde flyttet, så ingenting kunne stoppe dronningen. Dette er den raskeste matten i sjakk."
+        },
+        {
+          "kind": "find",
+          "fen": "rnbqk2r/ppp1bppp/5n2/3p4/3P4/3B1N2/PPP2PPP/RNBQ1RK1 b kq - 5 6",
+          "prompt": "Du har svart. E-linjen er åpen, og det hvite tårnet kan snart gå til e1. Få kongen bort fra linjen.",
+          "moves": ["e8g8"],
+          "check": "good",
+          "hint": "Springeren og løperen er ute, så veien er klar.",
+          "explanation": "Etter 0-0 står kongen trygt på g8. Nå gjør det ikke noe om tårnet kommer til e1.",
+          "wrong": {
+            "b8c6": "Det er god utvikling, men kongen står fortsatt på e-linjen. Få den i sikkerhet først.",
+            "e8f8": "Kongen er borte fra linjen, men tårnet på h8 blir stengt inne. Det finnes et bedre trekk.",
+            "e8d7": "Kongen er borte fra linjen, men den står fortsatt utsatt i midten."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkb1r/1pp2ppp/p1p5/4N3/4n3/8/PPPP1PPP/RNBQ1RK1 w kq - 0 7",
+          "prompt": "Svart tok en bonde i stedet for å rokere. Bruk tårnet på den åpne e-linjen.",
+          "moves": ["f1e1"],
+          "check": "only",
+          "hint": "Angrip springeren på e4. Kongen står på samme linje.",
+          "explanation": "Springeren på e4 er i trøbbel. Flytter den, kan springeren din på e5 gå bort med sjakk fra tårnet."
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkb1r/pppp1ppp/2n5/1n2N3/8/8/PPPP1PPP/RNBQR1K1 w kq - 0 7",
+          "prompt": "Kongen på e8 står på samme linje som tårnet ditt. Flytt springeren slik at tårnet gir sjakk og dronningen blir angrepet.",
+          "moves": ["e5c6"],
+          "check": "only",
+          "hint": "Finn feltet der springeren angriper d8.",
+          "explanation": "Tårnet gir sjakk, og springeren angriper dronningen. Svart rekker bare å redde kongen, og du vinner dronningen.",
+          "wrong": {
+            "e5f7": "Tårnet gir sjakk, men kongen kan slå springeren på f7.",
+            "e5g6": "Tårnet gir sjakk, men springeren angriper bare tårnet på h8. Du kan vinne mer."
+          }
+        }
+      ],
+      "recap": [
+        "Rokér tidlig, helst før linjene i midten åpner seg.",
+        "La bøndene foran kongen stå i ro.",
+        "Står motstanderens konge i midten, bør du se etter åpne linjer mot den."
+      ]
+    },
+    {
+      "id": "vanlige-feil",
+      "title": "Vanlige feil i åpningen",
+      "summary": "Tre feil mange gjør, og hvordan du straffer dem.",
+      "level": 800,
+      "intro": [
+        {
+          "text": "Feil 1: Dronningen går for tidlig ut. Her angriper den svarte springeren både dronningen og løperen, og hvit må bruke tid på å redde dem.",
+          "fen": "r1bqkbnr/pp1ppppp/8/2p1n3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+          "orientation": "w",
+          "arrows": ["e5f3", "e5c4"]
+        },
+        {
+          "text": "Feil 2: Den samme brikken flytter mange ganger. Svart har brukt alle fire trekkene på én springer, og hvit har fått hele sentrum.",
+          "fen": "rnbqkb1r/pppppppp/4n3/4P3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 5",
+          "orientation": "w",
+          "marked": ["e6", "d4", "e5"]
+        },
+        {
+          "text": "I starten er f2 og f7 de svakeste feltene. Bare kongen passer på bonden der.",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "marked": ["f2", "f7"],
+          "arrows": ["e1f2", "e8f7"]
+        },
+        {
+          "text": "Feil 3: f-bonden flytter tidlig. Da åpner diagonalen fra h5 til den svarte kongen seg.",
+          "fen": "rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+          "orientation": "w",
+          "marked": ["f7", "g6"],
+          "arrows": ["h5e8"]
+        }
+      ],
+      "example": {
+        "text": "Svart har beskyttet e5 med f6. Det ser trygt ut, men er en feil.",
+        "fen": "rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+        "check": "good",
+        "moves": [
+          {
+            "move": "f3e5",
+            "text": "Hvit slår likevel. Springeren åpner veien for dronningen."
+          },
+          {
+            "move": "f6e5",
+            "text": "Svart tar springeren."
+          },
+          {
+            "move": "d1h5",
+            "text": "Dronningen gir sjakk på diagonalen som f-bonden åpnet."
+          },
+          {
+            "move": "e8e7",
+            "text": "Kongen må ut i midten. Etter g6 ville Dxe5+ angrepet både kongen og tårnet på h8."
+          },
+          {
+            "move": "h5e5",
+            "text": "Hvit slår bonden med ny sjakk. Kongen blir jaget videre, og hvit står mye bedre."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+          "prompt": "Svart flyttet den samme springeren to ganger. Du kan slå på d4 eller e5. Hvilket slag er riktig?",
+          "moves": ["f3d4"],
+          "check": "good",
+          "hint": "Sjekk hva den svarte dronningen kan gjøre hvis springeren din går til e5.",
+          "explanation": "Du bytter springere. Da har du en løper ute, mens svart ikke har noen brikker i spill.",
+          "wrong": {
+            "f3e5": "Det er en felle. Etter Dg5 angriper dronningen både springeren på e5 og bonden på g2."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rnb1kbnr/pppp1ppp/5q2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+          "prompt": "Svart tok dronningen tidlig ut. Utvikle en springer, og jag dronningen med den i neste trekk.",
+          "moves": ["b1c3", "b8c6", "c3d5"],
+          "check": "good",
+          "hint": "Fra d5 angriper springeren f6. Hvordan kommer den dit på to trekk?",
+          "explanation": "Springeren på d5 angriper dronningen og ser også mot c7. Der kan den gi gaffel på kongen og tårnet.",
+          "wrong": {
+            "f1c4": "Det er god utvikling, men løperen kan ikke jage dronningen i neste trekk.",
+            "h2h3": "Det utvikler ingen brikke. Bruk springeren på b1."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+          "prompt": "Du har svart. Hvit angriper f7 med både springeren og løperen. Steng diagonalen til løperen.",
+          "moves": ["d7d5"],
+          "check": "only",
+          "hint": "En bonde kan stille seg midt i løperens vei.",
+          "explanation": "Bonden stopper løperen og tar plass i sentrum samtidig. Trusselen mot f7 er borte for nå.",
+          "wrong": {
+            "h7h6": "Da slår springeren på f7 og angriper både dronningen og tårnet på h8.",
+            "d8e7": "Dronningen passer på f7, men hvit kan likevel slå der med løperen. Steng heller diagonalen.",
+            "f8c5": "Det er god utvikling, men f7 er fortsatt angrepet to ganger."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6",
+          "prompt": "Svart utviklet en brikke uten å se etter trusselen. Sett matt i ett trekk.",
+          "moves": ["e4d6"],
+          "check": "mate",
+          "hint": "Dronningen på e2 ser langs e-linjen mot kongen. Kan bonden på e7 flytte seg fra linjen?",
+          "explanation": "Bonden på e7 kan ikke slå springeren, for da ville dronningen på e2 angrepet kongen. Se alltid hva motstanderen truer med."
+        }
+      ],
+      "recap": [
+        "Vent med dronningen til noen av de lette brikkene er ute.",
+        "Ikke flytt den samme brikken flere ganger uten god grunn.",
+        "Pass på f7 og f2, og la f-bonden stå.",
+        "Spør deg før hvert trekk: Hva truer motstanderen med?"
+      ]
+    },
+    {
+      "id": "skolematt",
+      "title": "Skolematt",
+      "summary": "Slik virker den, og slik stopper du den.",
+      "level": 650,
+      "theme": "mateIn1",
+      "intro": [
+        {
+          "text": "Skolematt er et raskt angrep på f7. Løperen og dronningen ser mot samme bonde, og bare kongen passer på den.",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "orientation": "w",
+          "marked": ["f7"],
+          "arrows": ["c4f7", "h5f7"]
+        },
+        {
+          "text": "Overser svart trusselen, er Dxf7 matt. Kongen kan ikke slå dronningen, for løperen på c4 passer på den.",
+          "fen": "r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4",
+          "orientation": "w",
+          "marked": ["e8"],
+          "arrows": ["c4f7"]
+        },
+        {
+          "text": "Slik stopper svart det: Bonden går til g6. Den stenger dronningens vei til f7 og angriper dronningen samtidig.",
+          "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+          "orientation": "w",
+          "marked": ["g6"],
+          "arrows": ["g6h5"]
+        },
+        {
+          "text": "Hvit prøver ofte igjen fra f3. Da setter svart springeren på f6, og veien til f7 er stengt.",
+          "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",
+          "orientation": "w",
+          "marked": ["f6"],
+          "arrows": ["f3f6"]
+        }
+      ],
+      "example": {
+        "text": "Nå ser vi det fra svarts side. Hvit truer matt på f7.",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+        "check": "good",
+        "moves": [
+          {
+            "move": "g7g6",
+            "text": "Bonden stenger veien til f7 og angriper dronningen."
+          },
+          {
+            "move": "h5f3",
+            "text": "Dronningen flytter og truer matt på f7 en gang til."
+          },
+          {
+            "move": "g8f6",
+            "text": "Springeren stenger f-linjen. Samtidig er enda en brikke ute."
+          },
+          {
+            "move": "g1e2",
+            "text": "Hvit utvikler en springer. Den kan ikke gå til f3, for der står dronningen."
+          },
+          {
+            "move": "f8g7",
+            "text": "Løperen går ut, og svart kan rokere i neste trekk. Angrepet er stoppet."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+          "prompt": "Svart overså trusselen. Sett matt i ett trekk.",
+          "moves": ["h5f7"],
+          "check": "mate",
+          "hint": "Løperen og dronningen ser mot samme bonde.",
+          "explanation": "Dronningen på f7 er beskyttet av løperen, og kongen har ingen felt å gå til.",
+          "wrong": {
+            "c4f7": "Det er sjakk, men kongen kan gå til e7."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "prompt": "Du har svart. Hvit truer matt på f7. Stopp trusselen og angrip dronningen i samme trekk.",
+          "moves": ["g7g6"],
+          "check": "good",
+          "hint": "En bonde kan stille seg mellom h5 og f7.",
+          "explanation": "Bonden på g6 stenger veien til f7, og dronningen må flytte. Du vinner tid.",
+          "wrong": {
+            "g8f6": "Springeren angriper dronningen, men Dxf7 er matt.",
+            "d8e7": "Det stopper matten, men angriper ikke dronningen. Finn et trekk som gjør begge deler.",
+            "d8f6": "Det stopper matten, men angriper ikke dronningen. Finn et trekk som gjør begge deler."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+          "prompt": "Du har svart. Nå kommer dronningen fra f3 og truer matt på f7. Steng f-linjen med en springer.",
+          "moves": ["g8f6"],
+          "check": "good",
+          "hint": "Springeren på g8 kan stille seg mellom f3 og f7.",
+          "explanation": "Springeren stenger linjen, og du har fått ut enda en brikke.",
+          "wrong": {
+            "c6d4": "Springeren angriper dronningen, men Dxf7 er matt.",
+            "g8h6": "Springeren passer på f7, men står dårlig på kanten. Steng linjen i stedet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+          "prompt": "Du har svart. Hvit tok dronningen ut med en gang og angriper e5. Beskytt bonden med en springer.",
+          "moves": ["b8c6"],
+          "check": "good",
+          "hint": "Se på hvilken bonde dronningen angriper før du jager den.",
+          "explanation": "Springeren beskytter e5 og er i spill. Nå kan du svare på Lc4 med g6.",
+          "wrong": {
+            "g7g6": "For tidlig! Etter Dxe5+ angriper dronningen både kongen og tårnet på h8.",
+            "g8f6": "Springeren angriper dronningen, men da kan den slå bonden på e5 med sjakk."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/1Q6/PPPP1PPP/RNB1K1NR b KQkq - 3 5",
+          "prompt": "Du har svart. Dronningen gikk til b3 og hjelper løperen mot f7. Finn trekket som straffer det.",
+          "moves": ["c6d4"],
+          "check": "only",
+          "hint": "Angrip dronningen med springeren på c6.",
+          "explanation": "Springeren angriper dronningen og ser mot c2, der den kan gi gaffel på kongen og tårnet. Etter Lxf7+ går kongen til e7, og dronningen er fortsatt angrepet.",
+          "wrong": {
+            "f8g7": "Da slår løperen på f7 med sjakk, og du mister en bonde og rokaden.",
+            "d8e7": "Det passer på f7, men du kan få mer ved å angripe dronningen."
+          }
+        }
+      ],
+      "recap": [
+        "Skolematt er dronning og løper mot f7.",
+        "Mot Dh5: Beskytt e5 først, og svar på Lc4 med g6.",
+        "Mot Df3: Sett springeren på f6.",
+        "Mot spillere som kjenner skolematt, blir dronningen bare jaget, og du taper tid."
+      ]
+    }
+  ]
 }

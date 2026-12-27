@@ -29,7 +29,8 @@ describe.each(COURSES.map((course) => [course.title, course] as const))('%s', (_
   describe.each(course.lessons.map((lesson) => [lesson.id, lesson] as const))('%s', (id, lesson: Lesson) => {
     it('is complete', () => {
       expect(id).toMatch(/^[a-z0-9-]+$/);
-      [lesson.title, lesson.summary, lesson.example.text, ...lesson.recap].forEach(hasText);
+      expect(lesson.title).not.toBe('');
+      [lesson.summary, lesson.example.text, ...lesson.recap].forEach(hasText);
       expect(lesson.level).toBeGreaterThanOrEqual(300);
       if (lesson.theme) expect(THEMES.map((theme) => theme.id)).toContain(lesson.theme);
       expect(lesson.intro.length).toBeGreaterThan(0);

@@ -2,5 +2,1026 @@
   "id": "regler",
   "title": "Regler",
   "description": "Slik flytter brikkene, og slik vinner du.",
-  "lessons": []
+  "lessons": [
+    {
+      "id": "brikkene-bonde-tarn-loper",
+      "title": "Bonden, tårnet og løperen",
+      "summary": "Brettet og de tre første brikkene.",
+      "level": 300,
+      "intro": [
+        {
+          "text": "Dette er sjakkbrettet. Hvert felt har et navn: bokstaven nederst og tallet til venstre. Det markerte feltet heter e4.",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "marked": ["e4"]
+        },
+        {
+          "text": "Bonden går rett frem, ett felt om gangen. Fra startfeltet kan den velge å gå to.",
+          "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+          "arrows": ["e2e3", "e2e4"]
+        },
+        {
+          "text": "Å slå betyr å ta en av motstanderens brikker. Bonden slår på skrå fremover, aldri rett frem.",
+          "fen": "4k3/8/8/3ppp2/4P3/8/8/4K3 w - - 0 1",
+          "marked": ["d5", "f5"],
+          "arrows": ["e4d5", "e4f5"]
+        },
+        {
+          "text": "Tårnet går så langt det er ledig: opp og ned langs en linje, eller sidelengs langs en rad. Det kan ikke hoppe over andre brikker.",
+          "fen": "4k3/8/8/8/3R4/8/8/4K3 w - - 0 1",
+          "arrows": ["d4d8", "d4d1", "d4a4", "d4h4"]
+        },
+        {
+          "text": "Løperen går på skrå langs diagonalene, så langt det er ledig. Derfor står den alltid på felt med samme farge.",
+          "fen": "4k3/8/8/8/3B4/8/8/4K3 w - - 0 1",
+          "arrows": ["d4a7", "d4h8", "d4a1", "d4g1"]
+        }
+      ],
+      "example": {
+        "text": "Her ser du alle tre i bruk. Hvit og svart flytter annenhver gang.",
+        "fen": "6k1/p7/8/3p4/8/8/4P3/RB4K1 w - - 0 1",
+        "check": "rule",
+        "moves": [
+          {
+            "move": "e2e4",
+            "text": "Hvit begynner. Bonden står på startfeltet sitt, så den kan gå to felt."
+          },
+          {
+            "move": "d5e4",
+            "text": "Så er det svarts tur. Den svarte bonden slår på skrå og tar den hvite av brettet."
+          },
+          {
+            "move": "b1e4",
+            "text": "Løperen går på skrå til e4 og slår bonden."
+          },
+          {
+            "move": "a7a5",
+            "text": "Svart flytter en bonde to felt fra startfeltet."
+          },
+          {
+            "move": "a1a5",
+            "text": "Tårnet går rett frem på a-linjen og slår bonden."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/8/8/8/8/8/3P4/6K1 w - - 0 1",
+          "prompt": "Flytt bonden to felt frem.",
+          "moves": ["d2d4"],
+          "check": "rule",
+          "hint": "Bonden går rett frem. Fra d2 er det to felt til d4.",
+          "explanation": "Fra startfeltet kan bonden gå ett eller to felt. Senere går den bare ett om gangen.",
+          "wrong": {
+            "d2d3": "Det er et lovlig trekk, men bonden gikk bare ett felt. Prøv å gå to."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/8/8/3nr3/4P3/8/8/6K1 w - - 0 1",
+          "prompt": "Slå en svart brikke med bonden.",
+          "moves": ["e4d5"],
+          "check": "rule",
+          "hint": "Bonden slår på skrå fremover, ikke rett frem.",
+          "explanation": "Springeren på d5 sto på skrå foran bonden. Tårnet på e5 sto rett foran, og det kan bonden ikke slå."
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/2n5/8/8/8/2R2P1b/8/6K1 w - - 0 1",
+          "prompt": "Slå springeren med tårnet.",
+          "moves": ["c3c7"],
+          "check": "rule",
+          "hint": "Springeren er brikken som ligner en hest. Den står på samme linje som tårnet.",
+          "explanation": "Tårnet gikk rett frem på c-linjen. Løperen på h3 kunne det ikke slå, for bonden på f3 sto i veien."
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/8/5q2/5P2/8/8/1B6/5RK1 w - - 0 1",
+          "prompt": "Én av brikkene dine kan slå dronningen på f6. Finn den.",
+          "moves": ["b2f6"],
+          "check": "rule",
+          "hint": "Se etter en brikke som har fri vei på skrå.",
+          "explanation": "Løperen hadde fri diagonal fra b2 til f6. Tårnet var sperret av bonden, og bonden slår ikke rett frem."
+        }
+      ],
+      "recap": [
+        "Bonden går rett frem, men slår på skrå.",
+        "Tårnet går rett, og løperen går på skrå.",
+        "Ingen av dem kan hoppe over andre brikker."
+      ]
+    },
+    {
+      "id": "brikkene-springer-dronning-konge",
+      "title": "Springeren, dronningen og kongen",
+      "summary": "De tre siste brikkene.",
+      "level": 310,
+      "intro": [
+        {
+          "text": "Dronningen er den sterkeste brikken. Den går både som et tårn og som en løper, så langt det er ledig.",
+          "fen": "4k3/8/8/8/3Q4/8/8/4K3 w - - 0 1",
+          "arrows": ["d4d8", "d4d1", "d4a4", "d4h4", "d4a7", "d4h8", "d4a1", "d4g1"]
+        },
+        {
+          "text": "Springeren går som en L: to felt rett frem og så ett til siden, slik pilene viser. L-en kan peke alle veier, så springeren når alle de markerte feltene.",
+          "fen": "6k1/8/8/8/3N4/8/8/6K1 w - - 0 1",
+          "marked": ["b3", "b5", "c2", "c6", "e2", "e6", "f3", "f5"],
+          "arrows": ["d4d6", "d6e6"]
+        },
+        {
+          "text": "Bare springeren kan hoppe over andre brikker. Derfor kan den flytte helt fra starten.",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "arrows": ["b1a3", "b1c3", "g1f3", "g1h3"]
+        },
+        {
+          "text": "Kongen går ett felt om gangen, i alle retninger. Den er den viktigste brikken: Blir den fanget, har du tapt.",
+          "fen": "1k6/8/8/8/4K3/8/8/8 w - - 0 1",
+          "marked": ["d3", "d4", "d5", "e3", "e5", "f3", "f4", "f5"]
+        },
+        {
+          "text": "Kongen kan aldri gå til et felt som motstanderen angriper. Her dekker den svarte kongen de markerte feltene, så dit kan ikke hvit gå.",
+          "fen": "8/8/4k3/8/4K3/8/8/8 w - - 0 1",
+          "marked": ["d5", "e5", "f5"]
+        }
+      ],
+      "example": {
+        "text": "Følg med på hvordan springeren, dronningen og kongen flytter.",
+        "fen": "6k1/p4ppp/8/4p3/n7/5N2/8/3Q2K1 w - - 0 1",
+        "check": "rule",
+        "moves": [
+          {
+            "move": "f3e5",
+            "text": "Springeren går to felt frem og ett til siden. Den slår bonden på e5."
+          },
+          {
+            "move": "h7h6",
+            "text": "Svart flytter en bonde ett felt."
+          },
+          {
+            "move": "d1a4",
+            "text": "Dronningen går på skrå, som en løper, og slår springeren på a4."
+          },
+          {
+            "move": "g8h7",
+            "text": "Kongen går ett felt. Den kan også gå på skrå."
+          },
+          {
+            "move": "a4a7",
+            "text": "Nå går dronningen rett frem, som et tårn, og slår bonden på a7."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/8/2p1p3/6p1/4N3/8/8/6K1 w - - 0 1",
+          "prompt": "Slå en av bøndene med springeren.",
+          "moves": ["e4g5"],
+          "check": "rule",
+          "hint": "Tell to felt i én retning og så ett til siden. Bare én av bøndene står der.",
+          "explanation": "Fra e4 går springeren to felt til høyre og ett frem, til g5. De andre bøndene sto på felt den ikke når."
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/8/b3n3/8/8/8/4Q3/6K1 w - - 0 1",
+          "prompt": "Slå løperen med dronningen.",
+          "moves": ["e2a6"],
+          "check": "rule",
+          "hint": "Løperen står på kanten. Dronningen kan gå på skrå.",
+          "explanation": "Dronningen gikk på skrå fra e2 til a6, slik en løper gjør.",
+          "wrong": {
+            "e2e6": "Det var springeren. Løperen er brikken på a6."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/6k1/8/8/3bK3/5n2/8/8 w - - 0 1",
+          "prompt": "Slå en svart brikke med kongen. Bare én av dem kan slås.",
+          "moves": ["e4f3"],
+          "check": "rule",
+          "hint": "Den ene svarte brikken passer på den andre.",
+          "explanation": "Ingen passet på springeren på f3. Løperen på d4 kunne du ikke slå, for springeren dekket det feltet."
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/8/8/3r4/2pP4/2N5/8/3Q2K1 w - - 0 1",
+          "prompt": "Slå tårnet. Bare én av brikkene dine når frem.",
+          "moves": ["c3d5"],
+          "check": "rule",
+          "hint": "Dronningen er sperret. Hvilken brikke kan hoppe?",
+          "explanation": "Springeren hopper forbi bøndene og slår på d5. Dronningen var sperret av sin egen bonde på d4."
+        }
+      ],
+      "recap": [
+        "Dronningen går både rett og på skrå.",
+        "Springeren går som en L og kan hoppe over andre brikker.",
+        "Kongen går ett felt, men aldri til et felt som er angrepet."
+      ]
+    },
+    {
+      "id": "slag-og-verdi",
+      "title": "Slag og verdi",
+      "summary": "Hva brikkene er verdt, og når det lønner seg å slå.",
+      "level": 330,
+      "intro": [
+        {
+          "text": "Når du slår, flytter du til feltet der motstanderens brikke står, og den brikken tas av brettet. Du velger selv om du vil slå.",
+          "fen": "6k1/8/5r2/8/8/8/1B6/6K1 w - - 0 1",
+          "marked": ["f6"],
+          "arrows": ["b2f6"]
+        },
+        {
+          "text": "Brikkene er ikke like mye verdt. Fra venstre: bonde 1, springer 3, løper 3, tårn 5 og dronning 9. Kongen har ingen poeng, for den kan ikke byttes bort.",
+          "fen": "6k1/8/8/8/1PNBRQ2/8/8/6K1 w - - 0 1",
+          "marked": ["b4", "c4", "d4", "e4", "f4"]
+        },
+        {
+          "text": "Her passer ingen på springeren. Slår tårnet, kan svart ikke slå tilbake. Hvit får 3 poeng gratis.",
+          "fen": "6k1/5ppp/3n4/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "marked": ["d6"],
+          "arrows": ["d1d6"]
+        },
+        {
+          "text": "Nå beskytter bonden på c7 springeren. Slår tårnet, slår bonden tilbake. Da får hvit 3 poeng, men mister 5.",
+          "fen": "6k1/2p2ppp/3n4/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "marked": ["d6"],
+          "arrows": ["d1d6", "c7d6"]
+        }
+      ],
+      "example": {
+        "text": "Regn før du slår: Hva får du, og hva mister du?",
+        "fen": "6k1/5ppp/4p3/3n4/4P3/8/5PPP/3R2K1 w - - 0 1",
+        "check": "good",
+        "moves": [
+          {
+            "move": "e4d5",
+            "text": "Bonden er verdt 1 og slår en springer som er verdt 3. Springeren er beskyttet, men byttet lønner seg likevel."
+          },
+          {
+            "move": "e6d5",
+            "text": "Svart slår tilbake. Hvit har fått 3 poeng og mistet 1."
+          },
+          {
+            "move": "d1d5",
+            "text": "Ingen passer på bonden på d5, så tårnet slår den gratis."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/2p2ppp/3n4/8/b2R4/8/5PPP/6K1 w - - 0 1",
+          "prompt": "Tårnet kan slå to brikker. Slå den som er ubeskyttet.",
+          "moves": ["d4a4"],
+          "check": "only",
+          "hint": "Bonden på c7 passer på den ene. Hvem passer på den andre?",
+          "explanation": "Ingen passet på løperen på a4, så du fikk 3 poeng gratis.",
+          "wrong": {
+            "d4d6": "Bonden på c7 passer på springeren. Du får 3 poeng, men mister tårnet, som er verdt 5."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/5ppp/8/1r3b2/3N4/7P/5PP1/6K1 w - - 0 1",
+          "prompt": "Springeren kan slå to brikker. Slå den som er mest verdt.",
+          "moves": ["d4b5"],
+          "check": "only",
+          "hint": "Et tårn er verdt 5, og en løper er verdt 3.",
+          "explanation": "Tårnet er verdt 5 poeng, og ingen passet på det.",
+          "wrong": {
+            "d4f5": "Løperen er verdt 3, men tårnet er verdt 5. Dessuten kan tårnet slå tilbake på f5."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/5pp1/1p3r1p/n7/8/2B5/P4PPP/1R4K1 w - - 0 1",
+          "prompt": "Løperen kan slå to brikker, og begge er beskyttet. Finn byttet du tjener på.",
+          "moves": ["c3f6"],
+          "check": "only",
+          "hint": "Løperen er verdt 3. Hvilken av brikkene er verdt mer?",
+          "explanation": "Du ga en løper til 3 poeng for et tårn til 5. Da gjør det ikke noe at svart slår tilbake.",
+          "wrong": {
+            "c3a5": "Da bytter du 3 poeng mot 3. Det finnes et bytte som gir deg mer."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "4r1k1/1pp2p1p/n2b2p1/5n2/4P3/6P1/3Q1P1P/R5K1 w - - 0 1",
+          "prompt": "Du kan slå på d6, a6 og f5. Alle tre er beskyttet. Finn slaget som lønner seg.",
+          "moves": ["e4f5"],
+          "check": "only",
+          "hint": "Slå med den brikken som er minst verdt.",
+          "explanation": "En bonde til 1 poeng slo en springer til 3. Når svart slår tilbake, har du fortsatt tjent 2 poeng.",
+          "wrong": {
+            "d2d6": "Bonden på c7 slår tilbake. Du får 3 poeng, men mister dronningen, som er verdt 9.",
+            "a1a6": "Bonden på b7 slår tilbake. Du får 3 poeng, men mister tårnet, som er verdt 5."
+          }
+        }
+      ],
+      "recap": [
+        "Bonde 1, springer 3, løper 3, tårn 5 og dronning 9.",
+        "Se alltid om brikken er beskyttet før du slår.",
+        "Det lønner seg å bytte når du får mer enn du mister."
+      ]
+    },
+    {
+      "id": "sjakk",
+      "title": "Sjakk og utveier",
+      "summary": "Når kongen er angrepet, og de tre utveiene.",
+      "level": 350,
+      "intro": [
+        {
+          "text": "Når en brikke angriper kongen, heter det sjakk. Her gir tårnet sjakk, og svart må svare på det med én gang.",
+          "fen": "4k3/8/8/8/8/8/8/4R1K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["e8"],
+          "arrows": ["e1e8"]
+        },
+        {
+          "text": "Den første utveien er å flytte kongen til et felt som ikke er angrepet.",
+          "fen": "4k3/8/8/8/8/8/8/4R1K1 b - - 0 1",
+          "orientation": "w",
+          "arrows": ["e8d8", "e8d7", "e8f8", "e8f7"]
+        },
+        {
+          "text": "Den andre utveien er å sette en brikke imellom. Her går løperen til e7 og stopper tårnet.",
+          "fen": "4kb2/8/8/8/8/8/8/4R1K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["e7"],
+          "arrows": ["f8e7"]
+        },
+        {
+          "text": "Den tredje utveien er å slå brikken som gir sjakk. Her kan løperen slå tårnet.",
+          "fen": "4k3/8/8/8/1b6/8/8/4R1K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["e1"],
+          "arrows": ["b4e1"]
+        },
+        {
+          "text": "Du kan aldri gjøre et trekk som setter din egen konge i sjakk. Løperen på e7 må bli stående, for den skjermer kongen mot tårnet.",
+          "fen": "4k3/4b3/8/8/8/8/8/4R1K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["e7"],
+          "arrows": ["e1e7"]
+        }
+      ],
+      "example": {
+        "text": "Hvit gir sjakk tre ganger. Svart bruker en ny utvei hver gang.",
+        "fen": "6k1/4b1pp/8/4N3/8/8/4B3/R5K1 w - - 0 1",
+        "check": "rule",
+        "moves": [
+          {
+            "move": "e2c4",
+            "text": "Løperen gir sjakk på skrå, fra c4 til g8."
+          },
+          {
+            "move": "g8h8",
+            "text": "Første utvei: Kongen flytter bort fra diagonalen."
+          },
+          {
+            "move": "a1a8",
+            "text": "Tårnet gir sjakk langs den øverste raden."
+          },
+          {
+            "move": "e7f8",
+            "text": "Andre utvei: Løperen stiller seg imellom."
+          },
+          {
+            "move": "e5g6",
+            "text": "Springeren gir sjakk. Den hopper, så her hjelper det ikke å sette noe imellom."
+          },
+          {
+            "move": "h7g6",
+            "text": "Tredje utvei: Bonden slår springeren."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/p4pp1/7p/8/8/8/5PPP/1R4K1 w - - 0 1",
+          "prompt": "Gi sjakk med tårnet.",
+          "moves": ["b1b8"],
+          "check": "rule",
+          "hint": "Tårnet må stå på samme rad som den svarte kongen.",
+          "explanation": "Fra b8 ser tårnet langs hele raden til kongen på g8."
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/5ppp/8/8/8/7P/5PP1/4r1K1 w - - 0 1",
+          "prompt": "Kongen din står i sjakk. Flytt den til et trygt felt.",
+          "moves": ["g1h2"],
+          "check": "rule",
+          "hint": "Tårnet dekker hele den nederste raden. Kongen må bort fra den.",
+          "explanation": "På h2 står kongen trygt. På f1 og h1 ville tårnet fortsatt angrepet den."
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/5ppp/8/8/2B5/8/5PPP/2r3K1 w - - 0 1",
+          "prompt": "Du står i sjakk, og kongen har ingen felt å gå til. Sett en brikke imellom.",
+          "moves": ["c4f1"],
+          "check": "rule",
+          "hint": "Løperen kan gå tilbake på skrå.",
+          "explanation": "På f1 stopper løperen tårnet, og kongen passer på den."
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/5pp1/7p/8/8/3B1N1P/5PP1/4q1K1 w - - 0 1",
+          "prompt": "Du står i sjakk, og alle tre utveiene er mulige. Finn den beste.",
+          "moves": ["f3e1"],
+          "check": "only",
+          "hint": "Er dronningen på e1 beskyttet?",
+          "explanation": "Springeren slo dronningen, og sjakken er borte. Se alltid først om du kan slå brikken som gir sjakk.",
+          "wrong": {
+            "g1h2": "Kongen er ute av sjakk, men du kan få mye mer. Ingen passer på dronningen.",
+            "d3f1": "Det stopper sjakken, men du kan få mye mer. Ingen passer på dronningen."
+          }
+        }
+      ],
+      "recap": [
+        "Sjakk betyr at kongen er angrepet.",
+        "Utveiene er å flytte kongen, sette noe imellom eller slå angriperen.",
+        "Du kan aldri sette din egen konge i sjakk."
+      ]
+    },
+    {
+      "id": "matt",
+      "title": "Slik setter du matt",
+      "summary": "Målet med partiet, og hvordan du når det.",
+      "level": 370,
+      "theme": "mateIn1",
+      "intro": [
+        {
+          "text": "Matt betyr at kongen står i sjakk og ikke har noen utvei. Da er partiet slutt, og den som satte matt, har vunnet.",
+          "fen": "4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["g8"],
+          "arrows": ["e8g8"]
+        },
+        {
+          "text": "Sjekk de tre utveiene. Tårnet dekker f8 og h8, og svarts egne bønder står på de andre feltene. Svart har ingen brikke som kan slå tårnet eller gå imellom.",
+          "fen": "4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["f8", "h8", "f7", "g7", "h7"]
+        },
+        {
+          "text": "Her er det bare sjakk, ikke matt. Løperen kan gå til f8 og stille seg imellom.",
+          "fen": "4R1k1/5ppp/3b4/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["f8"],
+          "arrows": ["d6f8"]
+        },
+        {
+          "text": "Slik setter dronningen ofte matt: rett foran kongen. Svart kan ikke slå den, for den hvite kongen passer på den.",
+          "fen": "6k1/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+          "orientation": "w",
+          "marked": ["f8", "h8", "f7", "h7"],
+          "arrows": ["g6g7"]
+        }
+      ],
+      "example": {
+        "text": "To tårn kan samarbeide om å sette matt.",
+        "fen": "4k3/8/8/8/8/8/8/RR4K1 w - - 0 1",
+        "check": "good",
+        "moves": [
+          {
+            "move": "b1b7",
+            "text": "Tårnet dekker hele 7. rad. Nå kommer ikke kongen bort fra den øverste raden."
+          },
+          {
+            "move": "e8f8",
+            "text": "Kongen kan bare gå frem og tilbake på 8. rad."
+          },
+          {
+            "move": "a1a8",
+            "text": "Det andre tårnet gir sjakk på 8. rad. 7. rad er stengt, så det er matt."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/p4ppp/1p6/8/8/8/5PPP/3R2K1 w - - 0 1",
+          "prompt": "Sett matt i ett trekk.",
+          "moves": ["d1d8"],
+          "check": "mate",
+          "hint": "Den svarte kongen er stengt inne bak sine egne bønder.",
+          "explanation": "Tårnet gir sjakk langs den øverste raden, og bøndene hindrer kongen i å flykte."
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/3Q4/5K2/8/8/8/8/8 w - - 0 1",
+          "prompt": "Sett matt i ett trekk. Dronningen må ha hjelp av kongen.",
+          "moves": ["d7g7"],
+          "check": "mate",
+          "hint": "Still dronningen rett foran den svarte kongen, på et felt der din egen konge passer på den.",
+          "explanation": "Dronningen på g7 dekker alle feltene rundt kongen. Svart kan ikke slå den, for kongen på f6 passer på.",
+          "wrong": {
+            "d7e8": "Det er sjakk, men kongen kan gå til h7.",
+            "d7d8": "Det er sjakk, men kongen kan gå til h7.",
+            "d7f7": "Det er sjakk, men kongen kan gå til h8."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "5rk1/pp3ppp/8/8/4Q3/3B4/5PPP/6K1 w - - 0 1",
+          "prompt": "Dronningen og løperen ser mot samme felt. Sett matt i ett trekk.",
+          "moves": ["e4h7"],
+          "check": "mate",
+          "hint": "Hvilken bonde ved siden av kongen angriper de begge?",
+          "explanation": "Løperen på d3 passer på dronningen på h7, så kongen kan ikke slå den. Tårnet på f8 sperrer den andre veien ut."
+        },
+        {
+          "kind": "find",
+          "fen": "6rk/pp4pp/8/4N3/8/8/5PPP/6K1 w - - 0 1",
+          "prompt": "Springeren kan gi sjakk på to felt. Bare det ene er matt.",
+          "moves": ["e5f7"],
+          "check": "mate",
+          "hint": "Kongen kan ikke flytte. Finn feltet der svart ikke kan slå springeren.",
+          "explanation": "Kongen er stengt inne av sine egne brikker, og ingen kan slå springeren på f7.",
+          "wrong": {
+            "e5g6": "Det er sjakk, men bonden på h7 kan slå springeren."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/4k3/R7/8/8/8/8/1R4K1 w - - 0 1",
+          "prompt": "Sett matt i to trekk med tårnene.",
+          "moves": ["b1b7", "e7e8", "a6a8"],
+          "check": "mate",
+          "hint": "Tårnet på a6 dekker 6. rad. La det andre tårnet ta 7. rad.",
+          "explanation": "Det ene tårnet jager kongen ut på kanten og sperrer 7. rad. Det andre setter matt på 8. rad."
+        }
+      ],
+      "recap": [
+        "Matt er sjakk uten noen utvei.",
+        "Se etter tre ting: Kan kongen flytte, kan noe settes imellom, og kan angriperen slås?",
+        "Den som setter matt, vinner partiet."
+      ]
+    },
+    {
+      "id": "patt",
+      "title": "Patt og uavgjort",
+      "summary": "Uavgjort når motstanderen ikke kan flytte.",
+      "level": 390,
+      "intro": [
+        {
+          "text": "Svart skal flytte. Kongen står ikke i sjakk, men alle feltene rundt den er dekket. Det heter patt, og partiet er uavgjort.",
+          "fen": "7k/8/6Q1/4K3/8/8/8/8 b - - 0 1",
+          "orientation": "w",
+          "marked": ["g8", "g7", "h7"]
+        },
+        {
+          "text": "Her kan kongen heller ikke flytte, men nå står den i sjakk. Da er det matt. Sjakken er forskjellen.",
+          "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+          "orientation": "w",
+          "marked": ["h8"],
+          "arrows": ["g7h8"]
+        },
+        {
+          "text": "Patt skjer oftest når du leder stort og motstanderen bare har kongen igjen. Spør deg før hvert trekk: Har motstanderen et lovlig trekk? Her kan kongen gå til g8.",
+          "fen": "7k/4Q3/8/5K2/8/8/8/8 b - - 0 1",
+          "orientation": "w",
+          "marked": ["g8"],
+          "arrows": ["h8g8"]
+        },
+        {
+          "text": "Partiet er også uavgjort når ingen har nok brikker til å sette matt, som her. Det samme gjelder når samme stilling kommer tre ganger, eller etter 50 trekk uten slag eller bondetrekk.",
+          "fen": "8/8/4k3/8/8/3BK3/8/8 w - - 0 1"
+        }
+      ],
+      "example": {
+        "text": "Hvit leder stort og vil sette matt, men glemmer patt.",
+        "fen": "6k1/3Q4/8/5K2/8/8/8/8 w - - 0 1",
+        "check": "good",
+        "moves": [
+          {
+            "move": "d7e7",
+            "text": "Dronningen stenger kongen inne i hjørnet. Svart har fortsatt ett felt: h8."
+          },
+          {
+            "move": "g8h8",
+            "text": "Kongen går til det eneste ledige feltet."
+          },
+          {
+            "move": "e7f7",
+            "text": "Her glipper det. Svart står ikke i sjakk, men har ingen lovlige trekk. Det er patt. Etter Kg6 kunne hvit satt matt i neste trekk.",
+            "mistake": true
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "7k/4Q3/8/5K2/8/8/8/8 w - - 0 1",
+          "prompt": "Gjør det bedre enn i eksempelet: Sett matt i to trekk, uten å gi patt.",
+          "moves": ["f5g6", "h8g8", "e7g7"],
+          "also": ["f5f6"],
+          "check": "mate",
+          "hint": "Dronningen står fint. Hent hjelp fra kongen.",
+          "explanation": "Kongen kom nærmere, og svart måtte gå til g8. Da kunne dronningen sette matt med støtte fra kongen.",
+          "wrong": {
+            "e7f7": "Det er patt. Svart har ingen lovlige trekk og står ikke i sjakk."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "7k/8/4Q2K/8/8/8/8/8 w - - 0 1",
+          "prompt": "Sett matt i ett trekk, men pass på patt.",
+          "moves": ["e6e8"],
+          "also": ["e6c8"],
+          "check": "mate",
+          "hint": "Svart må stå i sjakk. Kongen din dekker allerede g7 og h7.",
+          "explanation": "Dronningen gir sjakk langs den øverste raden, og kongen på h6 dekker feltene foran den svarte kongen.",
+          "wrong": {
+            "e6f7": "Det er patt. Svart står ikke i sjakk og har ingen lovlige trekk.",
+            "e6g6": "Det er patt. Svart står ikke i sjakk og har ingen lovlige trekk.",
+            "e6g8": "Ingen passer på dronningen på g8, så kongen slår den. Da er det uavgjort."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "k7/7R/1K6/8/8/8/8/8 w - - 0 1",
+          "prompt": "Nå har du et tårn. Sett matt i ett trekk, men pass på patt.",
+          "moves": ["h7h8"],
+          "check": "mate",
+          "hint": "Kongen din dekker a7 og b7. Gi sjakk på den øverste raden.",
+          "explanation": "Tårnet gir sjakk på 8. rad, og kongen din stenger veien ned.",
+          "wrong": {
+            "h7b7": "Det er patt. Tårnet dekker b8, men gir ikke sjakk."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "3r3k/6p1/7p/8/8/1Q6/5q2/7K w - - 0 1",
+          "prompt": "Du ligger langt under. Bruk patt til å redde uavgjort.",
+          "moves": ["b3g8"],
+          "check": "only",
+          "hint": "Kongen din har ingen lovlige trekk. Hva skjer hvis dronningen også blir borte?",
+          "explanation": "Svart må slå dronningen, enten med kongen eller tårnet. Da har du ingen lovlige trekk og står ikke i sjakk: patt."
+        }
+      ],
+      "recap": [
+        "Patt er ingen lovlige trekk uten sjakk. Da blir det uavgjort.",
+        "Leder du stort, må motstanderen alltid ha et lovlig trekk eller stå i sjakk.",
+        "Ligger du under, kan patt redde deg."
+      ]
+    },
+    {
+      "id": "rokade",
+      "title": "Rokade",
+      "summary": "Få kongen i sikkerhet og tårnet i spill.",
+      "level": 400,
+      "intro": [
+        {
+          "text": "Rokade er det eneste trekket der to brikker flytter. Kongen går to felt mot tårnet, og tårnet går til den andre siden av kongen. Kort rokade skrives 0-0.",
+          "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+          "arrows": ["e1g1", "h1f1"]
+        },
+        {
+          "text": "Slik står brikkene etterpå. Kongen er trygg bak bøndene, og tårnet har kommet ut av hjørnet.",
+          "fen": "4k3/8/8/8/8/8/5PPP/5RK1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["f2", "g2", "h2"]
+        },
+        {
+          "text": "Du kan også rokere til den andre siden. Det heter lang rokade og skrives 0-0-0. Kongen går fortsatt to felt.",
+          "fen": "4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1",
+          "arrows": ["e1c1", "a1d1"]
+        },
+        {
+          "text": "Verken kongen eller tårnet kan ha flyttet før, og feltene mellom dem må være tomme. Her står løperen på f1 i veien.",
+          "fen": "4k3/8/8/8/8/8/5PPP/4KB1R w K - 0 1",
+          "marked": ["f1"]
+        },
+        {
+          "text": "Du kan ikke rokere når kongen står i sjakk. Kongen kan heller ikke gå over eller til et felt som er angrepet. Her dekker det svarte tårnet f1, så kort rokade er ikke lov.",
+          "fen": "5rk1/8/8/8/8/8/6PP/4K2R w K - 0 1",
+          "marked": ["f1"],
+          "arrows": ["f8f1"]
+        }
+      ],
+      "example": {
+        "text": "I et vanlig parti flytter du først ut springeren og løperen. Da blir det plass til rokade.",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "check": "good",
+        "moves": [
+          {
+            "move": "f1c4",
+            "text": "Løperen går ut. Nå er det tomt mellom kongen og tårnet."
+          },
+          {
+            "move": "f8c5",
+            "text": "Svart flytter også ut løperen, men springeren på g8 står ennå i veien for rokade."
+          },
+          {
+            "move": "e1g1",
+            "text": "Kort rokade: Kongen går to felt til g1, og tårnet går til f1."
+          },
+          {
+            "move": "g8f6",
+            "text": "Nå har svart også plass til å rokere."
+          },
+          {
+            "move": "d2d3",
+            "text": "Bonden beskytter e4 og åpner veien for den andre løperen."
+          },
+          {
+            "move": "e8g8",
+            "text": "Svart rokerer, og begge kongene er i sikkerhet."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/5ppp/8/4p3/4P3/8/5PPP/4K2R w K - 0 1",
+          "prompt": "Gjør en kort rokade.",
+          "moves": ["e1g1"],
+          "check": "rule",
+          "hint": "Flytt kongen to felt mot tårnet. Tårnet følger med av seg selv.",
+          "explanation": "Kongen står trygt på g1, og tårnet har kommet til f1.",
+          "wrong": {
+            "e1f1": "Kongen gikk bare ett felt. Da mister du retten til å rokere. Flytt den to felt."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/p4ppp/8/8/8/8/PPP2PPP/R3KBNR w KQ - 0 1",
+          "prompt": "Gjør en lang rokade.",
+          "moves": ["e1c1"],
+          "check": "rule",
+          "hint": "Flytt kongen to felt mot tårnet på a1.",
+          "explanation": "Kongen går til c1, og tårnet havner på d1. Der står det fint på en åpen linje.",
+          "wrong": {
+            "e1d1": "Kongen gikk bare ett felt. Da mister du retten til å rokere. Flytt den to felt."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQ1RK1 b kq - 0 5",
+          "prompt": "Nå har du svart. Gjør en kort rokade.",
+          "moves": ["e8g8"],
+          "check": "rule",
+          "hint": "Svart rokerer på samme måte: Kongen går to felt mot tårnet på h8.",
+          "explanation": "Kongen står på g8 og tårnet på f8. Reglene er de samme for begge farger."
+        },
+        {
+          "kind": "find",
+          "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P4/4PN2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+          "prompt": "Flytt løperen på f1 til d3. Gjør så en kort rokade i neste trekk.",
+          "moves": ["f1d3", "f8d6", "e1g1"],
+          "check": "rule",
+          "hint": "Løperen må bort først, for den står mellom kongen og tårnet.",
+          "explanation": "Med springeren og løperen ute var det tomt mellom kongen og tårnet, og du kunne rokere."
+        },
+        {
+          "kind": "find",
+          "fen": "5rk1/pp4pp/8/8/8/8/PPP3PP/R3K2R w KQ - 0 1",
+          "prompt": "Bare den ene rokaden er lov her. Finn den.",
+          "moves": ["e1c1"],
+          "check": "rule",
+          "hint": "Se hvilket felt det svarte tårnet på f8 dekker på den nederste raden.",
+          "explanation": "Tårnet på f8 dekker f1, og kongen kan ikke gå over et angrepet felt. Den lange rokaden var fri."
+        }
+      ],
+      "recap": [
+        "Kongen går to felt, og tårnet går til den andre siden av kongen.",
+        "Kongen og tårnet kan ikke ha flyttet før, og det må være tomt imellom.",
+        "Kongen kan ikke rokere ut av sjakk, gjennom sjakk eller inn i sjakk."
+      ]
+    },
+    {
+      "id": "en-passant",
+      "title": "En passant",
+      "summary": "Det spesielle slaget som bare bønder kan gjøre.",
+      "level": 420,
+      "intro": [
+        {
+          "text": "Svart vil flytte bonden to felt, til d5. Da går den forbi d6, som den hvite bonden dekker.",
+          "fen": "6k1/3p4/8/4P3/8/8/8/6K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["d6"],
+          "arrows": ["d7d5"]
+        },
+        {
+          "text": "Hvit kan slå den likevel, som om den bare hadde gått ett felt. Det heter en passant, som er fransk for «i forbifarten».",
+          "fen": "6k1/8/8/3pP3/8/8/8/6K1 w - d6 0 1",
+          "marked": ["d5"],
+          "arrows": ["e5d6"]
+        },
+        {
+          "text": "Den hvite bonden lander på d6, og den svarte bonden på d5 tas av brettet.",
+          "fen": "6k1/8/3P4/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["d6"]
+        },
+        {
+          "text": "Du må gjøre det med én gang. Spiller du noe annet først, er sjansen borte, og bonden på d5 kan bli stående.",
+          "fen": "6k1/8/8/3pP3/8/8/8/6K1 w - - 0 1",
+          "marked": ["d5"]
+        }
+      ],
+      "example": {
+        "text": "Se hvordan en passant oppstår.",
+        "fen": "6k1/5pp1/8/8/4P3/8/8/6K1 w - - 0 1",
+        "check": "rule",
+        "moves": [
+          {
+            "move": "e4e5",
+            "text": "Den hvite bonden går frem til e5. Nå dekker den d6 og f6."
+          },
+          {
+            "move": "f7f5",
+            "text": "Svart går to felt og stiller seg rett ved siden av den hvite bonden."
+          },
+          {
+            "move": "e5f6",
+            "text": "Hvit slår en passant. Bonden lander på f6, og den svarte bonden på f5 er borte."
+          },
+          {
+            "move": "g7f6",
+            "text": "Svart slår tilbake på vanlig måte."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/8/8/2pP4/8/8/8/6K1 w - c6 0 1",
+          "prompt": "Svart flyttet nettopp bonden fra c7 til c5. Slå den en passant.",
+          "moves": ["d5c6"],
+          "check": "rule",
+          "hint": "Flytt bonden på skrå til feltet den svarte bonden gikk forbi.",
+          "explanation": "Bonden din landet på c6, og den svarte bonden på c5 ble tatt av brettet.",
+          "wrong": {
+            "d5d6": "Det er lov, men da er sjansen til å slå en passant borte."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/8/8/4pPp1/8/8/8/6K1 w - g6 0 1",
+          "prompt": "Svart flyttet nettopp bonden fra g7 til g5. Slå riktig bonde en passant.",
+          "moves": ["f5g6"],
+          "check": "rule",
+          "hint": "Bare den siste bonden som flyttet, kan slås slik.",
+          "explanation": "Bonden på g5 hadde nettopp gått to felt. Bonden på e5 sto der fra før, så den kunne du ikke slå.",
+          "wrong": {
+            "f5f6": "Det er lov, men da er sjansen til å slå en passant borte."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/8/8/8/Pp6/8/8/6K1 b - a3 0 1",
+          "prompt": "Nå har du svart. Hvit flyttet nettopp bonden fra a2 til a4. Slå den en passant.",
+          "moves": ["b4a3"],
+          "check": "rule",
+          "hint": "Den hvite bonden gikk forbi a3.",
+          "explanation": "Svart kan også slå en passant. Bonden landet på a3, og den hvite bonden på a4 er borte.",
+          "wrong": {
+            "b4b3": "Det er lov, men da er sjansen til å slå en passant borte."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/6k1/4p3/2Pp4/4K3/8/8/8 w - d6 0 1",
+          "prompt": "Svart flyttet nettopp bonden fra d7 til d5 og ga sjakk. Slå bonden som gir sjakk.",
+          "moves": ["c5d6"],
+          "check": "rule",
+          "hint": "Kongen kan ikke slå den, for bonden på e6 passer på. Hvem andre kan?",
+          "explanation": "En passant virker også når du står i sjakk. Bonden på d5 er borte, og kongen er trygg."
+        }
+      ],
+      "recap": [
+        "En passant gjelder bare når en bonde nettopp har gått to felt og står rett ved siden av din.",
+        "Du lander på feltet bonden gikk forbi.",
+        "Du må gjøre det med én gang."
+      ]
+    },
+    {
+      "id": "bondeforvandling",
+      "title": "Bondeforvandling",
+      "summary": "Når bonden når den siste raden.",
+      "level": 440,
+      "theme": "endgame",
+      "intro": [
+        {
+          "text": "Når en bonde når den siste raden, blir den til en ny brikke. Det heter bondeforvandling.",
+          "fen": "8/4P3/7k/8/8/8/8/6K1 w - - 0 1",
+          "marked": ["e8"],
+          "arrows": ["e7e8"]
+        },
+        {
+          "text": "Du velger selv: dronning, tårn, løper eller springer. Dronningen er nesten alltid best, for den er sterkest.",
+          "fen": "4Q3/8/7k/8/8/8/8/6K1 b - - 0 1",
+          "orientation": "w",
+          "marked": ["e8"]
+        },
+        {
+          "text": "Bonden kan også slå seg inn på den siste raden. Her er veien rett frem sperret, men den kan slå på d8.",
+          "fen": "3nr3/4P3/7k/8/8/8/8/6K1 w - - 0 1",
+          "marked": ["d8"],
+          "arrows": ["e7d8"]
+        },
+        {
+          "text": "En sjelden gang er dronningen feil valg. Her ble bonden på f7 til en dronning, og svart har ingen lovlige trekk. Det er patt. Med et tårn på f8 kunne kongen gått til h6, og hvit hadde vunnet.",
+          "fen": "5Q2/7k/5K2/8/8/8/8/8 b - - 0 1",
+          "orientation": "w",
+          "marked": ["g8", "h8", "g7", "g6", "h6"]
+        }
+      ],
+      "example": {
+        "text": "Bonden og den svarte kongen løper om kapp.",
+        "fen": "8/7k/8/1P6/8/8/8/6K1 w - - 0 1",
+        "check": "good",
+        "moves": [
+          {
+            "move": "b5b6",
+            "text": "Ingen svarte brikker står i veien, så bonden løper."
+          },
+          {
+            "move": "h7g7",
+            "text": "Den svarte kongen prøver å rekke frem."
+          },
+          {
+            "move": "b6b7",
+            "text": "Nå mangler bonden bare ett trekk."
+          },
+          {
+            "move": "g7f7",
+            "text": "Kongen er for langt unna til å stoppe den."
+          },
+          {
+            "move": "b7b8q",
+            "text": "Bonden blir til en dronning. En brikke til 1 poeng ble til en på 9."
+          }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "8/3P3k/8/8/8/8/8/6K1 w - - 0 1",
+          "prompt": "Flytt bonden til den siste raden og velg dronning.",
+          "moves": ["d7d8q"],
+          "check": "rule",
+          "hint": "Bonden går rett frem til d8.",
+          "explanation": "Bonden er borte, og du har fått en dronning i stedet.",
+          "wrong": {
+            "d7d8r": "Det er lov å velge tårn, men dronningen er sterkere.",
+            "d7d8b": "Det er lov å velge løper, men dronningen er mye sterkere.",
+            "d7d8n": "Det er lov å velge springer, men dronningen er mye sterkere."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "1nr5/1P4k1/8/8/8/8/8/6K1 w - - 0 1",
+          "prompt": "Veien rett frem er sperret. Slå tårnet med bonden og velg dronning.",
+          "moves": ["b7c8q"],
+          "check": "rule",
+          "hint": "Bonden slår på skrå, også på den siste raden.",
+          "explanation": "Du slo et tårn og fikk en dronning i samme trekk.",
+          "wrong": {
+            "b7c8r": "Riktig slag, men velg dronningen. Den er sterkere enn tårnet.",
+            "b7c8b": "Riktig slag, men velg dronningen. Den er mye sterkere enn løperen.",
+            "b7c8n": "Riktig slag, men velg dronningen. Den er mye sterkere enn springeren."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/p3Pppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+          "prompt": "Bruk bonden til å sette matt i ett trekk.",
+          "moves": ["e7e8q"],
+          "also": ["e7e8r"],
+          "check": "mate",
+          "hint": "Den nye brikken må gi sjakk langs den øverste raden.",
+          "explanation": "Den nye brikken gir sjakk med en gang. Svarts egne bønder stenger kongen inne, så det er matt."
+        },
+        {
+          "kind": "play",
+          "goal": "promote",
+          "maxMoves": 8,
+          "fen": "8/4k3/1K6/2P5/8/8/8/8 w - - 0 1",
+          "prompt": "Få bonden trygt frem, og få en ny dronning.",
+          "hint": "La kongen gå foran og dekke feltene bonden skal til.",
+          "explanation": "Kongen din holdt den svarte kongen unna, så bonden kom trygt frem."
+        },
+        {
+          "kind": "find",
+          "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 0 1",
+          "prompt": "Sett matt i to trekk. Velg riktig brikke, og pass på patt.",
+          "moves": ["c7c8r", "a7a6", "c8a8"],
+          "check": "mate",
+          "hint": "En dronning på c8 dekker for mye. Svart må ha et felt å gå til.",
+          "explanation": "Tårnet lot kongen gå til a6, og så ble det matt på a-linjen. En dronning på c8 ville gitt patt.",
+          "wrong": {
+            "c7c8q": "Det er patt. Dronningen dekker alle feltene rundt kongen, men gir ikke sjakk."
+          }
+        }
+      ],
+      "recap": [
+        "En bonde på den siste raden blir til en ny brikke.",
+        "Velg nesten alltid dronning.",
+        "Pass på at den nye dronningen ikke gir patt."
+      ]
+    }
+  ]
 }
