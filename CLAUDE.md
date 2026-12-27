@@ -1,8 +1,8 @@
 # Sjakktrener
 
-A PWA that teaches chess and adapts to the player's level. The full spec is in [SPEC.md](SPEC.md) (Norwegian). Read the part for the current phase before starting.
+A PWA that teaches chess and adapts to the player's level. The full spec is in [SPEC.md](SPEC.md) (Norwegian).
 
-**Status:** phase 1 (board, puzzles, deploy) is built. Next is phase 2, but only when the user writes «neste fase».
+**Status:** all six phases in the spec are built. The app is not published yet: there is no GitHub repo.
 
 ## Commands
 
@@ -10,29 +10,37 @@ A PWA that teaches chess and adapts to the player's level. The full spec is in [
 |---|---|
 | `npm run dev` | Dev server. Add `-- --host` to open it on a phone on the same network |
 | `npm run typecheck` | TypeScript, strict |
-| `npm test` | Unit tests (Vitest) |
+| `npm test` | Unit tests (Vitest), including Stockfish checks of all lessons and openings |
 | `npm run build` | Production build in `dist/` |
 | `npm run test:e2e` | Playwright against `dist/`, so build first. Uses the installed Chrome |
 | `npm run puzzles -- <file>` | Rebuilds `public/puzzles/` from `lichess_db_puzzle.csv.zst` |
 
 ## Structure
 
-- `src/app/` – hash router and icons
+- `src/app/` – hash router, store (the player's data in memory), shared UI and icons
+- `src/adaptive/` – Glicko-2, level test, what to serve next, repetition. Pure functions, no UI
 - `src/board/` – the shared board (drag, tap, promotion), our own piece set, Norwegian notation
 - `src/puzzles/` – puzzle logic (`solver.ts`, `pick.ts` are pure functions) and UI
-- `src/pages/` – simple pages
+- `src/engine/` – Stockfish in a Web Worker, analysis of games, detection of tactics
+- `src/play/` – bots, games and review of mistakes. Bot strength is tuned in `bot-move.ts`
+- `src/lessons/`, `src/openings/` – lesson player and opening trainer. `types.ts` describes the content files
+- `src/session/`, `src/progress/` – the daily session, progress, export and import
+- `src/content/` – lessons, openings, bots and videos as JSON, made to be edited by hand
+- `src/pages/` – home, level test and settings
 - `src/storage/` – all saved data goes through the `AppStorage` interface
-- `scripts/` – builds the puzzle files. `puzzle-selection.ts` is pure and tested
+- `scripts/` – builds the puzzle files, copies Stockfish to `public/stockfish/` (not in Git), and checks content
 - `public/puzzles/` – generated. Do not edit by hand
 - `e2e/` – Playwright tests
 
 ## Rules
 
-- One phase at a time. Stop after each, explain briefly what was made and how to test it, and wait for «neste fase».
 - Before saying something is done: run typecheck, tests and build, and look at the app at 390 px width.
 - Small, clear Git commits. Ask before creating a GitHub repo and before the first push.
 - All text in the app is Norwegian bokmål. Code, file names and commits are in English.
 - `chess.js` decides legal moves, mate and stalemate. Never write our own rules.
+- After changing anything in `src/content/`: run `npx vitest run src/lessons/content.test.ts -t "Taktikk"` (or the opening's name in `src/openings/content.test.ts`). Fix the content, not the test.
+- Lesson, opening and line ids are part of saved data. Do not rename them.
+- Never invent video links. Without one in `videos.json` the app shows a YouTube search.
 - Load runtime files through `import.meta.env.BASE_URL`, never with a leading slash, or they break on GitHub Pages.
 - Choose simple solutions. No new libraries without a good reason.
 - Unclear but easy to change later: choose, and tell the user. Ask only when it is hard to undo.

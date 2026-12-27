@@ -92,11 +92,17 @@ export function recordLine(opening: string, line: string, correct: boolean, now 
   else dropReview(id);
 }
 
+/** Asks the browser not to delete the data when the device runs low on space. */
+function keepData() {
+  void navigator.storage?.persist?.().catch(() => {});
+}
+
 export function finishPlacement(experience: Experience, start: Rating, answers: PlacementAnswer[], test: PlacementResult) {
   set({ ratings: ratingsAfterPlacement(start, answers) });
   save(storage.save('ratings', data.ratings));
   answers.forEach(({ puzzle, correct }) => addAttempt(puzzle, correct ? 'solved' : 'failed', 'test'));
   updateSettings({ profile: { experience, test } });
+  keepData();
 }
 
 /** For players who do not know the rules: no test, straight to the course. */
@@ -104,6 +110,7 @@ export function startAsBeginner() {
   set({ ratings: { puzzles: newRating(450), bots: newRating(350), themes: {} } });
   save(storage.save('ratings', data.ratings));
   updateSettings({ profile: { experience: 'none', test: null } });
+  keepData();
 }
 
 export function recordLesson(result: Omit<LessonResult, 'time'>) {
