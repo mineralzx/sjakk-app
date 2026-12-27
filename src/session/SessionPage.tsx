@@ -8,12 +8,14 @@ import { LineTrainer } from '../openings/LineTrainer.tsx';
 import { PuzzlePlayer } from '../puzzles/PuzzlePlayer.tsx';
 import { ratingNote } from '../puzzles/useTraining.ts';
 import type { SessionStep } from './plan.ts';
+import { GameStep, PositionStep } from './PlaySteps.tsx';
 import { isFinished, nextStep, openSession, retry, savePuzzle, skipNewPuzzles, useSession, type Session } from './session.ts';
 import { SessionSummary } from './SessionSummary.tsx';
 import './session.css';
 
 const NEXT_LABELS: Record<SessionStep['kind'], string> = {
   review: 'Neste puzzle', new: 'Neste puzzle', line: 'Videre til åpningen', lesson: 'Videre til leksjonen',
+  position: 'Videre til stillingen', game: 'Videre til partiet',
 };
 
 export function SessionPage() {
@@ -73,6 +75,8 @@ function Step({ session }: { session: Session }) {
     const found = getLine(step.opening, step.line);
     return found ? <LineTrainer {...found} back={href()} onDone={go} doneLabel={nextLabel} /> : null;
   }
+  if (step.kind === 'position') return <PositionStep session={session} position={step.position} nextLabel={nextLabel} />;
+  if (step.kind === 'game') return <GameStep session={session} nextLabel={nextLabel} />;
   if (puzzle) {
     const isPuzzle = ({ kind }: SessionStep) => kind === 'review' || kind === 'new';
     const number = steps.slice(0, index + 1).filter(isPuzzle).length;
@@ -94,9 +98,9 @@ function Step({ session }: { session: Session }) {
   );
 }
 
-function LoadError({ session: { steps, index, puzzles } }: { session: Session }) {
+function LoadError({ session: { steps, index, skipped } }: { session: Session }) {
   const rest = steps.slice(index).find(({ kind }) => kind !== 'new');
-  const somethingDone = steps.some(({ kind }, i) => i < index && (kind !== 'new' || i in puzzles));
+  const somethingDone = steps.some((_, i) => i < index && !skipped.includes(i));
   return (
     <>
       <Status tone="bad" title="Fikk ikke hentet puzzles"><p>Sjekk at du har nett, og prøv igjen.</p></Status>

@@ -26,6 +26,9 @@ export interface Session {
   failed: boolean;
   /** By step. Steps without a puzzle, and those skipped, have none. */
   puzzles: Record<number, PuzzleDone>;
+  skipped: number[];
+  /** In steps with a bot, from when the player starts. The moves are only for positions: a whole game is saved by the store. */
+  play: { moves: string[]; over: boolean } | null;
 }
 
 /** Kept outside React, so the player can look around in the app and come back to the same step. */
@@ -54,7 +57,7 @@ export const isOpen = (current: Session | null): current is Session =>
 export function openSession() {
   if (!isOpen(session)) {
     const now = Date.now();
-    set({ day: dayKey(now), startedAt: now, steps: planSession(getData(), now), index: 0, puzzle: null, failed: false, puzzles: {} });
+    set({ day: dayKey(now), startedAt: now, steps: planSession(getData(), now), index: 0, puzzle: null, failed: false, puzzles: {}, skipped: [], play: null });
     void goTo(0);
   } else if (isStepDone(session)) {
     void nextStep();
@@ -70,31 +73,48 @@ export function dropSession() {
 /** The player may leave after the result is saved, but before pressing the button that goes on. */
 function isStepDone({ steps, index, puzzles, startedAt }: Session): boolean {
   const step = steps[index]!;
-  const { lessons, reviews } = getData();
+  const { lessons, reviews, games } = getData();
   if (step.kind === 'lesson') return lessons.some(({ id, time }) => id === step.lesson.id && time >= startedAt);
   if (step.kind === 'line') return !reviews.some(({ id, due }) => id === lineReviewId(step.opening, step.line) && due <= Date.now());
+  if (step.kind === 'game') return games.some(({ time }) => time >= startedAt);
+  if (step.kind === 'position') return false; // The review is still there.
   return index in puzzles;
 }
 
 export const nextStep = () => goTo(session!.index + 1);
 export const retry = () => goTo(session!.index);
 
+/** When the player has no time for the game or the position. */
+export function skipStep() {
+  const { skipped, index } = session!;
+  set({ ...session!, skipped: [...skipped, index] });
+  return nextStep();
+}
+
+/** The player starts to play, makes a move, or is done with the position. */
+export function setPlay(play: Session['play']) {
+  set({ ...session!, play });
+}
+
 /** When the puzzles cannot be loaded: go on with what does not need them. */
 export function skipNewPuzzles() {
-  const { steps, index } = session!;
+  const { steps, index, puzzles, skipped } = session!;
   const rest = steps.findIndex((step, i) => i > index && step.kind !== 'new');
-  return goTo(rest === -1 ? steps.length : rest);
+  const next = rest === -1 ? steps.length : rest;
+  const missed = steps.flatMap((_, i) => (i >= index && i < next && !(i in puzzles) ? [i] : []));
+  set({ ...session!, skipped: [...skipped, ...missed] });
+  return goTo(next);
 }
 
 /** Only the last request counts, when the player does something else while a puzzle loads. */
 let requests = 0;
 
 async function goTo(index: number) {
-  const { steps, puzzles } = session!;
+  const { steps, skipped } = session!;
   const step = steps[index];
   const request = ++requests;
   const show = (patch: Partial<Session> = {}) => {
-    if (session && request === requests) set({ ...session, index, puzzle: null, failed: false, ...patch });
+    if (session && request === requests) set({ ...session, index, puzzle: null, failed: false, play: null, ...patch });
   };
   if (step?.kind === 'new') {
     try {
@@ -105,8 +125,7 @@ async function goTo(index: number) {
     }
     return;
   }
-  // Only new puzzles can be skipped, so the rest is done when the player gets to the end.
-  if (!step && steps.some(({ kind }, i) => kind !== 'new' || i in puzzles)) recordSession();
+  if (!step && steps.some((_, i) => !skipped.includes(i))) recordSession();
   show(step?.kind === 'review' ? { puzzle: step.puzzle } : {});
 }
 

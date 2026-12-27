@@ -1,10 +1,12 @@
 import type { PuzzleResult } from '../adaptive/ratings.ts';
 import { INTERVALS } from '../adaptive/repetition.ts';
-import { BulbIcon, CheckIcon, LearnIcon, OpeningIcon, RepeatIcon } from '../app/icons.tsx';
+import { BulbIcon, CheckIcon, LearnIcon, OpeningIcon, PlayIcon, RepeatIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
 import { useData } from '../app/store.ts';
 import { PieceImage } from '../board/pieces.tsx';
 import { getLine } from '../openings/openings.ts';
+import { getBot } from '../play/bots.ts';
+import { RESULT_TITLES } from '../play/result.ts';
 import { THEMES } from '../puzzles/themes.ts';
 import { ratingNote } from '../puzzles/useTraining.ts';
 import { dueTomorrow } from './plan.ts';
@@ -17,8 +19,8 @@ const RESULTS: Record<PuzzleResult, { text: string; Icon: typeof CheckIcon }> = 
   failed: { text: 'Kommer tilbake', Icon: RepeatIcon },
 };
 
-export function SessionSummary({ session: { steps, puzzles } }: { session: Session }) {
-  const { ratings, reviews, lessons, sessionDays } = useData();
+export function SessionSummary({ session: { steps, puzzles, skipped, startedAt } }: { session: Session }) {
+  const { ratings, reviews, lessons, games, sessionDays } = useData();
   const done = Object.values(puzzles);
   const solved = done.filter(({ result }) => result === 'solved').length;
   const difference = done.reduce((sum, puzzle) => sum + puzzle.difference, 0);
@@ -60,6 +62,12 @@ export function SessionSummary({ session: { steps, puzzles } }: { session: Sessi
       <h2>Dette gjorde du</h2>
       <ul className="session-list">
         {steps.map((step, i) => {
+          if (skipped.includes(i)) return null;
+          if (step.kind === 'position') return <li key={i}><PlayIcon /><strong>{step.position.title}</strong><span>Stilling spilt</span></li>;
+          if (step.kind === 'game') {
+            const game = games.findLast(({ time }) => time >= startedAt);
+            return game && <li key={i}><PlayIcon /><strong>Parti mot {getBot(game.botId).name}</strong><span>{RESULT_TITLES[game.score]}</span></li>;
+          }
           if (step.kind === 'lesson') {
             const result = lessons.find(({ id }) => id === step.lesson.id);
             return (

@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import { CheckIcon, LearnIcon, OpeningIcon, PuzzleIcon, RepeatIcon, SettingsIcon } from '../app/icons.tsx';
+import { CheckIcon, LearnIcon, OpeningIcon, PlayIcon, PuzzleIcon, RepeatIcon, SettingsIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
 import { dayKey, useData } from '../app/store.ts';
 import { LinkCard } from '../app/ui.tsx';
 import { PieceImage } from '../board/pieces.tsx';
 import { getOpening } from '../openings/openings.ts';
-import { getBot } from '../play/bots.ts';
+import { getBot, suggestBot } from '../play/bots.ts';
 import { planSession, sessionMinutes, type SessionStep } from '../session/plan.ts';
 import { isOpen, useSession } from '../session/session.ts';
 import { streak } from '../session/streak.ts';
@@ -85,7 +85,7 @@ function SessionHero() {
         <p>{open ? `Du er på del ${session.index + 1} av ${steps.length}` : `Omtrent ${sessionMinutes(steps)} minutter`}</p>
       </div>
       <ul className="plain-list">
-        {contents(steps).map(([icon, text]) => <li key={text}>{icon}{text}</li>)}
+        {contents(steps, getBot(data.currentGame?.botId ?? suggestBot(data.ratings.bots.rating).id).name).map(([icon, text]) => <li key={text}>{icon}{text}</li>)}
       </ul>
       <a className="button on-hero" href={href('okt')}>{open ? 'Fortsett økten' : 'Start økten'}</a>
     </section>
@@ -94,7 +94,7 @@ function SessionHero() {
 
 const HeroPiece = () => <span className="hero-mark" aria-hidden="true"><PieceImage color="w" type="N" /></span>;
 
-function contents(steps: SessionStep[]): [icon: ReactNode, text: string][] {
+function contents(steps: SessionStep[], bot: string): [icon: ReactNode, text: string][] {
   const count = (kind: SessionStep['kind']) => steps.filter((step) => step.kind === kind).length;
   const reviews = count('review');
   const puzzles = count('new');
@@ -103,6 +103,10 @@ function contents(steps: SessionStep[]): [icon: ReactNode, text: string][] {
   if (reviews) list.push([<RepeatIcon />, `${reviews} ${reviews === 1 ? 'puzzle' : 'puzzles'} å repetere`]);
   if (line) list.push([<OpeningIcon />, `Åpning: ${getOpening(line.opening)?.name}`]);
   if (puzzles) list.push([<PuzzleIcon />, `${puzzles} nye puzzles`]);
-  for (const step of steps) if (step.kind === 'lesson') list.push([<LearnIcon />, `Leksjon: ${step.lesson.title}`]);
+  for (const step of steps) {
+    if (step.kind === 'lesson') list.push([<LearnIcon />, `Leksjon: ${step.lesson.title}`]);
+    if (step.kind === 'position') list.push([<PlayIcon />, `Stilling: ${step.position.title}`]);
+    if (step.kind === 'game') list.push([<PlayIcon />, `Parti mot ${bot}`]);
+  }
   return list;
 }

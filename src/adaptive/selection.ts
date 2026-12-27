@@ -15,7 +15,7 @@ export type NextPuzzle =
   | { kind: 'review'; review: Extract<Review, { kind: 'puzzle' }> }
   | { kind: 'level' | 'weak'; theme: ThemeChoice; target: number };
 
-const REVIEW_SHARE = 0.2;
+export const REVIEW_SHARE = 0.2;
 const WEAK_SHARE = 0.3;
 /** Pick among this many of the weakest themes, so it does not get one-sided. */
 const WEAK_THEMES = 3;

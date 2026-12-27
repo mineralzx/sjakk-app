@@ -38,22 +38,32 @@ const kinds = (steps: SessionStep[]) => steps.map(({ kind }) => kind);
 const count = (steps: SessionStep[], kind: SessionStep['kind']) => kinds(steps).filter((k) => k === kind).length;
 
 describe('planSession', () => {
-  it('takes what is due first, then new puzzles, and ends with a lesson', () => {
+  it('takes what is due first, then new puzzles, and ends with something to play and a lesson', () => {
     const steps = plan(player({ reviews: [puzzleReview('a'), lineReview('italiensk'), puzzleReview('b')] }));
-    expect(kinds(steps)).toEqual(['review', 'review', 'line', ...Array(6).fill('new'), 'lesson']);
-    expect(sessionMinutes(steps)).toBe(10);
+    expect(kinds(steps)).toEqual(['review', 'review', 'line', ...Array(4).fill('new'), 'position', 'lesson']);
+    expect(sessionMinutes(steps)).toBe(15);
+  });
+
+  it('has a whole game every other time, and new positions the times between', () => {
+    const days = (count: number) => Array.from({ length: count }, (_, i) => `2026-03-0${i + 1}`);
+    const last = Array.from({ length: 8 }, (_, i) => plan(player({ sessionDays: days(i) })).find(({ kind }) => kind === 'position' || kind === 'game')!);
+    expect(kinds(last)).toEqual(['position', 'game', 'position', 'game', 'position', 'game', 'position', 'game']);
+    expect(new Set(last.flatMap((step) => (step.kind === 'position' ? [step.position.id] : []))).size).toBe(4);
+    const steps = plan(player({ sessionDays: days(1) }));
+    expect(kinds(steps)).toEqual([...Array(6).fill('new'), 'game']);
+    expect(sessionMinutes(steps)).toBe(15);
   });
 
   it('takes at most three puzzles and one line to repeat, the oldest first', () => {
     const reviews = [puzzleReview('new', NOW - 1), ...['a', 'b', 'c'].map((id) => puzzleReview(id, NOW - DAY)), lineReview('italiensk'), lineReview('italiensk')];
     const steps = plan(player({ reviews }));
     expect(steps.flatMap((step) => (step.kind === 'review' ? [step.puzzle.id] : []))).toEqual(['a', 'b', 'c']);
-    expect([count(steps, 'line'), count(steps, 'new')]).toEqual([1, 5]);
+    expect([count(steps, 'line'), count(steps, 'new')]).toEqual([1, 3]);
   });
 
   it('leaves out what is not due, and lines that no longer exist', () => {
     const steps = plan(player({ reviews: [puzzleReview('a', NOW + DAY), lineReview('italiensk', NOW + DAY), lineReview('borte')] }));
-    expect(kinds(steps)).toEqual([...Array(8).fill('new'), 'lesson']);
+    expect(kinds(steps)).toEqual([...Array(6).fill('new'), 'position', 'lesson']);
   });
 
   it('is about 50 % level, 30 % weak themes and 20 % repetition', () => {
@@ -66,14 +76,14 @@ describe('planSession', () => {
       expect(inThis).toBeLessThanOrEqual(3);
       weak += inThis;
     }
-    // Out of 8 puzzles, where 2 are repetition.
-    expect(weak / 200 / 8).toBeGreaterThan(0.2);
-    expect(weak / 200 / 8).toBeLessThan(0.35);
+    // Out of 6 puzzles, where 2 are repetition.
+    expect(weak / 200 / 6).toBeGreaterThan(0.2);
+    expect(weak / 200 / 6).toBeLessThan(0.35);
   });
 
-  it('has only puzzles when all lessons are done', () => {
+  it('leaves out the lesson when all are done', () => {
     const lessons = finished('brikkene', 'sjakk', 'matt', 'rokade', 'gaffel', 'binding');
-    expect(kinds(plan(player({ lessons })))).toEqual(Array(8).fill('new'));
+    expect(kinds(plan(player({ lessons })))).toEqual([...Array(6).fill('new'), 'position']);
   });
 
   it('gives lessons and no puzzles to those who are learning the rules', () => {
@@ -81,7 +91,7 @@ describe('planSession', () => {
     expect(lessonsIn(plan(player({}, 'none')))).toEqual(['brikkene', 'sjakk', 'matt']);
     expect(lessonsIn(plan(player({ lessons: finished('brikkene', 'sjakk', 'matt') }, 'none')))).toEqual(['rokade', 'binding', 'gaffel']);
     const done = plan(player({ lessons: finished('brikkene', 'sjakk', 'matt', 'rokade') }, 'none'));
-    expect(count(done, 'new')).toBe(8);
+    expect(count(done, 'new')).toBe(6);
   });
 
   it('gives the same plan for the same numbers', () => {

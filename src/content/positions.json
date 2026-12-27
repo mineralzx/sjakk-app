@@ -1,0 +1,138 @@
+[
+  {
+    "id": "to-tarn",
+    "title": "To tårn mot bønder",
+    "text": "Du har to tårn, motstanderen har bare bønder. Bruk tårnene sammen og steng kongen inne.",
+    "goal": "win",
+    "level": 400,
+    "fen": "8/5kpp/5p2/8/8/8/5PPP/R3R1K1 w - - 0 1"
+  },
+  {
+    "id": "dronning-mer",
+    "title": "Dronning i overskudd",
+    "text": "Du har en dronning ekstra. Bytt gjerne brikker, og pass på at du ikke gir den bort.",
+    "goal": "win",
+    "level": 450,
+    "fen": "r4rk1/ppp2ppp/2np1n2/8/4P3/2N2N2/PPP2PPP/R2Q1RK1 w - - 0 1"
+  },
+  {
+    "id": "dronning-mot-tarn",
+    "title": "Dronning mot tårn",
+    "text": "Dronningen er sterkere enn tårnet. Let etter felt der den angriper to ting på en gang.",
+    "goal": "win",
+    "level": 600,
+    "fen": "r5k1/pp3ppp/8/8/8/2Q5/PP3PPP/6K1 w - - 0 1"
+  },
+  {
+    "id": "tarn-mer",
+    "title": "Et helt tårn mer",
+    "text": "Du har et tårn ekstra. Sett tårnene på åpne linjer og bytt brikker når du kan.",
+    "goal": "win",
+    "level": 600,
+    "fen": "r5k1/ppp2ppp/2n2n2/8/8/2N2N2/PPP2PPP/R3R1K1 w - - 0 1"
+  },
+  {
+    "id": "fribonder",
+    "title": "To bønder mer",
+    "text": "Du har to bønder ekstra på dronningfløyen. Få dem frem, og la kongen hjelpe til.",
+    "goal": "win",
+    "level": 700,
+    "fen": "6k1/5ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1"
+  },
+  {
+    "id": "offiser-mer",
+    "title": "En springer mer",
+    "text": "Du har svart og en springer ekstra. Bytt brikker, men behold bøndene.",
+    "goal": "win",
+    "level": 800,
+    "fen": "2r2rk1/pp3ppp/2n1pn2/3p4/3P4/4PN2/PP3PPP/2R2RK1 b - - 0 1"
+  },
+  {
+    "id": "bonde-mer",
+    "title": "En bonde mer i bondesluttspill",
+    "text": "Bare konger og bønder igjen. Du har en fribonde og den mest aktive kongen, så bruk begge.",
+    "goal": "win",
+    "level": 950,
+    "fen": "8/pp2kppp/8/8/3PK3/8/PP3PPP/8 w - - 0 1"
+  },
+  {
+    "id": "apent-sentrum",
+    "title": "Åpent sentrum",
+    "text": "Du har et sterkt sentrum, men står i sjakk. Få ut brikkene og rokér før det åpner seg.",
+    "goal": "even",
+    "level": 1000,
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7"
+  },
+  {
+    "id": "fribonde",
+    "title": "Fribonde langt fremme",
+    "text": "Fribonden din er på vei. Støtt den bakfra med tårnet, og pass på din egen bakerste rad.",
+    "goal": "win",
+    "level": 1100,
+    "fen": "6k1/5ppp/8/1P6/8/r7/5PPP/1R4K1 w - - 0 1"
+  },
+  {
+    "id": "tarnsluttspill",
+    "title": "Jevnt tårnsluttspill",
+    "text": "Like mange bønder og ett tårn hver. Et aktivt tårn er ofte verdt mer enn en bonde.",
+    "goal": "even",
+    "level": 1100,
+    "fen": "r5k1/1p3ppp/p7/8/8/P7/1P3PPP/2R3K1 w - - 0 1"
+  },
+  {
+    "id": "kvalitet-mer",
+    "title": "Tårn mot springer",
+    "text": "Du har svart og et tårn mot en springer. Finn åpne linjer til tårnet.",
+    "goal": "win",
+    "level": 1150,
+    "fen": "2rr2k1/pp3ppp/4p3/8/8/2N1P3/PP3PPP/3R2K1 b - - 0 1"
+  },
+  {
+    "id": "ulike-lopere",
+    "title": "Løpere på hver sin farge",
+    "text": "Du er en bonde bak, men løperne går på hver sin farge. Da er det ofte remis med rolig spill.",
+    "goal": "hold",
+    "level": 1200,
+    "fen": "8/5pk1/1p1b2p1/p6p/P3B2P/5PP1/5K2/8 w - - 0 1"
+  },
+  {
+    "id": "ubeskyttet-konge",
+    "title": "Kongen uten forsvarere",
+    "text": "Svart har rokert, men nesten alle brikkene står på den andre siden. Finnes det et angrep?",
+    "goal": "win",
+    "level": 1300,
+    "fen": "rnbq1rk1/pppn1ppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 7"
+  },
+  {
+    "id": "isolert-bonde",
+    "title": "Isolert bonde",
+    "text": "Bonden på d4 har ingen naboer til å dekke seg. Til gjengjeld har du plass og aktive brikker.",
+    "goal": "even",
+    "level": 1300,
+    "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 w - - 0 10"
+  },
+  {
+    "id": "motsatte-rokader",
+    "title": "Motsatte rokader",
+    "text": "Du har svart, og kongene står på hver sin side. Den som angriper først, får ofte rett.",
+    "goal": "even",
+    "level": 1500,
+    "fen": "r2q1rk1/pp1bppbp/2np1np1/8/2BNP3/2N1BP2/PPPQ2PP/2KR3R b - - 0 10"
+  },
+  {
+    "id": "tre-mot-fire",
+    "title": "Tre bønder mot fire",
+    "text": "Du har tre bønder mot fire på samme fløy. Hold tårnet aktivt og kongen i nærheten.",
+    "goal": "hold",
+    "level": 1500,
+    "fen": "8/5pk1/4p1p1/7p/7P/r5P1/5PK1/1R6 w - - 0 1"
+  },
+  {
+    "id": "god-springer",
+    "title": "Springer mot dårlig løper",
+    "text": "Bøndene til svart står på samme farge som løperen og stenger den inne. Finn gode felt til springeren.",
+    "goal": "even",
+    "level": 1600,
+    "fen": "8/3bkp2/p3p1p1/1p1pP2p/1P1N1P1P/P3K1P1/8/8 w - - 0 1"
+  }
+]
