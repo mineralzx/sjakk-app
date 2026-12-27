@@ -1,6 +1,6 @@
 /**
  * The themes the app teaches. Ids follow Lichess, except `ladderMate`, which
- * Lichess has no tag for: scripts/puzzle-selection.ts detects it.
+ * Lichess has no tag for: src/engine/motifs.ts detects it.
  *
  * The order is from most to least specific. The first theme a puzzle has is the
  * one we explain after it is solved.

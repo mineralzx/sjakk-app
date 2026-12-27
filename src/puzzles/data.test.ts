@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { LEVELS } from './pick.ts';
 import { solutionLine } from './solver.ts';
 import { THEMES } from './themes.ts';
 import type { Puzzle, PuzzleIndex } from './types.ts';
@@ -17,11 +16,11 @@ describe('puzzle files', () => {
   });
 
   it('have puzzles on every theme at every level', () => {
-    for (const level of LEVELS) {
-      const buckets = index.buckets.filter(({ min, max }) => min >= level.min && max <= level.max);
+    for (let min = 400; min < 2400; min += 400) {
+      const buckets = index.buckets.filter((bucket) => bucket.min >= min && bucket.max <= min + 400);
       for (const { id } of THEMES) {
         const count = buckets.reduce((sum, { themes }) => sum + (themes[id] ?? 0), 0);
-        expect(count, `${level.id} ${id}`).toBeGreaterThanOrEqual(15);
+        expect(count, `${min} ${id}`).toBeGreaterThanOrEqual(15);
       }
     }
   });

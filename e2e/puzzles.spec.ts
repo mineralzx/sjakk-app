@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { player, seed, square, tapMove, watchErrors } from './helpers.ts';
 
 const index = {
   source: '', license: 'CC0-1.0', total: 1,
@@ -24,16 +25,8 @@ const PROMOTION = {
 async function open(page: Page, puzzle: object) {
   await page.route('**/puzzles/index.json', (route) => route.fulfill({ json: index }));
   await page.route('**/puzzles/0400.json', (route) => route.fulfill({ json: [puzzle] }));
-  await page.goto('./#/puzzles');
+  await page.goto('./#/puzzles/anbefalt');
   await expect(page.getByText('Finn det beste trekket.')).toBeVisible();
-}
-
-const square = (page: Page, name: string) => page.locator(`[data-square="${name}"]`);
-
-async function tapMove(page: Page, from: string, to: string) {
-  const press = (name: string) => (test.info().project.use.hasTouch ? square(page, name).tap() : square(page, name).click());
-  await press(from);
-  await press(to);
 }
 
 test('solves a puzzle of several moves by tapping', async ({ page }) => {
@@ -118,36 +111,34 @@ test('asks which piece a pawn becomes', async ({ page }) => {
 });
 
 test('works with the real puzzle files, from a subfolder', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  page.on('response', (response) => response.status() >= 400 && errors.push(`${response.status()} ${response.url()}`));
-
-  await page.goto('./');
-  await page.getByRole('radio', { name: /Middels/ }).check();
-  await page.getByRole('link', { name: 'Løs puzzles' }).click();
-  await expect(page.getByRole('button', { name: /Middels · Alle temaer/ })).toBeVisible();
-
-  await page.getByRole('button', { name: /Middels/ }).click();
-  await page.getByLabel('Tema').selectOption('Gaffel');
-  await page.getByRole('button', { name: 'Bruk valgene' }).click();
-  await expect(page.getByRole('button', { name: /Middels · Gaffel/ })).toBeVisible();
-
-  await expect(page.getByRole('button', { name: 'Vis løsning' })).toBeEnabled();
+  const errors = watchErrors(page);
+  await seed(page, player(1500));
+  await page.getByRole('link', { name: 'Puzzles', exact: true }).click();
+  await page.getByRole('link', { name: /Gaffel/ }).click();
   await page.getByRole('button', { name: 'Vis løsning' }).click();
   await expect(page.getByText(/Gaffel/).last()).toBeVisible();
-  const rating = Number((await page.getByText(/Vanskelighetsgrad \d+/).textContent())!.match(/\d+/)![0]);
-  expect(rating).toBeGreaterThanOrEqual(1200);
-  expect(rating).toBeLessThan(1600);
-
-  // The choice is still there after a reload.
-  await page.reload();
-  await expect(page.getByRole('button', { name: /Middels · Gaffel/ })).toBeVisible();
+  const rating = Number((await page.getByText(/Vanskelighetsgrad \d+/).textContent())!.match(/Vanskelighetsgrad (\d+)/)![1]);
+  // The fork rating is 1550, so 75 % of the puzzles solved means about 1360.
+  expect(Math.abs(rating - 1360)).toBeLessThan(60);
   expect(errors).toEqual([]);
+});
+
+test('brings a failed puzzle back the next day', async ({ page }) => {
+  await open(page, TWO_MATES);
+  await page.getByRole('button', { name: 'Vis løsning' }).click();
+  await page.goto('./#/puzzles/repeter');
+  await expect(page.getByText('Ingenting å repetere nå')).toBeVisible();
+  await page.clock.install({ time: Date.now() + 24 * 60 * 60 * 1000 });
+  await page.goto('./#/puzzles');
+  await page.reload();
+  await expect(page.getByText('1 puzzle er klar i dag')).toBeVisible();
+  await page.getByRole('link', { name: /Repeter feil/ }).click();
+  await expect(square(page, 'c2').locator('[data-piece="wR"]')).toBeVisible();
 });
 
 test('says so when the puzzles cannot be loaded, and can retry', async ({ page }) => {
   await page.route('**/puzzles/index.json', (route) => route.abort());
-  await page.goto('./#/puzzles');
+  await page.goto('./#/puzzles/anbefalt');
   await expect(page.getByText(/Fikk ikke hentet puzzles/)).toBeVisible();
   await page.unroute('**/puzzles/index.json');
   await page.getByRole('button', { name: 'Prøv igjen' }).click();

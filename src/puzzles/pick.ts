@@ -1,53 +1,30 @@
 import type { ThemeId } from './themes.ts';
 import type { Puzzle, PuzzleBucket } from './types.ts';
 
-export const LEVELS = [
-  { id: 'beginner', name: 'Nybegynner', min: 400, max: 800 },
-  { id: 'easy', name: 'Lett', min: 800, max: 1200 },
-  { id: 'medium', name: 'Middels', min: 1200, max: 1600 },
-  { id: 'hard', name: 'Vanskelig', min: 1600, max: 2000 },
-  { id: 'expert', name: 'Svært vanskelig', min: 2000, max: 2400 },
-] as const;
-
-export type Level = (typeof LEVELS)[number];
-export type LevelId = Level['id'];
 export type ThemeChoice = ThemeId | 'all';
 
-export function getLevel(id: LevelId): Level {
-  return LEVELS.find((level) => level.id === id)!;
+/** The files to look in, those closest to the wanted rating first. */
+export function bucketsByDistance(buckets: PuzzleBucket[], target: number, theme: ThemeChoice): PuzzleBucket[] {
+  const distance = ({ min, max }: PuzzleBucket) => Math.max(0, min - target, target - max);
+  const middle = ({ min, max }: PuzzleBucket) => Math.abs((min + max) / 2 - target);
+  return buckets
+    .filter((bucket) => theme === 'all' || (bucket.themes[theme] ?? 0) > 0)
+    .sort((a, b) => distance(a) - distance(b) || middle(a) - middle(b));
 }
 
-/** The files to try for a level and theme, in random order. */
-export function bucketsFor(
-  buckets: PuzzleBucket[],
-  level: Level,
-  theme: ThemeChoice,
-  random: () => number = Math.random,
-): PuzzleBucket[] {
-  return shuffle(
-    buckets.filter(
-      (bucket) => bucket.min >= level.min && bucket.max <= level.max && (theme === 'all' || (bucket.themes[theme] ?? 0) > 0),
-    ),
-    random,
-  );
-}
+const CHOICES = 25;
 
-/** A random puzzle on the theme, but not one the player saw recently. */
+/** A random puzzle among those closest to the wanted rating, but not one the player saw recently. */
 export function pickPuzzle(
   puzzles: Puzzle[],
+  target: number,
   theme: ThemeChoice,
   recentIds: ReadonlySet<string>,
   random: () => number = Math.random,
 ): Puzzle | null {
-  const fresh = puzzles.filter((p) => (theme === 'all' || p.themes.includes(theme)) && !recentIds.has(p.id));
-  return fresh[Math.floor(random() * fresh.length)] ?? null;
-}
-
-function shuffle<T>(items: T[], random: () => number): T[] {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [result[i], result[j]] = [result[j]!, result[i]!];
-  }
-  return result;
+  const closest = puzzles
+    .filter((p) => (theme === 'all' || p.themes.includes(theme)) && !recentIds.has(p.id))
+    .sort((a, b) => Math.abs(a.rating - target) - Math.abs(b.rating - target))
+    .slice(0, CHOICES);
+  return closest[Math.floor(random() * closest.length)] ?? null;
 }

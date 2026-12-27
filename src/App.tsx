@@ -1,44 +1,53 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { HomeIcon, LearnIcon, PlayIcon, ProgressIcon, PuzzleIcon } from './app/icons.tsx';
-import { ROUTES, useRoute, type Route } from './app/router.ts';
+import { href, usePath } from './app/router.ts';
+import { loadData, useData } from './app/store.ts';
+import { PieceDefs } from './board/pieces.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
-import { ComingSoonPage } from './pages/ComingSoonPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
-import { PuzzlePage } from './puzzles/PuzzlePage.tsx';
-import { storage, type Settings } from './storage/index.ts';
+import { PlacementPage } from './pages/PlacementPage.tsx';
+import { PuzzlesPage } from './puzzles/PuzzlesPage.tsx';
+import { THEMES } from './puzzles/themes.ts';
+import { TrainingPage } from './puzzles/TrainingPage.tsx';
 
+/** Every section has its own accent colour, set in styles.css. */
 const TABS = [
-  { route: 'home', name: 'Hjem', Icon: HomeIcon },
-  { route: 'puzzles', name: 'Puzzles', Icon: PuzzleIcon },
-  { route: 'learn', name: 'Lær', Icon: LearnIcon },
-  { route: 'play', name: 'Spill', Icon: PlayIcon },
-  { route: 'progress', name: 'Fremgang', Icon: ProgressIcon },
-] as const;
+  { section: 'hjem', path: [], name: 'Hjem', Icon: HomeIcon },
+  { section: 'puzzles', path: ['puzzles'], name: 'Puzzles', Icon: PuzzleIcon },
+  { section: 'laer', path: ['laer'], name: 'Lær', Icon: LearnIcon },
+  { section: 'spill', path: ['spill'], name: 'Spill', Icon: PlayIcon },
+  { section: 'fremgang', path: ['fremgang'], name: 'Fremgang', Icon: ProgressIcon },
+];
 
 export function App() {
-  const route = useRoute();
-  const [settings, setSettings] = useState<Settings | null>(null);
+  const path = usePath();
+  const { settings } = useData();
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    void storage.getSettings().then(setSettings);
+    void loadData().then(() => setReady(true));
   }, []);
 
   useEffect(() => {
-    if (settings) document.documentElement.dataset.theme = settings.appearance;
+    document.documentElement.dataset.theme = settings.appearance;
+    document.documentElement.dataset.board = settings.board;
   }, [settings]);
 
-  const change = useCallback((patch: Partial<Settings>) => {
-    setSettings((current) => current && { ...current, ...patch });
-    void storage.saveSettings(patch);
-  }, []);
+  const route = path.join('/');
+  useEffect(() => {
+    // Braces matter: scrollTo returns a promise in newer browsers.
+    void window.scrollTo(0, 0);
+  }, [route]);
 
-  if (!settings) return null;
+  if (!ready) return null;
+  const section = TABS.find((tab) => tab.section === path[0])?.section ?? 'hjem';
   return (
-    <div className="app">
-      <main>{renderPage(route, settings, change)}</main>
+    <div className="app" data-section={section}>
+      <PieceDefs />
+      <main>{renderPage(path)}</main>
       <nav className="tabs" aria-label="Hovedmeny">
-        {TABS.map(({ route: tab, name, Icon }) => (
-          <a key={tab} href={ROUTES[tab]} aria-current={tab === route ? 'page' : undefined}>
+        {TABS.map(({ section: id, path: tabPath, name, Icon }) => (
+          <a key={id} href={href(...tabPath)} data-section={id} aria-current={id === section ? 'page' : undefined}>
             <Icon />
             {name}
           </a>
@@ -48,19 +57,19 @@ export function App() {
   );
 }
 
-function renderPage(route: Route, settings: Settings, onChange: (patch: Partial<Settings>) => void) {
-  switch (route) {
-    case 'home':
-      return <HomePage settings={settings} onChange={onChange} />;
-    case 'puzzles':
-      return <PuzzlePage settings={settings} onChange={onChange} />;
-    case 'learn':
-      return <ComingSoonPage title="Lær" text="Her kommer kurs i regler, taktikk, matt og sluttspill." />;
-    case 'play':
-      return <ComingSoonPage title="Spill" text="Her kan du snart spille mot bots på ditt nivå." />;
-    case 'progress':
-      return <ComingSoonPage title="Fremgang" text="Her kan du snart følge ratingen din og se hva du bør øve på." />;
-    case 'about':
-      return <AboutPage settings={settings} onChange={onChange} />;
+function renderPage([page, first, second]: string[]) {
+  switch (page) {
+    case 'puzzles': {
+      if (first === 'anbefalt') return <TrainingPage key="anbefalt" mode={{ kind: 'recommended' }} />;
+      if (first === 'repeter') return <TrainingPage key="repeter" mode={{ kind: 'mistakes' }} />;
+      const theme = first === 'tema' && THEMES.find(({ id }) => id === second);
+      return theme ? <TrainingPage key={theme.id} mode={{ kind: 'theme', theme: theme.id }} /> : <PuzzlesPage />;
+    }
+    case 'nivatest':
+      return <PlacementPage />;
+    case 'innstillinger':
+      return <AboutPage />;
+    default:
+      return <HomePage />;
   }
 }

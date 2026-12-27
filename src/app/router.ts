@@ -1,23 +1,19 @@
 import { useSyncExternalStore } from 'react';
 
 /** Hash routes: GitHub Pages cannot rewrite paths, and this needs no server support. */
-export const ROUTES = {
-  home: '#/',
-  puzzles: '#/puzzles',
-  learn: '#/laer',
-  play: '#/spill',
-  progress: '#/fremgang',
-  about: '#/om',
-} as const;
+export const href = (...parts: string[]) => `#/${parts.join('/')}`;
 
-export type Route = keyof typeof ROUTES;
+export function go(...parts: string[]) {
+  window.location.hash = href(...parts);
+}
 
 function subscribe(onChange: () => void) {
   window.addEventListener('hashchange', onChange);
   return () => window.removeEventListener('hashchange', onChange);
 }
 
-export function useRoute(): Route {
+/** '#/laer/gaffel' -> ['laer', 'gaffel'] */
+export function usePath(): string[] {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash);
-  return (Object.keys(ROUTES) as Route[]).find((route) => ROUTES[route] === hash) ?? 'home';
+  return hash.replace(/^#\/?/, '').split('/').filter(Boolean);
 }
