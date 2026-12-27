@@ -13,7 +13,7 @@ import { HomePage } from './pages/HomePage.tsx';
 import { PlacementPage } from './pages/PlacementPage.tsx';
 import { GamePage } from './play/GamePage.tsx';
 import { PlayPage } from './play/PlayPage.tsx';
-import { ReviewPage } from './play/ReviewPage.tsx';
+import { ReviewPage } from './review/ReviewPage.tsx';
 import { ProgressPage } from './progress/ProgressPage.tsx';
 import { PuzzlesPage } from './puzzles/PuzzlesPage.tsx';
 import { THEMES } from './puzzles/themes.ts';

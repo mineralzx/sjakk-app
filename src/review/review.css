@@ -1,0 +1,170 @@
+/* Loaded before styles.css, so rules that change something from there need two classes. */
+
+/* ---------- The verdict on a move ---------- */
+.verdict-badge {
+  --verdict: var(--muted);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 9px;
+  background: var(--verdict);
+  color: var(--on-accent);
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.verdict-badge .icon {
+  width: 68%;
+  height: 68%;
+  stroke-width: 2.75;
+}
+
+.verdict-badge[data-verdict='brilliant'] { --verdict: var(--violet); }
+.verdict-badge[data-verdict='great'] { --verdict: var(--blue); }
+.verdict-badge[data-verdict='best'],
+.verdict-badge[data-verdict='good'] { --verdict: var(--good); }
+.verdict-badge[data-verdict='inaccuracy'] { --verdict: var(--yellow); }
+.verdict-badge[data-verdict='mistake'] { --verdict: var(--orange); }
+.verdict-badge[data-verdict='blunder'] { --verdict: var(--bad); }
+
+/* ---------- Overview ---------- */
+.accuracy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.accuracy .card {
+  gap: 0;
+}
+
+.accuracy dt {
+  color: var(--muted);
+}
+
+.accuracy dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.review-buttons .button {
+  flex: 1;
+}
+
+.win-section {
+  margin-top: 0.75rem;
+}
+
+.chart.win-chart {
+  margin: 2.5rem 0.5rem 0.875rem 2.75rem;
+}
+
+.win-chart .chart-plot {
+  height: 8.5rem;
+  cursor: pointer;
+}
+
+.chart-mark {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.chart-mark .verdict-badge {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--bg);
+  font-size: 0.8125rem;
+}
+
+.verdicts {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.verdicts caption {
+  padding-bottom: 0.25rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.verdicts :is(th, td) {
+  padding: 0.4375rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.verdicts :is(th, td):not(:first-child) {
+  width: 5rem;
+  text-align: right;
+}
+
+.verdicts thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.verdicts tbody th {
+  font-weight: 600;
+}
+
+.verdicts .verdict-badge {
+  margin-right: 0.375rem;
+  vertical-align: middle;
+}
+
+/* ---------- Move by move ---------- */
+.board-badge {
+  position: absolute;
+  z-index: 5;
+  translate: -62% -38%;
+  pointer-events: none;
+}
+
+.board-badge .verdict-badge {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.win-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.375rem 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.win-bar > span {
+  flex: 1;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--accent) 22%, var(--surface));
+}
+
+.win-bar > span > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s;
+}
+
+.win-bar strong {
+  min-width: 2.75rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

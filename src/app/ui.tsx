@@ -3,7 +3,8 @@ import { BackIcon, CheckIcon, CrossIcon, ForwardIcon } from './icons.tsx';
 
 /** Screens with a board: large board, text below (beside on wide screens), buttons in thumb reach. */
 export function BoardLayout({ back, title, aside, board, children, actions }: {
-  back: string;
+  /** A link, or a function when the last screen is part of the same page. */
+  back: string | (() => void);
   title: string;
   aside?: ReactNode;
   board: ReactNode;
@@ -13,7 +14,9 @@ export function BoardLayout({ back, title, aside, board, children, actions }: {
   return (
     <div className="board-layout">
       <header className="board-bar">
-        <a className="icon-link" href={back} aria-label="Tilbake"><BackIcon /></a>
+        {typeof back === 'string'
+          ? <a className="icon-link" href={back} aria-label="Tilbake"><BackIcon /></a>
+          : <button type="button" className="icon-link" onClick={back} aria-label="Tilbake"><BackIcon /></button>}
         <h1>{title}</h1>
         {aside && <div className="board-aside">{aside}</div>}
       </header>

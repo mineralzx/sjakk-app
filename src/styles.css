@@ -12,6 +12,7 @@
   --green: #0a7a5b;
   --blue: #1a60d2;
   --pink: #c4246b;
+  --yellow: #8a6200;
   --good: #0a7a5b;
   --bad: #c0263c;
 
@@ -80,6 +81,7 @@
   --green: #55d8ab;
   --blue: #86b5ff;
   --pink: #ff8fbd;
+  --yellow: #f2c64c;
   --good: #55d8ab;
   --bad: #ff8b98;
 }
@@ -98,6 +100,7 @@
     --green: #55d8ab;
     --blue: #86b5ff;
     --pink: #ff8fbd;
+    --yellow: #f2c64c;
     --good: #55d8ab;
     --bad: #ff8b98;
   }
@@ -289,8 +292,12 @@ main {
   width: 44px;
   height: 44px;
   margin: -0.25rem 0 0 -0.5rem;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: none;
   color: var(--ink);
+  cursor: pointer;
 }
 
 .icon-link:hover {

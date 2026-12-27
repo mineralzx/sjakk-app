@@ -18,4 +18,8 @@ export function gameEnd(game: Chess): GameEnd | null {
 export const scoreFor = ({ winner }: GameEnd, color: 'w' | 'b'): 0 | 0.5 | 1 =>
   winner === null ? 0.5 : winner === color ? 1 : 0;
 
+/** "Du vant mot Nora. Matt." */
+export const resultText = ({ score, reason }: { score: 0 | 0.5 | 1; reason: string }, bot: string) =>
+  `${{ 1: 'Du vant', 0.5: 'Remis', 0: 'Du tapte' }[score]} mot ${bot}. ${reason}.`;
+
 export const RESULT_TITLES = { 1: 'Du vant!', 0.5: 'Remis', 0: 'Du tapte' } as const;

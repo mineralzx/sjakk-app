@@ -59,6 +59,7 @@ export function PlayPage() {
       {games.length > 0 && (
         <>
           <h2>Siste partier</h2>
+          <p>Trykk på et parti for å granske det med Stockfish.</p>
           {games.slice(-5).reverse().map((game) => (
             <LinkCard
               key={game.id} href={href('spill', 'analyse', game.id)} icon={<PieceImage color={game.color} type="K" />}

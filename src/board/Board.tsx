@@ -1,5 +1,5 @@
 import { Chess, type Square } from 'chess.js';
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Chessboard, defaultArrowOptions } from 'react-chessboard';
 import { PieceImage, pieces } from './pieces.tsx';
 
@@ -13,12 +13,21 @@ interface BoardProps {
   /** Squares to point out, for hints. */
   marked?: string[];
   arrows?: { from: string; to: string; tone: 'good' | 'bad' | 'hint' }[];
+  /** Something small on the corner of a square. */
+  badge?: { square: string; content: ReactNode };
   /** Called with a legal move in UCI. Leave it out to lock the board. */
   onMove?: (uci: string) => void;
 }
 
+/** The top right corner of a square, as seen on the screen. */
+function cornerOf(square: string, orientation: 'w' | 'b'): CSSProperties {
+  const [file, rank] = [square.charCodeAt(0) - 97, Number(square[1])];
+  const [column, row] = orientation === 'w' ? [file, 8 - rank] : [7 - file, rank - 1];
+  return { left: `${12.5 * (column + 1)}%`, top: `${12.5 * row}%` };
+}
+
 /** The board used everywhere in the app: drag or tap to move, with promotion. */
-export function Board({ fen, orientation, lastMove, marked = [], arrows = [], onMove }: BoardProps) {
+export function Board({ fen, orientation, lastMove, marked = [], arrows = [], badge, onMove }: BoardProps) {
   const game = useMemo(() => new Chess(fen), [fen]);
   // Tied to the position, so they disappear by themselves when it changes.
   const [selection, setSelection] = useState<{ fen: string; square: Square } | null>(null);
@@ -102,6 +111,7 @@ export function Board({ fen, orientation, lastMove, marked = [], arrows = [], on
           numericNotationStyle: { position: 'absolute', left: 2, top: 0, fontSize: 'var(--board-notation)', lineHeight: 1.2 },
         }}
       />
+      {badge && <span className="board-badge" style={cornerOf(badge.square, orientation)}>{badge.content}</span>}
       {pending && (
         <div className="promotion" role="dialog" aria-label="Velg brikke">
           <p>Bonden blir til</p>
