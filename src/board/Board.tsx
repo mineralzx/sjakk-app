@@ -93,8 +93,8 @@ export function Board({ fen, orientation, lastMove, marked = [], onMove }: Board
           lightSquareStyle: { backgroundColor: 'var(--board-light)' },
           darkSquareStyle: { backgroundColor: 'var(--board-dark)' },
           dropSquareStyle: { boxShadow: 'inset 0 0 0 4px var(--board-target)' },
-          lightSquareNotationStyle: { color: 'var(--board-on-light)' },
-          darkSquareNotationStyle: { color: 'var(--board-on-dark)' },
+          lightSquareNotationStyle: { color: 'var(--board-ink)' },
+          darkSquareNotationStyle: { color: 'var(--board-ink)' },
           alphaNotationStyle: { position: 'absolute', right: 2, bottom: 0, fontSize: 'var(--board-notation)', lineHeight: 1.2 },
           numericNotationStyle: { position: 'absolute', left: 2, top: 0, fontSize: 'var(--board-notation)', lineHeight: 1.2 },
         }}
