@@ -1,0 +1,402 @@
+{
+  "source": "https://database.lichess.org/#puzzles",
+  "license": "CC0-1.0",
+  "total": 19921,
+  "buckets": [
+    {
+      "min": 400,
+      "max": 500,
+      "file": "0400.json",
+      "count": 921,
+      "themes": {
+        "ladderMate": 1,
+        "backRankMate": 189,
+        "doubleCheck": 1,
+        "fork": 13,
+        "mateIn1": 703,
+        "mateIn2": 184,
+        "mateIn3": 13,
+        "endgame": 464
+      }
+    },
+    {
+      "min": 500,
+      "max": 600,
+      "file": "0500.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 12,
+        "backRankMate": 230,
+        "doubleCheck": 5,
+        "discoveredAttack": 26,
+        "skewer": 40,
+        "fork": 165,
+        "pin": 20,
+        "mateIn1": 375,
+        "mateIn2": 319,
+        "mateIn3": 85,
+        "endgame": 636
+      }
+    },
+    {
+      "min": 600,
+      "max": 700,
+      "file": "0600.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 70,
+        "backRankMate": 153,
+        "doubleCheck": 42,
+        "discoveredAttack": 124,
+        "skewer": 101,
+        "fork": 115,
+        "pin": 80,
+        "capturingDefender": 3,
+        "mateIn1": 325,
+        "mateIn2": 232,
+        "mateIn3": 103,
+        "endgame": 617
+      }
+    },
+    {
+      "min": 700,
+      "max": 800,
+      "file": "0700.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 90,
+        "backRankMate": 143,
+        "doubleCheck": 90,
+        "discoveredAttack": 153,
+        "skewer": 92,
+        "fork": 108,
+        "pin": 91,
+        "capturingDefender": 16,
+        "mateIn1": 334,
+        "mateIn2": 222,
+        "mateIn3": 93,
+        "endgame": 584
+      }
+    },
+    {
+      "min": 800,
+      "max": 900,
+      "file": "0800.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 84,
+        "backRankMate": 125,
+        "doubleCheck": 84,
+        "discoveredAttack": 172,
+        "skewer": 86,
+        "fork": 109,
+        "pin": 87,
+        "capturingDefender": 84,
+        "mateIn1": 244,
+        "mateIn2": 268,
+        "mateIn3": 93,
+        "endgame": 564
+      }
+    },
+    {
+      "min": 900,
+      "max": 1000,
+      "file": "0900.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 84,
+        "backRankMate": 102,
+        "doubleCheck": 84,
+        "discoveredAttack": 143,
+        "skewer": 86,
+        "fork": 117,
+        "pin": 85,
+        "capturingDefender": 84,
+        "mateIn1": 176,
+        "mateIn2": 287,
+        "mateIn3": 116,
+        "endgame": 520
+      }
+    },
+    {
+      "min": 1000,
+      "max": 1100,
+      "file": "1000.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 85,
+        "backRankMate": 87,
+        "doubleCheck": 84,
+        "discoveredAttack": 152,
+        "skewer": 85,
+        "fork": 127,
+        "pin": 100,
+        "capturingDefender": 84,
+        "mateIn1": 133,
+        "mateIn2": 264,
+        "mateIn3": 142,
+        "endgame": 502
+      }
+    },
+    {
+      "min": 1100,
+      "max": 1200,
+      "file": "1100.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 86,
+        "backRankMate": 86,
+        "doubleCheck": 84,
+        "discoveredAttack": 168,
+        "skewer": 85,
+        "fork": 129,
+        "pin": 93,
+        "capturingDefender": 84,
+        "mateIn1": 114,
+        "mateIn2": 283,
+        "mateIn3": 144,
+        "endgame": 526
+      }
+    },
+    {
+      "min": 1200,
+      "max": 1300,
+      "file": "1200.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 86,
+        "backRankMate": 86,
+        "doubleCheck": 84,
+        "discoveredAttack": 162,
+        "skewer": 83,
+        "fork": 146,
+        "pin": 105,
+        "capturingDefender": 84,
+        "mateIn1": 97,
+        "mateIn2": 265,
+        "mateIn3": 173,
+        "endgame": 505
+      }
+    },
+    {
+      "min": 1300,
+      "max": 1400,
+      "file": "1300.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 89,
+        "backRankMate": 84,
+        "doubleCheck": 84,
+        "discoveredAttack": 164,
+        "skewer": 84,
+        "fork": 158,
+        "pin": 107,
+        "capturingDefender": 85,
+        "mateIn1": 96,
+        "mateIn2": 279,
+        "mateIn3": 173,
+        "endgame": 484
+      }
+    },
+    {
+      "min": 1400,
+      "max": 1500,
+      "file": "1400.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 90,
+        "backRankMate": 84,
+        "doubleCheck": 84,
+        "discoveredAttack": 160,
+        "skewer": 87,
+        "fork": 150,
+        "pin": 114,
+        "capturingDefender": 84,
+        "mateIn1": 91,
+        "mateIn2": 242,
+        "mateIn3": 203,
+        "endgame": 531
+      }
+    },
+    {
+      "min": 1500,
+      "max": 1600,
+      "file": "1500.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 88,
+        "backRankMate": 84,
+        "doubleCheck": 85,
+        "discoveredAttack": 161,
+        "skewer": 85,
+        "fork": 171,
+        "pin": 109,
+        "capturingDefender": 84,
+        "mateIn1": 88,
+        "mateIn2": 225,
+        "mateIn3": 204,
+        "endgame": 479
+      }
+    },
+    {
+      "min": 1600,
+      "max": 1700,
+      "file": "1600.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 86,
+        "backRankMate": 84,
+        "doubleCheck": 87,
+        "discoveredAttack": 167,
+        "skewer": 84,
+        "fork": 164,
+        "pin": 113,
+        "capturingDefender": 84,
+        "mateIn1": 94,
+        "mateIn2": 217,
+        "mateIn3": 189,
+        "endgame": 488
+      }
+    },
+    {
+      "min": 1700,
+      "max": 1800,
+      "file": "1700.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 87,
+        "backRankMate": 84,
+        "doubleCheck": 85,
+        "discoveredAttack": 160,
+        "skewer": 83,
+        "fork": 146,
+        "pin": 115,
+        "capturingDefender": 84,
+        "mateIn1": 88,
+        "mateIn2": 183,
+        "mateIn3": 225,
+        "endgame": 449
+      }
+    },
+    {
+      "min": 1800,
+      "max": 1900,
+      "file": "1800.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 86,
+        "backRankMate": 84,
+        "doubleCheck": 95,
+        "discoveredAttack": 161,
+        "skewer": 86,
+        "fork": 167,
+        "pin": 135,
+        "capturingDefender": 84,
+        "mateIn1": 89,
+        "mateIn2": 186,
+        "mateIn3": 228,
+        "endgame": 474
+      }
+    },
+    {
+      "min": 1900,
+      "max": 2000,
+      "file": "1900.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 87,
+        "backRankMate": 84,
+        "doubleCheck": 89,
+        "discoveredAttack": 173,
+        "skewer": 84,
+        "fork": 148,
+        "pin": 133,
+        "capturingDefender": 84,
+        "mateIn1": 85,
+        "mateIn2": 195,
+        "mateIn3": 236,
+        "endgame": 473
+      }
+    },
+    {
+      "min": 2000,
+      "max": 2100,
+      "file": "2000.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 87,
+        "backRankMate": 84,
+        "doubleCheck": 100,
+        "discoveredAttack": 168,
+        "skewer": 84,
+        "fork": 135,
+        "pin": 132,
+        "capturingDefender": 85,
+        "mateIn1": 84,
+        "mateIn2": 172,
+        "mateIn3": 232,
+        "endgame": 472
+      }
+    },
+    {
+      "min": 2100,
+      "max": 2200,
+      "file": "2100.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 90,
+        "backRankMate": 86,
+        "doubleCheck": 92,
+        "discoveredAttack": 187,
+        "skewer": 87,
+        "fork": 154,
+        "pin": 134,
+        "capturingDefender": 87,
+        "mateIn1": 59,
+        "mateIn2": 156,
+        "mateIn3": 226,
+        "endgame": 429
+      }
+    },
+    {
+      "min": 2200,
+      "max": 2300,
+      "file": "2200.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 84,
+        "backRankMate": 63,
+        "doubleCheck": 100,
+        "discoveredAttack": 201,
+        "skewer": 95,
+        "fork": 157,
+        "pin": 158,
+        "capturingDefender": 94,
+        "mateIn1": 13,
+        "mateIn2": 130,
+        "mateIn3": 238,
+        "endgame": 440
+      }
+    },
+    {
+      "min": 2300,
+      "max": 2400,
+      "file": "2300.json",
+      "count": 1000,
+      "themes": {
+        "ladderMate": 31,
+        "backRankMate": 38,
+        "doubleCheck": 108,
+        "discoveredAttack": 237,
+        "skewer": 106,
+        "fork": 181,
+        "pin": 163,
+        "capturingDefender": 104,
+        "mateIn1": 7,
+        "mateIn2": 118,
+        "mateIn3": 169,
+        "endgame": 410
+      }
+    }
+  ]
+}
