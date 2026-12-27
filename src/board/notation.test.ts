@@ -6,7 +6,7 @@ it.each([
   ['Nbd2', 'Sbd2'],
   ['bxc8=R+', 'bxc8=T+'],
   ['Bb5', 'Lb5'],
-  ['O-O-O', 'O-O-O'],
+  ['O-O-O+', '0-0-0+'],
 ])('%s -> %s', (san, expected) => {
   expect(norwegianSan(san)).toBe(expected);
 });

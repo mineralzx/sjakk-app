@@ -27,6 +27,11 @@ export function nextReview({ step }: Schedule, correct: boolean, now: number): S
   return days === undefined ? null : { step: step + 1, due: midnightAfter(now, days) };
 }
 
+/** Opening lines are easy to forget, so they never leave: the last interval repeats. */
+export function nextLineReview(schedule: Schedule, correct: boolean, now: number): Schedule {
+  return nextReview(schedule, correct, now) ?? { step: schedule.step, due: midnightAfter(now, INTERVALS[INTERVALS.length - 1]!) };
+}
+
 export function dueReviews<T extends Schedule>(reviews: T[], now: number): T[] {
   return reviews.filter(({ due }) => due <= now).sort((a, b) => a.due - b.due);
 }

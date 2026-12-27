@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { BackIcon, CheckIcon, CrossIcon, ForwardIcon } from './icons.tsx';
 
 /** Screens with a board: large board, text below (beside on wide screens), buttons in thumb reach. */
@@ -88,12 +88,20 @@ export function ProgressBar({ value, max, label }: { value: number; max: number;
 
 /** Steps through moves: back, the moves as buttons, forward. */
 export function MoveStepper({ moves, step, onStep }: { moves: string[]; step: number; onStep: (step: number) => void }) {
+  const list = useRef<HTMLOListElement>(null);
+  // Keeps the current move in view when the line is wider than the screen.
+  useEffect(() => {
+    const box = list.current!;
+    const button = box.querySelector<HTMLElement>('[aria-current]');
+    box.scrollLeft = button ? button.offsetLeft - box.offsetLeft - (box.clientWidth - button.offsetWidth) / 2 : 0;
+  }, [step]);
+
   return (
     <div className="stepper">
       <button type="button" className="button icon-button" aria-label="Forrige trekk" disabled={step <= 0} onClick={() => onStep(step - 1)}>
         <BackIcon />
       </button>
-      <ol>
+      <ol ref={list}>
         {moves.map((move, i) => (
           <li key={i}>
             <button type="button" aria-current={i === step ? 'step' : undefined} onClick={() => onStep(i)}>{move}</button>

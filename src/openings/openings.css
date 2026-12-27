@@ -1,0 +1,190 @@
+/* ---------- Lists ---------- */
+.opening-group,
+.line-cards {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.opening-group h3 {
+  color: var(--muted);
+}
+
+.opening-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+}
+
+.opening-facts strong,
+.link-card .line-status {
+  color: var(--accent);
+}
+
+/* ---------- One opening ---------- */
+.opening-color {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+}
+
+.link-card .line-status {
+  font-size: 0.875rem;
+}
+
+.link-card .line-new {
+  color: var(--muted);
+}
+
+.plans {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.plans li::marker {
+  color: var(--accent);
+}
+
+.trap {
+  display: grid;
+  gap: 0.625rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.trap .button {
+  justify-self: start;
+}
+
+.trap-winner {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.trap-winner .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.trap-good {
+  color: var(--good);
+}
+
+.trap-bad {
+  color: var(--bad);
+}
+
+/* ---------- Stepping through moves ---------- */
+.line-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+/* The board is locked here, so a swipe on a piece should scroll the page. */
+.line-board [data-piece] {
+  touch-action: auto !important;
+}
+
+.line-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0.5rem;
+}
+
+/* Room for most reasons, so the page does not jump between moves. */
+.line-reason {
+  min-height: 4.5rem;
+}
+
+/* ---------- Training ---------- */
+.trainer,
+.explanations {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.trainer .status {
+  min-height: 0;
+}
+
+.explanations ul {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  list-style: none;
+}
+
+.explanations li {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.explanations .turn {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.25rem;
+}
+
+.explanations ul + ul {
+  padding-block: 0;
+  background: none;
+  color: var(--muted);
+}
+
+.line-intro {
+  display: grid;
+  gap: 0.375rem;
+}
+
+@media (min-width: 900px) {
+  .page.opening-page {
+    max-width: 54rem;
+  }
+
+  .line-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .line-board {
+    grid-template-columns: 27rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* Short phones, and phones with the address bar showing: a slightly smaller board makes room for the reasons. */
+@media (max-width: 899px) and (max-height: 740px) {
+  .board-layout:has(.trainer, .line-steps) {
+    --board-size: min(100vw - 12px, 100dvh - var(--nav-height) - 295px);
+  }
+
+  .board-layout:has(.trainer, .line-steps) .board-actions {
+    padding: 0.25rem 0 0.625rem;
+  }
+
+  .board-layout:has(.trainer, .line-steps) .button {
+    min-height: 44px;
+  }
+
+  .trainer,
+  .explanations {
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .explanations ul {
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+  }
+}

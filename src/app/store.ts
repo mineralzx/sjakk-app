@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { ratingsAfterPlacement, type Experience, type PlacementAnswer, type PlacementResult } from '../adaptive/placement.ts';
 import { newRating, type Rating } from '../adaptive/glicko2.ts';
 import { applyBotGame, applyPuzzleResult, type PuzzleResult } from '../adaptive/ratings.ts';
-import { firstReview, lineReviewId, nextReview, puzzleReviewId, type Review } from '../adaptive/repetition.ts';
+import { firstReview, lineReviewId, nextLineReview, nextReview, puzzleReviewId, type Review } from '../adaptive/repetition.ts';
 import type { Puzzle } from '../puzzles/types.ts';
 import {
   EMPTY_DATA, storage, type AppData, type CurrentGame, type GameRecord, type LessonResult, type PuzzleAttempt, type Settings,
@@ -87,9 +87,7 @@ export function recordLine(opening: string, line: string, correct: boolean, now 
   const id = lineReviewId(opening, line);
   const review = data.reviews.find((r) => r.id === id);
   if (review && correct && review.due > now) return; // Extra practice before it is due.
-  const next = review ? nextReview(review, correct, now) : firstReview(now);
-  if (next) setReview({ id, kind: 'line', opening, line, ...next });
-  else dropReview(id);
+  setReview({ id, kind: 'line', opening, line, ...(review ? nextLineReview(review, correct, now) : firstReview(now)) });
 }
 
 /** Asks the browser not to delete the data when the device runs low on space. */
