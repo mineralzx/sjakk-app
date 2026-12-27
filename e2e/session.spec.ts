@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { player, seed, tapMove, watchErrors } from './helpers.ts';
+import { playAnyMove, player, seed, tapMove, watchErrors, yourTurn } from './helpers.ts';
+
+/** After a reload it would answer instead of the puzzles made up here. It has its own tests in offline.spec.ts. */
+test.use({ serviceWorkers: 'block' });
 
 const MATE = {
   fen: '6k1/5ppp/p7/8/8/8/2R5/1R4K1 b - - 0 1', moves: ['a6a5', 'b1b8'], rating: 950, themes: ['mateIn1', 'backRankMate'],
@@ -35,7 +38,8 @@ test('goes through a session, from home to the last screen', async ({ page }) =>
   await seed(page, player(1000), { reviews: [DUE], lessons: FINISHED });
   await expect(page.getByRole('heading', { name: 'Dagens økt' })).toBeVisible();
   await expect(page.getByText('1 puzzle å repetere')).toBeVisible();
-  await expect(page.getByText('7 nye puzzles')).toBeVisible();
+  await expect(page.getByText('5 nye puzzles')).toBeVisible();
+  await expect(page.getByText(/^Stilling: /)).toBeVisible();
 
   await page.getByRole('link', { name: 'Start økten' }).click();
   await expect(page.getByText('Repetisjon')).toBeVisible();
@@ -43,20 +47,24 @@ test('goes through a session, from home to the last screen', async ({ page }) =>
   await page.getByRole('button', { name: 'Neste puzzle' }).click();
 
   // Leaves after the result is saved, and comes back to the next puzzle.
-  await expect(page.getByRole('heading', { name: 'Puzzle 2 av 8' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Puzzle 2 av 6' })).toBeVisible();
   await expect(page.getByText('Finn det beste trekket.')).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Puzzle 2 av 6' })).toBeVisible();
   await page.getByRole('button', { name: 'Vis løsning' }).click();
   await page.getByRole('link', { name: 'Hjem', exact: true }).click();
   await page.getByRole('link', { name: 'Fortsett økten' }).click();
 
-  for (let number = 3; number <= 8; number++) {
-    await expect(page.getByRole('heading', { name: `Puzzle ${number} av 8` })).toBeVisible();
+  for (let number = 3; number <= 6; number++) {
+    await expect(page.getByRole('heading', { name: `Puzzle ${number} av 6` })).toBeVisible();
     await solve(page);
-    await page.getByRole('button', { name: number === 8 ? 'Fullfør økten' : 'Neste puzzle' }).click();
+    await page.getByRole('button', { name: number === 6 ? 'Videre til stillingen' : 'Neste puzzle' }).click();
   }
+  await expect(page.getByRole('heading', { name: 'Spill stillingen' })).toBeVisible();
+  await page.getByRole('button', { name: 'Hopp over' }).click();
 
   await expect(page.getByRole('heading', { name: 'Ferdig for i dag' })).toBeVisible();
-  await expect(page.getByText('7 av 8', { exact: true })).toBeVisible();
+  await expect(page.getByText('5 av 6', { exact: true })).toBeVisible();
   await expect(page.getByText(/^Rating \d+ \([+−±]\d+\)$/)).toBeVisible();
   await expect(page.getByText('1 puzzle er klar til repetisjon.')).toBeVisible();
 
@@ -82,7 +90,64 @@ test('repeats an opening line before the new puzzles', async ({ page }) => {
     await tapMove(page, from, to);
   }
   await page.getByRole('button', { name: 'Neste puzzle' }).click();
-  await expect(page.getByRole('heading', { name: 'Puzzle 1 av 8' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Puzzle 1 av 6' })).toBeVisible();
+});
+
+/** To the end of the session, without the puzzles. */
+async function openLastStep(page: Page, button: string, single: Record<string, unknown> = {}) {
+  await page.route('**/puzzles/index.json', (route) => route.abort());
+  await seed(page, player(1000, single), { lessons: FINISHED });
+  await page.getByRole('link', { name: 'Start økten' }).click();
+  await page.getByRole('button', { name: button }).click();
+}
+
+test('plays on from a position, and sees how it went', async ({ page }) => {
+  await openLastStep(page, 'Videre til stillingen');
+  await expect(page.getByText('En springer mer')).toBeVisible();
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.getByText('Trekk 1 av 10')).toBeVisible();
+  for (let i = 0; i < 2; i++) {
+    await yourTurn(page);
+    await playAnyMove(page, 'b');
+  }
+  await expect(page.getByText('Trekk 3 av 10')).toBeVisible();
+
+  // Leaves in the middle, closes the app, and comes back to the same position.
+  await page.getByRole('link', { name: 'Hjem', exact: true }).click();
+  await page.reload();
+  await expect(page.getByText('Du er på del 7 av 7')).toBeVisible();
+  await page.getByRole('link', { name: 'Fortsett økten' }).click();
+  await expect(page.getByText('Trekk 3 av 10')).toBeVisible();
+  await yourTurn(page);
+  await page.getByRole('button', { name: 'Avslutt her' }).click();
+
+  await expect(page.getByText(/^Vinnersjansen din gikk fra omtrent \d+ % til \d+ %\.$/)).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Fullfør økten' }).click();
+  await expect(page.getByRole('heading', { name: 'Ferdig for i dag' })).toBeVisible();
+  await expect(page.getByText('Stilling spilt')).toBeVisible();
+});
+
+test('has a whole game the next time, and reviews it', async ({ page }) => {
+  await openLastStep(page, 'Videre til partiet', { sessionDays: ['2026-01-01'] });
+  await expect(page.getByText(/^Et helt parti mot /)).toBeVisible();
+  await page.getByRole('button', { name: 'Start' }).click();
+  await yourTurn(page);
+  // The colour is drawn, and the player always sits at the bottom.
+  const bottom = await page.locator('[data-square]').last().getAttribute('data-square');
+  await playAnyMove(page, bottom === 'h1' ? 'w' : 'b');
+  await yourTurn(page);
+
+  // A phone may close the app during a long game. Then the player goes on where they were.
+  await page.reload();
+  await yourTurn(page);
+  await page.getByRole('button', { name: 'Gi opp' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Gi opp' }).click();
+  await expect(page.getByText('Du tapte')).toBeVisible();
+  await page.getByRole('button', { name: 'Gransk partiet' }).click();
+  await expect(page.getByText('Din presisjon')).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Fullfør økten' }).click();
+  await expect(page.getByText(/^Parti mot /)).toBeVisible();
+  await expect(page.getByText('Du tapte')).toBeVisible();
 });
 
 test('says so when the puzzles cannot be loaded, and can retry', async ({ page }) => {

@@ -5,7 +5,7 @@ const APP = 'sjakktrener';
 const VERSION = 1;
 
 export function createBackup(data: AppData): string {
-  return JSON.stringify({ app: APP, version: VERSION, data });
+  return JSON.stringify({ app: APP, version: VERSION, data: { ...data, session: null } });
 }
 
 /** Reads a backup file. Throws a message in Norwegian if it cannot be used. */
@@ -22,7 +22,7 @@ export function readBackup(text: string): AppData {
   if (typeof file.version !== 'number' || file.version > VERSION) {
     throw new Error('Filen er laget av en nyere versjon av appen. Oppdater appen først.');
   }
-  const data = { ...EMPTY_DATA, ...file.data } as AppData;
+  const data = { ...EMPTY_DATA, ...file.data, session: null } as AppData;
   if (!isValid(data)) throw new Error('Filen er skadet og kan ikke brukes.');
   return data;
 }

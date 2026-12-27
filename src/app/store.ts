@@ -4,6 +4,7 @@ import { newRating, type Rating } from '../adaptive/glicko2.ts';
 import { applyBotGame, applyPuzzleResult, type PuzzleResult } from '../adaptive/ratings.ts';
 import { firstReview, lineReviewId, nextLineReview, nextReview, puzzleReviewId, type Review } from '../adaptive/repetition.ts';
 import type { Puzzle } from '../puzzles/types.ts';
+import type { Session } from '../session/session.ts';
 import {
   EMPTY_DATA, storage, type AppData, type CurrentGame, type GameRecord, type LessonResult, type PuzzleAttempt, type Settings,
 } from '../storage/index.ts';
@@ -146,6 +147,11 @@ export function recordSession() {
   if (data.sessionDays.includes(today)) return;
   set({ sessionDays: [...data.sessionDays, today] });
   save(storage.save('sessionDays', data.sessionDays));
+}
+
+export function setSession(session: Session | null) {
+  set({ session });
+  save(storage.save('session', session));
 }
 
 export async function replaceData(next: AppData) {

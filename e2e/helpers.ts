@@ -1,3 +1,4 @@
+import { Chess } from 'chess.js';
 import { expect, test, type Page } from '@playwright/test';
 
 export const square = (page: Page, name: string) => page.locator(`[data-square="${name}"]`);
@@ -49,4 +50,26 @@ export function watchErrors(page: Page): string[] {
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('response', (response) => response.status() >= 400 && errors.push(`${response.status()} ${response.url()}`));
   return errors;
+}
+
+export const yourTurn = (page: Page) => expect(page.getByText('Din tur')).toBeVisible({ timeout: 15_000 });
+
+/** Reads the pieces from the board, so the test can choose legal moves. */
+async function readBoard(page: Page, turn: 'w' | 'b'): Promise<Chess> {
+  const cells = await page.locator('[data-square]').evaluateAll((elements) =>
+    elements.map((el) => [el.getAttribute('data-square')!, el.querySelector('[data-piece]')?.getAttribute('data-piece') ?? ''] as const));
+  const game = new Chess(undefined);
+  game.clear();
+  for (const [name, piece] of cells) {
+    if (piece) game.put({ type: piece[1]!.toLowerCase() as 'p', color: piece[0] as 'w' }, name as 'a1');
+  }
+  game.setTurn(turn);
+  return game;
+}
+
+/** Plays the first legal move on the board. */
+export async function playAnyMove(page: Page, color: 'w' | 'b') {
+  const game = await readBoard(page, color);
+  const move = game.moves({ verbose: true }).find((m) => !m.promotion && !m.isKingsideCastle() && !m.isQueensideCastle())!;
+  await tapMove(page, move.from, move.to);
 }

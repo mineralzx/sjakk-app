@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { newRating } from '../adaptive/glicko2.ts';
+import type { Session } from '../session/session.ts';
 import { createBackup, readBackup } from './backup.ts';
 import { createDexieStorage } from './dexie-storage.ts';
 import { EMPTY_DATA, type AppData, type PuzzleAttempt } from './types.ts';
@@ -50,6 +51,11 @@ const damaged = (data: object) => JSON.stringify({ app: 'sjakktrener', version: 
 describe('backup', () => {
   it('survives a round trip', () => {
     expect(readBackup(createBackup(FULL))).toEqual(FULL);
+  });
+
+  it('leaves out the session that is going on', () => {
+    const session = { day: '2026-12-27', index: 2 } as Session;
+    expect(readBackup(createBackup({ ...FULL, session })).session).toBeNull();
   });
 
   it.each([

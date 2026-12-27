@@ -26,6 +26,9 @@ test('learns a line with arrows, and then plays it from memory', async ({ page }
   await page.goto('./#/laer/apninger');
   await page.getByRole('link', { name: new RegExp(italian.name) }).click();
   await expect(page.getByRole('heading', { name: 'Trekkene i hovedlinjen' })).toBeVisible();
+  const video = page.getByRole('link', { name: /The Italian Game.*Chess Vibes/ });
+  await expect(video).toHaveAttribute('href', /^https:\/\/www\.youtube\.com\/watch\?v=/);
+  await expect(video).toHaveAttribute('target', '_blank');
   await page.getByRole('link', { name: line.name }).click();
 
   await playLine(page, /^Spill /);

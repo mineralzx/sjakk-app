@@ -2,6 +2,7 @@ import type { Experience, PlacementResult } from '../adaptive/placement.ts';
 import { START_RATINGS, type PuzzleResult, type Ratings } from '../adaptive/ratings.ts';
 import type { Review } from '../adaptive/repetition.ts';
 import type { ThemeId } from '../puzzles/themes.ts';
+import type { Session } from '../session/session.ts';
 
 export type Appearance = 'auto' | 'light' | 'dark';
 export type BoardColor = 'hav' | 'fiolett' | 'korall' | 'sol';
@@ -69,6 +70,8 @@ export interface AppData {
   currentGame: CurrentGame | null;
   /** Days with a finished session, as YYYY-MM-DD. */
   sessionDays: string[];
+  /** Today's session, so the player can close the app and go on. Not in backups. */
+  session: Session | null;
 }
 
 export const EMPTY_DATA: AppData = {
@@ -80,10 +83,11 @@ export const EMPTY_DATA: AppData = {
   games: [],
   currentGame: null,
   sessionDays: [],
+  session: null,
 };
 
 /** Values saved as one piece. */
-export type SingleKey = 'settings' | 'ratings' | 'currentGame' | 'sessionDays';
+export type SingleKey = 'settings' | 'ratings' | 'currentGame' | 'sessionDays' | 'session';
 /** Lists saved item by item, by id. */
 export type ListKey = 'attempts' | 'reviews' | 'lessons' | 'games';
 

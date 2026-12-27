@@ -1,8 +1,7 @@
-import { useSyncExternalStore } from 'react';
 import { themeRating, type PuzzleResult } from '../adaptive/ratings.ts';
 import { lineReviewId } from '../adaptive/repetition.ts';
 import { targetPuzzleRating } from '../adaptive/selection.ts';
-import { dayKey, getData, recordPuzzle, recordSession } from '../app/store.ts';
+import { dayKey, getData, recordPuzzle, recordSession, setSession, useData } from '../app/store.ts';
 import { findPuzzle } from '../puzzles/load.ts';
 import type { ThemeChoice } from '../puzzles/pick.ts';
 import type { Puzzle } from '../puzzles/types.ts';
@@ -31,43 +30,35 @@ export interface Session {
   play: { moves: string[]; over: boolean } | null;
 }
 
-/** Kept outside React, so the player can look around in the app and come back to the same step. */
-let session: Session | null = null;
-const listeners = new Set<() => void>();
-
-function set(next: Session | null) {
-  session = next;
-  listeners.forEach((listener) => listener());
-}
-
-export function useSession(): Session | null {
-  return useSyncExternalStore((listener) => {
-    listeners.add(listener);
-    return () => listeners.delete(listener);
-  }, () => session);
-}
+export const useSession = (): Session | null => useData().session;
 
 export const isFinished = ({ index, steps }: Session) => index >= steps.length;
 
 /** The session the player has started today and can continue. */
-export const isOpen = (current: Session | null): current is Session =>
-  current !== null && current.day === dayKey() && !isFinished(current);
+export const isOpen = (session: Session | null): session is Session =>
+  session !== null && session.day === dayKey() && !isFinished(session);
 
 /** Continues today's session, or plans a new one. */
 export function openSession() {
+  const { session } = getData();
   if (!isOpen(session)) {
     const now = Date.now();
-    set({ day: dayKey(now), startedAt: now, steps: planSession(getData(), now), index: 0, puzzle: null, failed: false, puzzles: {}, skipped: [], play: null });
+    setSession({
+      day: dayKey(now), startedAt: now, steps: planSession(getData(), now), index: 0,
+      puzzle: null, failed: false, puzzles: {}, skipped: [], play: null,
+    });
     void goTo(0);
   } else if (isStepDone(session)) {
     void nextStep();
+  } else if (session.steps[session.index]!.kind === 'new' && !session.puzzle) {
+    void retry(); // The app was closed while the puzzle loaded, or there was no connection.
   }
 }
 
 /** For when the saved data is replaced. */
 export function dropSession() {
   requests++;
-  set(null);
+  setSession(null);
 }
 
 /** The player may leave after the result is saved, but before pressing the button that goes on. */
@@ -81,28 +72,31 @@ function isStepDone({ steps, index, puzzles, startedAt }: Session): boolean {
   return index in puzzles;
 }
 
-export const nextStep = () => goTo(session!.index + 1);
-export const retry = () => goTo(session!.index);
+const current = () => getData().session!;
+
+export const nextStep = () => goTo(current().index + 1);
+export const retry = () => goTo(current().index);
 
 /** When the player has no time for the game or the position. */
 export function skipStep() {
-  const { skipped, index } = session!;
-  set({ ...session!, skipped: [...skipped, index] });
+  const session = current();
+  setSession({ ...session, skipped: [...session.skipped, session.index] });
   return nextStep();
 }
 
 /** The player starts to play, makes a move, or is done with the position. */
 export function setPlay(play: Session['play']) {
-  set({ ...session!, play });
+  setSession({ ...current(), play });
 }
 
 /** When the puzzles cannot be loaded: go on with what does not need them. */
 export function skipNewPuzzles() {
-  const { steps, index, puzzles, skipped } = session!;
+  const session = current();
+  const { steps, index, puzzles, skipped } = session;
   const rest = steps.findIndex((step, i) => i > index && step.kind !== 'new');
   const next = rest === -1 ? steps.length : rest;
   const missed = steps.flatMap((_, i) => (i >= index && i < next && !(i in puzzles) ? [i] : []));
-  set({ ...session!, skipped: [...skipped, ...missed] });
+  setSession({ ...session, skipped: [...skipped, ...missed] });
   return goTo(next);
 }
 
@@ -110,11 +104,12 @@ export function skipNewPuzzles() {
 let requests = 0;
 
 async function goTo(index: number) {
-  const { steps, skipped } = session!;
+  const { steps, skipped } = current();
   const step = steps[index];
   const request = ++requests;
   const show = (patch: Partial<Session> = {}) => {
-    if (session && request === requests) set({ ...session, index, puzzle: null, failed: false, play: null, ...patch });
+    const { session } = getData();
+    if (session && request === requests) setSession({ ...session, index, puzzle: null, failed: false, play: null, ...patch });
   };
   if (step?.kind === 'new') {
     try {
@@ -139,10 +134,10 @@ function findNew(theme: ThemeChoice): Promise<Puzzle> {
 
 /** Saves the result of the puzzle in this step. */
 export function savePuzzle(result: PuzzleResult) {
-  const { puzzle, puzzles, index } = session!;
+  const { puzzle, puzzles, index } = current();
   if (!puzzle || index in puzzles) return;
   const rating = () => Math.round(getData().ratings.puzzles.rating);
   const before = rating();
   recordPuzzle(puzzle, result);
-  set({ ...session!, puzzles: { ...puzzles, [index]: { puzzle, result, difference: rating() - before } } });
+  setSession({ ...current(), puzzles: { ...puzzles, [index]: { puzzle, result, difference: rating() - before } } });
 }
