@@ -2,7 +2,7 @@
 
 A PWA that teaches chess and adapts to the player's level. The full spec is in [SPEC.md](SPEC.md) (Norwegian).
 
-**Status:** all six phases in the spec are built. The app is not published yet: there is no GitHub repo.
+**Status:** all six phases in the spec are built. The app is live at https://mineralzx.github.io/sjakk-app/, and the repo `mineralzx/sjakk-app` is public. Every push to `main` runs all tests and then publishes.
 
 ## Commands
 
@@ -35,7 +35,7 @@ A PWA that teaches chess and adapts to the player's level. The full spec is in [
 ## Rules
 
 - Before saying something is done: run typecheck, tests and build, and look at the app at 390 px width.
-- Small, clear Git commits. Ask before creating a GitHub repo and before the first push.
+- Small, clear Git commits. Work on a branch, and ask before pushing to `main`, because that publishes the app.
 - All text in the app is Norwegian bokmål. Code, file names and commits are in English.
 - `chess.js` decides legal moves, mate and stalemate. Never write our own rules.
 - After changing anything in `src/content/`: run `npx vitest run src/lessons/content.test.ts -t "Taktikk"` (or the opening's name in `src/openings/content.test.ts`). Fix the content, not the test.
