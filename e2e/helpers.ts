@@ -54,22 +54,9 @@ export function watchErrors(page: Page): string[] {
 
 export const yourTurn = (page: Page) => expect(page.getByText('Din tur')).toBeVisible({ timeout: 15_000 });
 
-/** Reads the pieces from the board, so the test can choose legal moves. */
-async function readBoard(page: Page, turn: 'w' | 'b'): Promise<Chess> {
-  const cells = await page.locator('[data-square]').evaluateAll((elements) =>
-    elements.map((el) => [el.getAttribute('data-square')!, el.querySelector('[data-piece]')?.getAttribute('data-piece') ?? ''] as const));
-  const game = new Chess(undefined);
-  game.clear();
-  for (const [name, piece] of cells) {
-    if (piece) game.put({ type: piece[1]!.toLowerCase() as 'p', color: piece[0] as 'w' }, name as 'a1');
-  }
-  game.setTurn(turn);
-  return game;
-}
-
-/** Plays the first legal move on the board. */
-export async function playAnyMove(page: Page, color: 'w' | 'b') {
-  const game = await readBoard(page, color);
-  const move = game.moves({ verbose: true }).find((m) => !m.promotion && !m.isKingsideCastle() && !m.isQueensideCastle())!;
+/** Plays the first legal move. Asks for the position, because the pieces are still moving just after the bot's move. */
+export async function playAnyMove(page: Page) {
+  const game = new Chess((await page.getByRole('group', { name: 'Sjakkbrett' }).getAttribute('data-fen'))!);
+  const move = game.moves({ verbose: true }).find((m) => !m.promotion)!;
   await tapMove(page, move.from, move.to);
 }

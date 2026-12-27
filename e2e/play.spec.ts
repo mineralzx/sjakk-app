@@ -61,7 +61,7 @@ test('stays responsive through many moves', async ({ page }) => {
   });
   for (let i = 0; i < 8; i++) {
     await yourTurn(page);
-    await playAnyMove(page, 'w');
+    await playAnyMove(page);
     await expect(page.getByText(/tenker …|Matt|Du tapte/)).toBeVisible();
     if (await page.getByText(/Du tapte/).isVisible()) break;
   }

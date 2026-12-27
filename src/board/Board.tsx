@@ -78,7 +78,7 @@ export function Board({ fen, orientation, lastMove, marked = [], arrows = [], ba
   for (const square of marked) addStyle(square, { boxShadow: 'inset 0 0 0 4px var(--board-hint)' });
 
   return (
-    <div className="board" role="group" aria-label="Sjakkbrett">
+    <div className="board" role="group" aria-label="Sjakkbrett" data-fen={fen}>
       <Chessboard
         options={{
           id: 'board',

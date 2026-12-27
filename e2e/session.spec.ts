@@ -108,7 +108,7 @@ test('plays on from a position, and sees how it went', async ({ page }) => {
   await expect(page.getByText('Trekk 1 av 10')).toBeVisible();
   for (let i = 0; i < 2; i++) {
     await yourTurn(page);
-    await playAnyMove(page, 'b');
+    await playAnyMove(page);
   }
   await expect(page.getByText('Trekk 3 av 10')).toBeVisible();
 
@@ -132,9 +132,7 @@ test('has a whole game the next time, and reviews it', async ({ page }) => {
   await expect(page.getByText(/^Et helt parti mot /)).toBeVisible();
   await page.getByRole('button', { name: 'Start' }).click();
   await yourTurn(page);
-  // The colour is drawn, and the player always sits at the bottom.
-  const bottom = await page.locator('[data-square]').last().getAttribute('data-square');
-  await playAnyMove(page, bottom === 'h1' ? 'w' : 'b');
+  await playAnyMove(page);
   await yourTurn(page);
 
   // A phone may close the app during a long game. Then the player goes on where they were.
