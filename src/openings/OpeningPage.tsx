@@ -63,7 +63,7 @@ function Details({ opening }: { opening: Opening }) {
         />
       ))}
       <h2>Video</h2>
-      <VideoLinks id={id} search={`sjakk åpning ${name}`} />
+      <VideoLinks id={id} />
     </div>
   );
 }

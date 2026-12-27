@@ -116,7 +116,7 @@ export function LessonPlayer({ lesson, back, onDone, doneLabel }: LessonPlayerPr
           Puzzles på ditt nivå
         </LinkCard>
       )}
-      <VideoLinks id={lesson.id} search={`sjakk ${title}`} />
+      <VideoLinks id={lesson.id} />
       <div className="board-actions">
         <button type="button" className="button primary" onClick={onDone}>{doneLabel}</button>
       </div>

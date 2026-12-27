@@ -13,6 +13,7 @@ A PWA that teaches chess and adapts to the player's level. The full spec is in [
 | `npm test` | Unit tests (Vitest), including Stockfish checks of all lessons and openings |
 | `npm run build` | Production build in `dist/` |
 | `npm run test:e2e` | Playwright against `dist/`, so build first. Uses the installed Chrome |
+| `npm run videos` | Checks the video links against YouTube and fills in titles |
 | `npm run puzzles -- <file>` | Rebuilds `public/puzzles/` from `lichess_db_puzzle.csv.zst` |
 
 ## Structure
@@ -40,7 +41,7 @@ A PWA that teaches chess and adapts to the player's level. The full spec is in [
 - `chess.js` decides legal moves, mate and stalemate. Never write our own rules.
 - After changing anything in `src/content/`: run `npx vitest run src/lessons/content.test.ts -t "Taktikk"` (or the opening's name in `src/openings/content.test.ts`). Fix the content, not the test.
 - Lesson, opening and line ids are part of saved data. Do not rename them.
-- Never invent video links. Without one in `videos.json` the app shows a YouTube search.
+- Videos: one or two specific videos per lesson and opening in `videos.json`, GothamChess first, then other well-known chess channels. Never a search link, never an invented one: add only the `url` and run `npm run videos`, which checks it and fills in title and channel.
 - Load runtime files through `import.meta.env.BASE_URL`, never with a leading slash, or they break on GitHub Pages.
 - Choose simple solutions. No new libraries without a good reason.
 - Unclear but easy to change later: choose, and tell the user. Ask only when it is hard to undo.
