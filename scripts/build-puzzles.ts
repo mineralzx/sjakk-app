@@ -10,6 +10,7 @@ import { createReadStream, existsSync } from 'node:fs';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createZstdDecompress } from 'node:zlib';
+import { isLadderMate } from '../src/engine/motifs.ts';
 import { THEMES } from '../src/puzzles/themes.ts';
 import type { Puzzle, PuzzleBucket, PuzzleIndex } from '../src/puzzles/types.ts';
 import {
@@ -17,7 +18,6 @@ import {
   MAX_RATING,
   MIN_RATING,
   type Candidate,
-  isLadderMate,
   mayBeLadderMate,
   parseCandidate,
   parseHeader,

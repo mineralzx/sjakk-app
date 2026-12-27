@@ -1,4 +1,4 @@
-import { Chess, type Square } from 'chess.js';
+import { Chess } from 'chess.js';
 import type { ThemeId } from '../src/puzzles/themes.ts';
 import type { Puzzle } from '../src/puzzles/types.ts';
 
@@ -87,55 +87,6 @@ export function mayBeLadderMate({ fen, moves, themes }: Candidate): boolean {
   const heavyPieces = board.match(turn === 'w' ? /[rq]/g : /[RQ]/g)?.length ?? 0;
   const target = moves.at(-1)!.slice(2, 4);
   return heavyPieces >= 2 && /^[ah]|[18]$/.test(target);
-}
-
-/**
- * Ladder mate: a rook or queen mates along the edge, while another rook or
- * queen on the line next to it guards at least two of the king's flight squares.
- */
-export function isLadderMate(game: Chess): boolean {
-  if (!game.isCheckmate()) return false;
-  const loser = game.turn();
-  const winner = loser === 'w' ? 'b' : 'w';
-  const king = game.findPiece({ type: 'k', color: loser })[0]!;
-  const checkers = game.attackers(king, winner);
-  const checker = checkers[0];
-  if (checkers.length !== 1 || !checker || !isHeavy(game, checker)) return false;
-
-  const file = king.charCodeAt(0) - 97;
-  const rank = Number(king[1]) - 1;
-  const square = (f: number, r: number) => `${String.fromCharCode(97 + f)}${r + 1}` as Square;
-  const onBoard = (n: number) => n >= 0 && n <= 7;
-  const guardsTwo = (flightSquares: Square[], isOnLine: (sq: Square) => boolean) => {
-    const free = flightSquares.filter((sq) => game.get(sq)?.color !== loser);
-    const guards = new Map<Square, number>();
-    for (const sq of free) {
-      for (const guard of game.attackers(sq, winner)) {
-        if (guard !== checker && isHeavy(game, guard) && isOnLine(guard)) {
-          guards.set(guard, (guards.get(guard) ?? 0) + 1);
-        }
-      }
-    }
-    return [...guards.values()].some((count) => count >= 2);
-  };
-
-  const steps = [-1, 0, 1];
-  if ((rank === 0 || rank === 7) && checker[1] === king[1]) {
-    const next = rank === 0 ? 1 : 6;
-    const squares = steps.map((s) => file + s).filter(onBoard).map((f) => square(f, next));
-    if (guardsTwo(squares, (sq) => sq[1] === String(next + 1))) return true;
-  }
-  if ((file === 0 || file === 7) && checker[0] === king[0]) {
-    const next = file === 0 ? 1 : 6;
-    const squares = steps.map((s) => rank + s).filter(onBoard).map((r) => square(next, r));
-    if (guardsTwo(squares, (sq) => sq[0] === String.fromCharCode(97 + next))) return true;
-  }
-  return false;
-}
-
-function isHeavy(game: Chess, square: Square): boolean {
-  const type = game.get(square)?.type;
-  return type === 'r' || type === 'q';
 }
 
 /** Plays every move. Throws if one is illegal. */

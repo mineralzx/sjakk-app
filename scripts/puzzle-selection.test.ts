@@ -1,6 +1,7 @@
 import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
-import { isLadderMate, parseCandidate, parseHeader, replay, selectBalanced, type Candidate } from './puzzle-selection.ts';
+import { isLadderMate } from '../src/engine/motifs.ts';
+import { parseCandidate, parseHeader, replay, selectBalanced, type Candidate } from './puzzle-selection.ts';
 
 const HEADER = 'PuzzleId,FEN,Moves,Rating,RatingDeviation,Popularity,NbPlays,Themes,GameUrl,OpeningTags,DailyDate';
 const ROW =
