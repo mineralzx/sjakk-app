@@ -1,0 +1,200 @@
+/* ---------- Course list ---------- */
+.course {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.course summary {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.875rem;
+  border-radius: 18px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.course summary::-webkit-details-marker {
+  display: none;
+}
+
+.course summary strong {
+  font-family: var(--display);
+  font-size: 1.125rem;
+}
+
+.course summary > .icon {
+  width: 1.25rem;
+  color: var(--muted);
+  transition: rotate 0.2s;
+}
+
+.course[open] summary > .icon {
+  rotate: 90deg;
+}
+
+.course-description,
+.course-progress,
+.lesson-link span span {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.course-description,
+.course .progress-bar {
+  grid-column: 1 / -1;
+}
+
+.course .progress-bar {
+  margin-top: 0.375rem;
+}
+
+.course-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.course-progress .icon {
+  width: 1.25rem;
+  color: var(--good);
+}
+
+.lesson-link strong,
+.lesson-link span span {
+  display: block;
+}
+
+.course ul {
+  padding: 0 0.375rem 0.375rem;
+}
+
+.lesson-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0.5rem;
+  border-radius: 14px;
+  color: var(--ink);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.lesson-link:hover {
+  background: var(--accent-soft);
+}
+
+.lesson-link > :nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-link strong {
+  font-weight: 650;
+}
+
+.lesson-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+
+.lesson-mark.done {
+  border-color: var(--good);
+  background: var(--good);
+  color: var(--on-accent);
+}
+
+.lesson-mark .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ---------- Lesson ---------- */
+/* Long titles are cut before the progress bar is. */
+.board-aside:has(.lesson-progress) {
+  flex: 1 0 6rem;
+}
+
+.lesson-progress {
+  flex: 1;
+}
+
+.lesson-text {
+  font-size: 1.0625rem;
+}
+
+.task-side {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.lesson-recap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 38rem;
+  min-height: calc(100dvh - var(--nav-height) - env(safe-area-inset-bottom));
+  margin: 0 auto;
+  padding: 0.375rem 1rem 0;
+}
+
+.lesson-recap .board-bar {
+  padding: 0;
+}
+
+.check-list {
+  display: grid;
+  gap: 0.625rem;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list li {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.check-list .icon {
+  color: var(--accent);
+}
+
+@media (max-width: 899px) {
+  /* On short screens the board gives up two lines, so most texts fit without scrolling. */
+  .board-layout:has(.lesson-progress) {
+    --board-size: max(15rem, min(100vw - 12px, 100dvh - var(--nav-height) - 290px));
+    grid-template-columns: minmax(0, max(var(--board-size), min(100vw - 12px, 26rem)));
+  }
+
+  .board-layout:has(.lesson-progress) .board-area {
+    justify-self: center;
+    width: var(--board-size);
+  }
+}
+
+@media (min-width: 900px) {
+  .board-bar:has(.lesson-progress) h1 {
+    flex: 1;
+  }
+
+  .board-aside:has(.lesson-progress) {
+    flex-basis: 100%;
+    padding: 0;
+  }
+
+  .lesson-recap {
+    min-height: 0;
+    padding-top: 3rem;
+  }
+}

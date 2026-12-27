@@ -111,8 +111,10 @@ export function startAsBeginner() {
   keepData();
 }
 
+/** The best result is kept when a lesson is repeated. */
 export function recordLesson(result: Omit<LessonResult, 'time'>) {
-  const lesson = { ...result, time: Date.now() };
+  const before = data.lessons.find(({ id }) => id === result.id);
+  const lesson = { ...result, firstTry: Math.min(result.tasks, Math.max(result.firstTry, before?.firstTry ?? 0)), time: Date.now() };
   set({ lessons: [...data.lessons.filter(({ id }) => id !== lesson.id), lesson] });
   save(storage.put('lessons', lesson));
 }
