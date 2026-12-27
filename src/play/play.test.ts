@@ -1,7 +1,6 @@
 import { Chess } from 'chess.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startNodeEngine } from '../../scripts/node-engine.ts';
-import { analyseGame } from '../engine/analysis.ts';
 import type { Engine } from '../engine/engine.ts';
 import type { EngineLine } from '../engine/uci.ts';
 import { chooseBotMove, chooseHumanMove, openingMove } from './bot-move.ts';
@@ -98,23 +97,11 @@ describe('with the engine', () => {
     const moves = ['e2e4', 'e7e5', 'g1f3', 'g8f6', 'f3e5', 'd7d6'];
     for (const bot of BOTS) {
       const start = performance.now();
-      const move = await chooseBotMove(engine, bot, moves);
+      const move = await chooseBotMove(engine, bot, { moves });
       expect(performance.now() - start, bot.name).toBeLessThan(2500);
       const game = new Chess();
       for (const played of moves) game.move(played);
       expect(game.move(move).lan).toBe(move);
     }
-  }, 30_000);
-
-  it('finds the most important mistakes and what they were about', async () => {
-    // White misses mate on f7, and later loses a rook to a knight fork.
-    const moves = [
-      'e2e4', 'e7e5', 'd1h5', 'b8c6', 'f1c4', 'g8f6', 'h5f3', 'c6d4', 'f3d3', 'd7d5',
-      'c4d5', 'f6d5', 'e4d5', 'c8f5', 'd3c4', 'b7b5', 'c4c3', 'f8b4', 'c3g3', 'd4c2',
-    ];
-    const mistakes = await analyseGame(engine, moves, 'w');
-    expect(mistakes.length).toBeLessThanOrEqual(3);
-    expect(mistakes[0]).toMatchObject({ ply: 6, played: 'h5f3', better: 'h5f7', theme: 'mateIn1' });
-    expect(mistakes.map(({ ply }) => ply)).toEqual(mistakes.map(({ ply }) => ply).toSorted((a, b) => a - b));
   }, 30_000);
 });

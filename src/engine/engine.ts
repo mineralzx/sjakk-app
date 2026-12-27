@@ -8,6 +8,12 @@ export interface Transport {
   close(): void;
 }
 
+/** The moves of a game from the normal starting position, or from `fen`. In UCI. */
+export interface PlayedMoves {
+  fen?: string;
+  moves: string[];
+}
+
 export interface SearchOptions {
   depth?: number;
   /** In milliseconds. */
@@ -45,16 +51,15 @@ export class Engine {
     return new Engine(channel, range);
   }
 
-  /** `position` is a FEN, or the moves from the start of the game. One search runs at a time. */
-  search(position: string | string[], { depth, movetime, lines = 1, elo }: SearchOptions): Promise<SearchResult> {
+  /** `position` is a FEN, or the moves of a game. One search runs at a time. */
+  search(position: string | PlayedMoves, { depth, movetime, lines = 1, elo }: SearchOptions): Promise<SearchResult> {
     const run = async (): Promise<SearchResult> => {
       const { channel } = this;
       channel.send(`setoption name MultiPV value ${lines}`);
       channel.send(`setoption name UCI_LimitStrength value ${elo !== undefined}`);
       if (elo !== undefined) channel.send(`setoption name UCI_Elo value ${elo}`);
-      channel.send(
-        typeof position === 'string' ? `position fen ${position}` : `position startpos${position.length ? ` moves ${position.join(' ')}` : ''}`,
-      );
+      const { fen, moves } = typeof position === 'string' ? { fen: position, moves: [] } : position;
+      channel.send(`position ${fen ? `fen ${fen}` : 'startpos'}${moves.length ? ` moves ${moves.join(' ')}` : ''}`);
       await channel.ask('isready', (line) => line === 'readyok');
 
       const found = new Map<number, EngineLine>();

@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js';
-import type { Engine } from '../engine/engine.ts';
+import type { Engine, PlayedMoves } from '../engine/engine.ts';
 import { centipawns, winChance, type EngineLine } from '../engine/uci.ts';
 import type { Bot, BotStyle } from './bots.ts';
 
@@ -30,20 +30,20 @@ const CANDIDATES = 14;
 const ENGINE_MOVETIME_MS = 400;
 
 export async function chooseBotMove(
-  engine: Engine, bot: Bot, moves: string[], random: () => number = Math.random,
+  engine: Engine, bot: Bot, game: PlayedMoves, random: () => number = Math.random,
 ): Promise<string> {
-  const book = openingMove(bot, moves, random);
+  const book = game.fen ? null : openingMove(bot, game.moves, random);
   if (book) return book;
 
   if (bot.rating >= engine.eloRange.min) {
     const elo = Math.min(bot.rating, engine.eloRange.max);
-    const { best } = await engine.search(moves, { movetime: ENGINE_MOVETIME_MS, elo });
+    const { best } = await engine.search(game, { movetime: ENGINE_MOVETIME_MS, elo });
     if (best) return best;
   } else {
     // Stockfish cannot play this weakly, so we choose among its candidates ourselves.
     const weakness = weaknessFor(bot.rating);
-    const { lines } = await engine.search(moves, { depth: weakness.depth, lines: CANDIDATES });
-    if (lines.length) return chooseHumanMove(fenAfter(moves), lines, weakness, bot.style, random);
+    const { lines } = await engine.search(game, { depth: weakness.depth, lines: CANDIDATES });
+    if (lines.length) return chooseHumanMove(replay(game).fen(), lines, weakness, bot.style, random);
   }
   throw new Error('No legal move');
 }
@@ -92,8 +92,8 @@ function styleFactor(fen: string, uci: string, style: BotStyle): number {
   return move.piece === 'p' ? 1.6 : check || move.captured ? 0.8 : 1;
 }
 
-export function fenAfter(moves: string[]): string {
-  const game = new Chess();
+export function replay({ fen, moves }: PlayedMoves): Chess {
+  const game = new Chess(fen);
   for (const move of moves) game.move(move);
-  return game.fen();
+  return game;
 }
