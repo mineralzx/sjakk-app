@@ -2,5 +2,489 @@
   "id": "midtspill",
   "title": "Midtspill",
   "description": "Finn en plan når åpningen er over.",
-  "lessons": []
+  "lessons": [
+    {
+      "id": "brikkeverdi-og-bytter",
+      "title": "Brikkeverdi og bytter",
+      "summary": "Tell poeng, og vit når et bytte lønner seg.",
+      "level": 700,
+      "intro": [
+        {
+          "text": "Tell poeng før du bytter. En bonde er verdt 1, en springer og en løper 3, et tårn 5 og dronningen 9. Kongen har ingen poeng, for den kan aldri byttes bort.",
+          "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+          "marked": ["a1", "b1", "c1", "d1", "e2"]
+        },
+        {
+          "text": "Se på hva du gir, og hva du får. Her slår løperen tårnet på a8, og svart slår tilbake. Du gir 3 poeng og får 5. Det er et godt bytte.",
+          "fen": "r2r2k1/p4ppp/8/8/4B3/8/P4PPP/3R1RK1 w - - 0 1",
+          "arrows": ["e4a8", "d8a8"]
+        },
+        {
+          "text": "Poeng er ikke alt. Her ga hvit en løper og en springer for et tårn og en bonde. Det er 6 mot 6, men svart står best. To lette brikker er ofte sterkere enn et tårn i midtspillet.",
+          "fen": "r1bq4/ppp2kpp/2np1n2/2b1p3/4P3/3P4/PPP2PPP/RNBQ1RK1 w - - 0 9",
+          "marked": ["c5", "c6", "f6", "c8"]
+        },
+        {
+          "text": "Ligger du foran, bør du bytte brikker. Jo færre brikker det er igjen, jo mer betyr forspranget. Ligger du bak, unngår du bytter.",
+          "fen": "3r4/pp2kpp1/7p/8/8/1B6/PP3PPP/3R2K1 w - - 0 1",
+          "arrows": ["d1d8"]
+        }
+      ],
+      "example": {
+        "text": "Hvit har en løper mer. Se hvordan ett tårnbytte gjør jobben enklere.",
+        "fen": "3r4/pp2kpp1/7p/8/8/1B6/PP3PPP/3R2K1 w - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "d1d8", "text": "Hvit bytter tårn og fjerner den eneste svarte brikken som kunne gjøre skade." },
+          { "move": "e7d8", "text": "Svart slår tilbake, men kongen måtte gå fra bonden på f7." },
+          { "move": "b3f7", "text": "Løperen er alene mot bøndene og tar den første." },
+          { "move": "d8e7", "text": "Kongen angriper løperen." },
+          { "move": "f7d5", "text": "Løperen går til et trygt felt midt på brettet og angriper b7." },
+          { "move": "b7b6", "text": "Bonden går til et mørkt felt, der løperen ikke kan angripe den." },
+          { "move": "g1f1", "text": "Nå henter hvit kongen. En løper og en bonde mer er nok til å vinne." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "r4rk1/p4ppp/1p3n2/3B4/8/8/P1P2PPP/1R2R1K1 w - - 0 1",
+          "prompt": "Springeren angriper løperen din. Hva er det beste trekket?",
+          "hint": "Løperen kan slå på to felter. Hva er mest verdt?",
+          "explanation": "Du gir en løper på 3 poeng og får et tårn på 5. Løperen var angrepet uansett.",
+          "moves": ["d5a8"],
+          "check": "only",
+          "wrong": {
+            "d5f7": "Du får bare en bonde for løperen, for svart slår tilbake på f7."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bq1rk1/pppp1pp1/2n2n1p/2b1p1N1/2B1P3/3P4/PPP2PPP/RNBQ1RK1 w - - 0 7",
+          "prompt": "Bonden på h6 angriper springeren. Skal du slå på f7 eller gå tilbake?",
+          "hint": "Tell hele byttet på f7. Hvem sitter igjen med to lette brikker?",
+          "explanation": "Springeren går trygt tilbake, og stillingen er omtrent jevn. Byttet på f7 ser aktivt ut, men det hjelper svart.",
+          "moves": ["g5f3"],
+          "check": "only",
+          "wrong": {
+            "g5f7": "Etter Txf7, Lxf7+ og Kxf7 har du gitt to lette brikker for et tårn og en bonde. Svart står best.",
+            "c4f7": "Etter Txf7, Sxf7 og Kxf7 har du gitt to lette brikker for et tårn og en bonde. Svart står best."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r4rk1/pp3ppp/2p5/3q4/8/2P2N2/PP1Q1PPP/R4RK1 w - - 0 1",
+          "prompt": "Du har en springer mer. Hvilket trekk gjør seieren enklere?",
+          "hint": "Hvilken svart brikke kan lage mest trøbbel for deg?",
+          "explanation": "Uten dronninger har svart få sjanser til å angripe. Da blir den ekstra springeren avgjørende.",
+          "moves": ["d2d5"],
+          "check": "good"
+        },
+        {
+          "kind": "find",
+          "fen": "8/5ppp/4k3/4r3/8/P2K4/5PPP/4R3 w - - 0 1",
+          "prompt": "Du har en fribonde på a-linjen. Hvilket bytte gir et vunnet sluttspill?",
+          "hint": "Uten tårn må svart konge passe på a-bonden alene.",
+          "explanation": "Etter Txe5+ Kxe5 må svart konge løpe etter a-bonden. Da får kongen din fritt spill.",
+          "moves": ["e1e5"],
+          "check": "good",
+          "wrong": {
+            "d3d4": "Kongen angriper tårnet, men svart slår først på e1."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1b2rk1/pp2bppp/2n2n2/q2p2B1/3P4/2NQ1N2/PPB2PPP/R4RK1 w - - 0 1",
+          "prompt": "Dronningen og løperen på c2 sikter mot h7. Hvilket bytte fjerner forsvareren?",
+          "hint": "Hvilken svart brikke dekker h7, i tillegg til kongen?",
+          "explanation": "Springeren på f6 var viktigere enn løperen din. Slår svart tilbake, er Dxh7 matt. Prøver svart g6, slår du også på e7.",
+          "moves": ["g5f6", "e7f6", "d3h7"],
+          "check": "only",
+          "wrong": {
+            "d3h7": "Springeren på f6 slår dronningen. Fjern den først."
+          }
+        }
+      ],
+      "recap": [
+        "Bonde 1, springer og løper 3, tårn 5, dronning 9.",
+        "Tell hele byttet før du starter det.",
+        "Bytt brikker når du ligger foran, og unngå bytter når du ligger bak.",
+        "En brikke som dekker noe viktig, er verdt mer enn poengene sier."
+      ]
+    },
+    {
+      "id": "aktive-brikker",
+      "title": "Aktive brikker",
+      "summary": "Finn den dårligste brikken, og gi den et bedre felt.",
+      "level": 900,
+      "intro": [
+        {
+          "text": "En springer midt på brettet dekker åtte felter. I hjørnet dekker den bare to. Samme brikke, helt ulik kraft.",
+          "fen": "6k1/8/8/4N3/8/8/8/N5K1 w - - 0 1",
+          "marked": ["c4", "c6", "d3", "d7", "f3", "f7", "g4", "g6", "b3", "c2"]
+        },
+        {
+          "text": "En løper trenger åpne diagonaler. Den svarte løperen på d7 hindres av sine egne bønder på lyse felter. Den hvite på d3 har fri sikt til begge sider.",
+          "fen": "6k1/pp1b1ppp/4p3/3pP3/3P4/3B4/PP3PPP/6K1 w - - 0 1",
+          "marked": ["d5", "e6"],
+          "arrows": ["d3h7", "d3a6"]
+        },
+        {
+          "text": "Vet du ikke hva du skal gjøre? Finn brikken som gjør minst, og gi den et bedre felt. Her er springeren på b1 på vei til g3.",
+          "fen": "r1bq1rk1/2pnbppp/p2p1n2/1p2p3/3PP3/1BP2N1P/PP3PP1/RNBQR1K1 w - - 1 11",
+          "arrows": ["b1d2", "d2f1", "f1g3"]
+        }
+      ],
+      "example": {
+        "text": "Dette er spansk parti. Begge spillerne bruker flere trekk på å gi brikkene sine bedre felter.",
+        "fen": "r1bq1rk1/2pnbppp/p2p1n2/1p2p3/3PP3/1BP2N1P/PP3PP1/RNBQR1K1 w - - 1 11",
+        "check": "good",
+        "moves": [
+          { "move": "b1d2", "text": "Første steg. Springeren skal videre til kongesiden." },
+          { "move": "c8b7", "text": "Svart gir løperen en lang diagonal, og den angriper e4." },
+          { "move": "b3c2", "text": "Løperen dekker e4, så springeren på d2 blir fri til å gå videre." },
+          { "move": "f8e8", "text": "Tårnet stiller seg på e-linjen og gir plass til løperen på f8." },
+          { "move": "d2f1", "text": "Et skritt bakover for å komme frem. Tårnet har allerede gitt fra seg f1." },
+          { "move": "e7f8", "text": "Også svart går bakover med en plan. Nå dekker tårnet bonden på e5." },
+          { "move": "f1g3", "text": "Springeren er fremme. Den dekker e4 og kan hoppe til f5." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "prompt": "Du er svart og vil spille e6 snart. Hvilken brikke bør ut først?",
+          "hint": "Hvilken brikke blir stengt inne av en bonde på e6?",
+          "explanation": "På f5 har løperen en åpen diagonal. Nå kan du spille e6 uten å stenge den inne.",
+          "moves": ["c8f5"],
+          "check": "good",
+          "wrong": {
+            "e7e6": "Trekket er lovlig og vanlig, men nå er løperen på c8 stengt inne. Få den ut først."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqr1k1/bpp2pp1/p1np1n1p/4p3/P1B1P3/2PP1N1P/1P1N1PP1/R1BQR1K1 w - - 2 11",
+          "prompt": "Springeren på d2 stenger for løperen på c1. Flytt den mot kongesiden.",
+          "hint": "Tårnet på e1 har gjort et felt ledig.",
+          "explanation": "Fra f1 kan springeren gå til g3 eller e3. Samtidig får løperen på c1 fri diagonal.",
+          "moves": ["d2f1"],
+          "check": "good"
+        },
+        {
+          "kind": "find",
+          "fen": "r1bqkb1r/5ppp/p1np1n2/1p2p1B1/4P3/N1N5/PPP2PPP/R2QKB1R w KQkq - 0 9",
+          "prompt": "Gi springeren på c3 et felt der ingen svart bonde kan jage den.",
+          "hint": "Svart har ingen c-bonde, og e-bonden har allerede gått til e5.",
+          "explanation": "På d5 står springeren midt på brettet, og ingen bonde kan angripe den. Et slikt felt kalles en utpost.",
+          "moves": ["c3d5"],
+          "check": "good",
+          "wrong": {
+            "c3e2": "Her gjør springeren lite, og svart får spille d5.",
+            "c3b5": "Bonden på a6 slår springeren."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rn2kbnr/pp1b1ppp/1q2p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+          "prompt": "Du er svart. Bøndene på d5 og e6 plager løperen på d7. Hva gjør du med den?",
+          "hint": "En dårlig brikke kan byttes mot en god.",
+          "explanation": "Du tilbyr å bytte den dårlige løperen mot en av hvits gode brikker. Da er problemet løst.",
+          "moves": ["d7b5"],
+          "check": "good",
+          "wrong": {
+            "b8c6": "Et naturlig trekk, men springeren stenger veien til b5 for løperen."
+          }
+        }
+      ],
+      "recap": [
+        "Springere liker seg midt på brettet, løpere på åpne diagonaler.",
+        "Let etter felter som motstanderens bønder ikke kan angripe.",
+        "Er du usikker, forbedrer du den dårligste brikken."
+      ]
+    },
+    {
+      "id": "apne-linjer",
+      "title": "Åpne linjer",
+      "summary": "Gi tårnene fri bane, og nå 7. rad.",
+      "level": 1000,
+      "intro": [
+        {
+          "text": "En linje uten bønder er åpen. Her er både c- og d-linjen åpne. Tårnene har mest kraft der, for de kan gå helt inn til motstanderen.",
+          "fen": "3r2k1/pp3ppp/4p3/8/8/4P3/PP3PPP/2R3K1 w - - 0 1",
+          "arrows": ["c1c8", "d8d1"]
+        },
+        {
+          "text": "En linje der bare motstanderen har en bonde, er halvåpen for deg. Her presser tårnet mot bonden på c6.",
+          "fen": "2r3k1/1p3ppp/2p5/3p4/3P4/4P3/5PPP/2R3K1 w - - 0 1",
+          "arrows": ["c1c6"],
+          "marked": ["c6"]
+        },
+        {
+          "text": "Målet er ofte 7. rad. Tårnet på c7 angriper b7 og f7 på én gang, og svart konge kommer ikke ut til e7.",
+          "fen": "3r1k2/ppR2ppp/4p3/8/8/4P3/PP3PPP/6K1 b - - 0 1",
+          "marked": ["b7", "f7"],
+          "arrows": ["c7b7", "c7f7"]
+        },
+        {
+          "text": "To tårn på samme linje støtter hverandre. Her går tårnet fra a1 til c1, og presset mot springeren på c6 blir større.",
+          "fen": "r1r1q1k1/p3n1p1/Ppn1p2p/1B1pPp2/1P1P1P2/5N2/2RQ2PP/R5K1 w - - 4 22",
+          "arrows": ["a1c1", "c2c6"]
+        }
+      ],
+      "example": {
+        "text": "Aljekhin mot Nimzowitsch, San Remo 1930. Hvit samler alle de tunge brikkene på c-linjen.",
+        "fen": "r1r1q1k1/p3n1p1/Ppn1p2p/1B1pPp2/1P1P1P2/5N2/2RQ2PP/R5K1 w - - 4 22",
+        "check": "good",
+        "moves": [
+          { "move": "a1c1", "text": "To tårn på c-linjen. Springeren på c6 er under press fra tårnene og løperen på b5." },
+          { "move": "a8b8", "text": "Svart har liten plass og kan bare forsvare seg." },
+          { "move": "d2e3", "text": "Dronningen går til e3. Derfra kan den senere gå til c1, bak tårnene." },
+          { "move": "c8c7", "text": "Svart prøver å holde stand på c-linjen." },
+          { "move": "c2c3", "text": "Tårnet går frem. Bak det blir det plass til flere." },
+          { "move": "e8d7", "text": "Dronningen må også hjelpe til med å dekke c6 og c7." },
+          { "move": "c1c2", "text": "Det andre tårnet følger etter, og c1 er ledig." },
+          { "move": "g8f8", "text": "Selv kongen er på vei for å forsvare." },
+          { "move": "e3c1", "text": "To tårn med dronningen bak. Oppstillingen kalles Aljekhins kanon. Noen trekk senere ga svart opp." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "r4rk1/pp1b1ppp/2nqpn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 4 11",
+          "prompt": "Én linje er åpen. Sett et tårn på den.",
+          "hint": "På hvilken linje mangler begge sider en bonde?",
+          "explanation": "c-linjen er åpen, og fra c1 virker tårnet langt inn i svarts stilling.",
+          "moves": ["a1c1"],
+          "check": "good"
+        },
+        {
+          "kind": "find",
+          "fen": "1r3k2/pp3pp1/7p/8/3P4/6P1/PP3PKP/2R5 w - - 0 1",
+          "prompt": "Tårnet ditt har c-linjen for seg selv. Hvor langt bør det gå?",
+          "hint": "På hvilken rad står flest svarte bønder?",
+          "explanation": "På 7. rad angriper tårnet b7 og f7. Tårnet på b8 og kongen må bli stående for å dekke bøndene.",
+          "moves": ["c1c7"],
+          "check": "good",
+          "wrong": {
+            "c1c8": "Tårnet på b8 dekker c8 og slår tårnet ditt."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "3r1rk1/pp3pp1/2p1b3/4p1N1/8/2P5/PPP1QPP1/2K4R w - - 0 1",
+          "prompt": "h-linjen mot svart konge er åpen. Sett matt i tre trekk.",
+          "hint": "Ofre tårnet, så dronningen kommer frem med sjakk.",
+          "explanation": "Tårnet lokker kongen til h8. Så kommer Dh5+ og Dh7 matt, dekket av springeren på g5.",
+          "moves": ["h1h8", "g8h8", "e2h5", "h8g8", "h5h7"],
+          "check": "mate",
+          "wrong": {
+            "e2h5": "Du truer matt, men svart får tid til å gi kongen et felt å rømme til. Start med en sjakk."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "2r2k2/p1rqn1p1/Ppn1p2p/1B1pPp2/1P1P1P2/2R2N2/2R3PP/2Q3K1 w - - 14 27",
+          "prompt": "Springeren på c6 er låst fast. Gjør klart til å angripe den med b-bonden.",
+          "hint": "Løperen står på feltet bonden trenger. Hvor kan den gå og fortsatt sikte mot c6?",
+          "explanation": "Nå truer b5, og springeren kan ikke gå uten at svart taper mer på c-linjen. Aljekhin spilte det samme og vant.",
+          "moves": ["b5a4"],
+          "check": "good",
+          "wrong": {
+            "b5c6": "Da bytter du bort brikken som presser springeren. La den stå låst, og angrip den en gang til."
+          }
+        }
+      ],
+      "recap": [
+        "Sett tårnene på åpne og halvåpne linjer.",
+        "Bruk linjen til å komme inn på 7. rad.",
+        "Samle flere tunge brikker på linjen når ett tårn ikke er nok."
+      ]
+    },
+    {
+      "id": "bondestruktur",
+      "title": "Bondestruktur",
+      "summary": "Isolerte bønder, doble bønder og fribønder.",
+      "level": 1100,
+      "intro": [
+        {
+          "text": "Bonden på d5 er isolert. Den har ingen bønder på linjene ved siden av, så bare brikker kan dekke den. Feltet foran, d4, er et fint sted for en springer.",
+          "fen": "r2q1rk1/pp3ppp/2n1bn2/3p4/3N4/2N1P3/PP2BPPP/R2Q1RK1 w - - 0 1",
+          "marked": ["d5", "d4"]
+        },
+        {
+          "text": "Bøndene på c6 og c7 er doble. De står på samme linje og kan ikke dekke hverandre. Til gjengjeld fikk svart åpne linjer til brikkene.",
+          "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+          "marked": ["c6", "c7"]
+        },
+        {
+          "text": "Bonden på d5 er en fribonde. Ingen svarte bønder kan stoppe den, verken foran eller fra linjene ved siden av. Svart må bruke brikker på å holde den igjen.",
+          "fen": "3r2k1/5ppp/8/3P4/8/6P1/5P1P/3R2K1 w - - 0 1",
+          "marked": ["d6", "d7", "d8"]
+        }
+      ],
+      "example": {
+        "text": "Fra dronninggambit, Tarrasch-forsvaret. Svart får en isolert bonde på d5. Se hvordan hvit spiller mot den.",
+        "fen": "r1bq1rk1/pp2bppp/2n2n2/3p2B1/3p4/2N2NP1/PP2PPBP/R2Q1RK1 w - - 0 10",
+        "check": "good",
+        "moves": [
+          { "move": "f3d4", "text": "Springeren stiller seg rett foran den isolerte bonden. Ingen svart bonde kan jage den." },
+          { "move": "h7h6", "text": "Svart angriper løperen." },
+          { "move": "g5e3", "text": "Løperen støtter springeren på d4." },
+          { "move": "f8e8", "text": "Svart får også noe igjen: aktive brikker og en halvåpen e-linje." },
+          { "move": "a1c1", "text": "Tårnet går til c-linjen, som er åpen." },
+          { "move": "e7f8", "text": "Løperen gir tårnet på e8 fri sikt." },
+          { "move": "d1b3", "text": "Nå angriper dronningen, løperen på g2 og springeren på c3 bonden på d5. Svart må passe på den hele tiden." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/P1N5/1P2PPPP/R1BQKBNR b KQkq - 0 4",
+          "prompt": "Du er svart, og løperen er angrepet. Gi hvit en svakere bondestruktur.",
+          "hint": "Hva må b-bonden gjøre hvis du slår på c3?",
+          "explanation": "Etter bxc3 har hvit doble bønder på c3 og c4, og bonden på a3 er isolert. Det er verdt en løper for en springer.",
+          "moves": ["b4c3"],
+          "check": "only",
+          "wrong": {
+            "b4e7": "Løperen er trygg, men hvit slipper doble bønder og får spille e4 med et sterkt sentrum."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rnbqk2r/pp2bppp/4pn2/3P4/3P4/2N2N2/PP3PPP/R1BQKB1R b KQkq - 0 7",
+          "prompt": "Du er svart. Hvit har en isolert bonde på d4. Hvordan slår du tilbake på d5?",
+          "hint": "Hva vil du helst ha på feltet foran den isolerte bonden?",
+          "explanation": "Springeren stopper den isolerte bonden og står trygt på d5. Senere kan du angripe d4.",
+          "moves": ["f6d5"],
+          "check": "good",
+          "wrong": {
+            "e6d5": "Da får du også en isolert bonde på d5. Spill heller mot hvits svakhet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+          "prompt": "Du er svart. Bonden på d4 dekker bonden på e5. Angrip kjeden der den er svakest.",
+          "hint": "En bondekjede angripes nederst, ved roten.",
+          "explanation": "c5 angriper d4, som er roten i kjeden. Må d4 gi seg, mister også e5 støtten.",
+          "moves": ["c7c5"],
+          "check": "good",
+          "wrong": {
+            "f7f6": "Dette angriper toppen av kjeden og svekker stillingen rundt din egen konge."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/ppp5/8/PPP5/6k1/8/8/7K w - - 0 1",
+          "prompt": "Tre bønder mot tre. Lag en fribonde som svart konge ikke tar igjen.",
+          "hint": "Ofre bønder, og start med den midterste.",
+          "explanation": "Hvit ofrer to bønder, og a-bonden løper fra alle. Slår svart med c-bonden først, spiller du a6 og får frem c-bonden i stedet.",
+          "moves": ["b5b6", "a7b6", "c5c6", "b7c6", "a5a6"],
+          "check": "only",
+          "wrong": {
+            "c5c6": "Svart slår på c6 og er i tide til å stoppe resten. Start med b-bonden.",
+            "a5a6": "Svart slår på a6 og er i tide til å stoppe resten. Start med b-bonden."
+          }
+        }
+      ],
+      "recap": [
+        "En isolert bonde må dekkes av brikker. Sett en springer foran den.",
+        "Doble bønder kan ikke dekke hverandre.",
+        "En fribonde må stoppes av brikker. Skyv den frem når veien er klar.",
+        "En bondekjede angripes ved roten."
+      ]
+    },
+    {
+      "id": "lage-en-plan",
+      "title": "Lage en plan",
+      "summary": "Tre spørsmål som hjelper deg å finne en plan.",
+      "level": 1200,
+      "intro": [
+        {
+          "text": "Når du ikke ser noe taktisk, still deg tre spørsmål. Det første: Hvordan står kongene? Her har de rokert til hver sin side. Da kan hvit storme med bøndene på kongesiden.",
+          "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 5 11",
+          "arrows": ["g2g4", "g4g5"]
+        },
+        {
+          "text": "Det andre: Finnes det svake felter eller bønder? Svart har ikke flere bønder som kan dekke d5. Der får hvit et godt felt til brikkene sine, og bonden på d6 er et mål.",
+          "fen": "r1bq1rk1/pp2bppp/2np1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1RK1 w - - 4 9",
+          "marked": ["d5", "d6"]
+        },
+        {
+          "text": "Det tredje: Hvilken brikke er dårligst? Her er det løperen på c8. Bonden på e6 stenger den inne, så svart bør finne et nytt felt til den.",
+          "fen": "rnb1k2r/pppnqppp/4p3/3pP3/3P4/2N5/PPP2PPP/R2QKBNR w KQkq - 0 7",
+          "marked": ["c8", "e6"]
+        }
+      ],
+      "example": {
+        "text": "Fra dronninggambit. Hvit har to bønder mot tre på dronningsiden. Planen er å gå frem med b-bonden og lage en svakhet på c6.",
+        "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 8 11",
+        "check": "good",
+        "moves": [
+          { "move": "a1b1", "text": "Tårnet stiller seg bak b-bonden." },
+          { "move": "a7a5", "text": "Svart prøver å bremse." },
+          { "move": "a2a3", "text": "Hvit støtter b4 med a-bonden også." },
+          { "move": "f8g6", "text": "Svart flytter brikkene mot kongesiden. Det er planen til svart." },
+          { "move": "b2b4", "text": "Første del av planen er klar." },
+          { "move": "a5b4", "text": "Svart bytter en bonde." },
+          { "move": "a3b4", "text": "Neste mål er b5." },
+          { "move": "e7d6", "text": "Løperen sikter mot h2." },
+          { "move": "b4b5", "text": "Bonden angriper c6. Bytter hvit senere på c6, får svart en svak bonde der. Fordelen er liten, men hvit vet hva partiet handler om." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "rnbq1rk1/ppp1bpp1/4pn1p/3p4/2PP3B/2N1PN2/PP3PPP/R2QKB1R b KQ - 1 7",
+          "prompt": "Du er svart. Finn den dårligste brikken din, og hjelp den med et bondetrekk.",
+          "hint": "Bonden på e6 stenger for en av løperne.",
+          "explanation": "Etter b6 går løperen fra c8 til b7. Der får den en lang diagonal i stedet for å stå bak e6.",
+          "moves": ["b7b6"],
+          "check": "good",
+          "wrong": {
+            "b8d7": "Springeren kommer ut, men den stiller seg i veien for løperen på c8."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10",
+          "prompt": "Du er svart, og sentrum er låst. Hvilken bonde starter angrepet mot hvits konge?",
+          "hint": "Springeren gikk til d7 for å gi plass til en bonde.",
+          "explanation": "f5 angriper e4 og gir tårnet på f8 mer å gjøre. Senere kan bøndene storme videre mot kongen på g1.",
+          "moves": ["f7f5"],
+          "check": "good",
+          "wrong": {
+            "f7f6": "Bonden stenger for din egen løper og angriper ingenting. Gå hele veien."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r2q1rk1/pp1bppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 5 10",
+          "prompt": "Kongene står på hver sin side. Hvordan åpner du linjer mot svart konge?",
+          "hint": "Hvilke bønder kan løpe uten å svekke din egen konge på c1?",
+          "explanation": "Bonden skal videre til h5, så h-linjen åpnes for tårnet på h1. Du kan også starte med g4. Bøndene foran din egen konge blir stående.",
+          "moves": ["h2h4"],
+          "also": ["g2g4"],
+          "check": "good",
+          "wrong": {
+            "b2b4": "Dette svekker din egen konge. Storm på siden der svart konge står."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "r1b2rk1/pp1n1p1p/1q2p1p1/3pP3/3P4/3B1N2/PP1Q1PPP/R4RK1 w - - 0 1",
+          "prompt": "Svart mangler løperen som skulle dekke de mørke feltene rundt kongen. Utnytt det.",
+          "hint": "Hvilke mørke felter står åpne ved svart konge? Dronningen kan komme helt inn.",
+          "explanation": "På h6 står dronningen rett ved kongen, og du truer Sg5 med angrep på h7. Bonden på b2 betyr lite mot et slikt angrep.",
+          "moves": ["d2h6"],
+          "check": "good"
+        }
+      ],
+      "recap": [
+        "Se på kongene, de svake feltene og den dårligste brikken.",
+        "Med rokade til hver sin side er en bondestorm ofte riktig.",
+        "En enkel plan er bedre enn ingen plan. Sjekk taktikken før hvert trekk."
+      ]
+    }
+  ]
 }

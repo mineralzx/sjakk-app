@@ -2,5 +2,541 @@
   "id": "sluttspill",
   "title": "Sluttspill",
   "description": "Få brikker igjen, og hvert trekk teller.",
-  "lessons": []
+  "lessons": [
+    {
+      "id": "kvadratregelen",
+      "title": "Kvadratregelen",
+      "summary": "Se med en gang om kongen tar igjen bonden.",
+      "level": 700,
+      "theme": "endgame",
+      "intro": [
+        {
+          "text": "En bonde løper mot 8. rad. Tar svart konge den igjen? Tegn et kvadrat fra bonden og helt frem. Fra b4 går hjørnene til b8, f8 og f4. Diagonalen fra bonden viser hvor bredt kvadratet er.",
+          "fen": "8/8/8/8/1P4k1/8/8/7K b - - 0 1",
+          "arrows": ["b4f8"],
+          "marked": ["b4", "c4", "d4", "e4", "f4", "f5", "f6", "f7", "f8", "e8", "d8", "c8", "b8", "b7", "b6", "b5"]
+        },
+        {
+          "text": "Er svart i trekket og kan gå inn i kvadratet, rekker kongen frem. Her holder både Kf4 og Kf5.",
+          "fen": "8/8/8/8/1P4k1/8/8/7K b - - 0 1",
+          "arrows": ["g4f4", "g4f5"],
+          "marked": ["f4", "f5"]
+        },
+        {
+          "text": "Er hvit i trekket, går bonden til b5 først. Da krymper kvadratet og stopper på e-linjen. Kongen kommer bare til f-linjen, og bonden løper fra den.",
+          "fen": "8/8/8/1P6/6k1/8/8/7K b - - 0 1",
+          "arrows": ["b5e8"],
+          "marked": ["b5", "c5", "d5", "e5", "e6", "e7", "e8", "d8", "c8", "b8", "b7", "b6"]
+        },
+        {
+          "text": "En bonde på startfeltet kan gå to felter. Tegn derfor kvadratet fra feltet foran den. For bonden på c2 starter det på c3 og går til h8. Kongen på g3 er innenfor og rekker frem.",
+          "fen": "8/8/8/8/8/6k1/2P5/7K w - - 0 1",
+          "arrows": ["c3h8"],
+          "marked": ["c3", "h3", "h8", "c8"]
+        }
+      ],
+      "example": {
+        "text": "Hvit er i trekket, og svart konge står utenfor kvadratet. Se hvor lite som skiller.",
+        "fen": "8/8/8/8/1P4k1/8/8/7K w - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "b4b5", "text": "Bonden løper med en gang. Kvadratet går nå fra b5 til e8." },
+          { "move": "g4f5", "text": "Kongen går på skrå, den raskeste veien. Den er fortsatt en linje for langt unna." },
+          { "move": "b5b6", "text": "Kvadratet krymper igjen. Nå går det fra b6 til d8." },
+          { "move": "f5e6", "text": "Kongen mangler fortsatt en linje." },
+          { "move": "b6b7", "text": "Bare ett felt igjen." },
+          { "move": "e6d7", "text": "Kongen trenger ett trekk til for å dekke b8." },
+          { "move": "b7b8q", "text": "Bonden blir dronning. Kongen var ett trekk for sen hele veien." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "8/8/8/2k3P1/8/8/8/K7 w - - 0 1",
+          "prompt": "Kongen din er langt unna. Hva er det beste trekket?",
+          "hint": "Tenk deg bonden på g6. Kommer svart inn i kvadratet?",
+          "explanation": "Etter g6 stopper kvadratet på e-linjen. Svart rekker bare til d-linjen, og bonden blir dronning.",
+          "moves": ["g5g6"],
+          "check": "only",
+          "wrong": {
+            "a1b2": "Nå rekker svart inn i kvadratet med Kd5 eller Kd6. Bonden må løpe med en gang.",
+            "a1b1": "Nå rekker svart inn i kvadratet med Kd5 eller Kd6. Bonden må løpe med en gang."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/8/8/8/6k1/8/P7/7K w - - 0 1",
+          "prompt": "Hvordan løper bonden fra svart konge?",
+          "hint": "Bonden står på startfeltet sitt.",
+          "explanation": "Etter a4 stopper kvadratet på e-linjen. Svart kommer bare til f-linjen, og bonden når 8. rad alene.",
+          "moves": ["a2a4"],
+          "check": "only",
+          "wrong": {
+            "a2a3": "Det er for sakte. Nå stopper kvadratet på f-linjen, og svart går inn i det."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/8/8/8/P7/5k2/8/7K b - - 0 1",
+          "prompt": "Du er svart. Stopp bonden, helt til du kan slå den.",
+          "hint": "Kvadratet går fra a4 til e8. Gå inn i hjørnet på e4, og fortsett på skrå.",
+          "explanation": "Kongen gikk rett inn i kvadratet og videre på diagonalen. Nå slår den bonden uansett.",
+          "moves": ["f3e4", "a4a5", "e4d5", "a5a6", "d5c6", "a6a7", "c6b7"],
+          "check": "only",
+          "wrong": {
+            "f3f4": "Kongen er fortsatt utenfor. Kvadratet stopper på e-linjen.",
+            "f3e3": "Feltet e3 ligger under kvadratet. Kongen må inn på e4."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/8/8/5rk1/P7/8/8/5R1K w - - 0 1",
+          "prompt": "Skal du bytte tårn?",
+          "hint": "Tenk deg svart konge på f5 og bonden på a5. Rekker kongen frem?",
+          "explanation": "Etter byttet står svart konge på f5. Når bonden går til a5, stopper kvadratet på d-linjen, og kongen kommer for sent.",
+          "moves": ["f1f5", "g5f5", "a4a5"],
+          "check": "only",
+          "wrong": {
+            "a4a5": "Nå slår svart tårnet på f1 med sjakk.",
+            "h1g2": "Nå beholder svart tårnet og spiller Ta5. Da stopper tårnet bonden."
+          }
+        },
+        {
+          "kind": "play",
+          "fen": "8/8/8/8/7k/1P6/8/6K1 b - - 0 1",
+          "prompt": "Du er svart. Ta igjen bonden, og hold remis mot Stockfish.",
+          "hint": "Kvadratet går fra b3 til g8. Du må inn på g-linjen med en gang.",
+          "explanation": "Du kom inn i kvadratet i tide, og hvit fikk ingen ny dronning.",
+          "goal": "draw",
+          "maxMoves": 10
+        }
+      ],
+      "recap": [
+        "Tegn et kvadrat fra bonden til bakerste rad.",
+        "Kommer kongen inn i kvadratet når den er i trekket, tar den igjen bonden.",
+        "Fra startfeltet kan bonden gå to felter. Regn fra feltet foran den.",
+        "Regelen gjelder når bonden løper alene og ingenting sperrer for kongen."
+      ]
+    },
+    {
+      "id": "opposisjon",
+      "title": "Opposisjon",
+      "summary": "Den som må trekke, må gi vei.",
+      "level": 900,
+      "theme": "endgame",
+      "intro": [
+        {
+          "text": "Kongene står rett mot hverandre med ett felt imellom. Begge dekker c6, d6 og e6, så ingen av dem kommer forbi. Dette kalles opposisjon.",
+          "fen": "8/3k4/8/3K4/3P4/8/8/8 b - - 0 1",
+          "marked": ["c6", "d6", "e6"]
+        },
+        {
+          "text": "Den som slipper å trekke, har opposisjonen. Her er svart i trekket og må gi vei. Etter Kc7 går hvit til e6. Etter Ke7 går hvit til c6.",
+          "fen": "8/3k4/8/3K4/3P4/8/8/8 b - - 0 1",
+          "arrows": ["d7c7", "d5e6"]
+        },
+        {
+          "text": "Samme stilling, men nå er hvit i trekket. Da er det hvit som må gi vei, og svart holder remis.",
+          "fen": "8/3k4/8/3K4/3P4/8/8/8 w - - 0 1",
+          "arrows": ["d5e5", "d7e7"]
+        },
+        {
+          "text": "Opposisjonen virker også på avstand. Her er det tre felter mellom kongene. Med tre eller fem felter imellom gjelder det samme: Den som må trekke, må gi vei.",
+          "fen": "8/3k4/8/8/8/3K4/5P2/8 b - - 0 1",
+          "marked": ["d4", "d5", "d6"]
+        }
+      ],
+      "example": {
+        "text": "Bonden på e2 blir stående. Først skal hvit konge frem, og opposisjonen baner vei.",
+        "fen": "8/8/4k3/8/8/4K3/4P3/8 w - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "e3e4", "text": "Hvit tar opposisjonen. Nå må svart gi vei." },
+          { "move": "e6d6", "text": "Svart går til siden." },
+          { "move": "e4f5", "text": "Da går hvit forbi på den andre siden." },
+          { "move": "d6e7", "text": "Svart prøver å stenge igjen." },
+          { "move": "f5e5", "text": "Opposisjon på nytt, nå en rad lenger frem." },
+          { "move": "e7f7", "text": "Svart må gi vei igjen." },
+          { "move": "e5d6", "text": "Samme knep: Svart gikk til den ene siden, så hvit går forbi på den andre." },
+          { "move": "f7e8", "text": "Svart holder seg foran bonden." },
+          { "move": "d6e6", "text": "Opposisjon igjen. Kongen har banet vei, og nå kan bonden på e2 begynne å løpe." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "8/8/3k4/8/4K3/2P5/8/8 w - - 0 1",
+          "prompt": "Ta opposisjonen.",
+          "hint": "Kongene skal stå rett mot hverandre med ett felt imellom.",
+          "explanation": "Nå må svart gi vei. Etter Kc6 tar du opposisjonen igjen med Kc4, og etter Ke6 går du forbi med Kc5.",
+          "moves": ["e4d4"],
+          "check": "only",
+          "wrong": {
+            "c3c4": "Bonden går for tidlig. Kongen skal gå foran og bane vei."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/8/4k3/8/3K4/4P3/8/8 b - - 0 1",
+          "prompt": "Du er svart og vil ha remis. Hvor må kongen gå?",
+          "hint": "Still deg slik at hvit må gi vei.",
+          "explanation": "Etter Kd6 har du opposisjonen. Hvit må gi vei og kommer ikke forbi. Da blir det remis.",
+          "moves": ["e6d6"],
+          "check": "only",
+          "wrong": {
+            "e6e7": "Hvit svarer Ke5 og tar opposisjonen. Da er det du som må gi vei.",
+            "e6f5": "Nå går hvit forbi med Kd5, og bonden kommer etter."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/3k4/8/3K4/8/3P4/8/8 w - - 0 1",
+          "prompt": "Kongene står i opposisjon, men det er du som må trekke. Finn bondetrekket som snur det.",
+          "hint": "Bonden kan gjøre et ventetrekk.",
+          "explanation": "Etter d4 står kongene som før, men nå er det svart som må gi vei. Et slikt bondetrekk er fint å ha i reserve.",
+          "moves": ["d3d4"],
+          "check": "good"
+        },
+        {
+          "kind": "find",
+          "fen": "8/3k4/8/8/8/8/2K2P2/8 w - - 0 1",
+          "prompt": "Kongene er langt fra hverandre. Ta opposisjonen på avstand.",
+          "hint": "Still kongen på d-linjen med tre felter mellom kongene.",
+          "explanation": "Det er tre felter mellom d3 og d7. Uansett hvor svart går, kan du gå forbi eller ta vanlig opposisjon.",
+          "moves": ["c2d3"],
+          "check": "only",
+          "wrong": {
+            "c2d2": "Fire felter imellom er feil antall. Nå tar svart opposisjonen med Kd6.",
+            "f2f4": "Svart konge er innenfor kvadratet og stopper bonden. Kongen din må gå først."
+          }
+        },
+        {
+          "kind": "play",
+          "fen": "8/8/4k3/8/8/3P1K2/8/8 w - - 0 1",
+          "prompt": "Bruk opposisjonen til å få en ny dronning mot Stockfish.",
+          "hint": "Ta opposisjonen i første trekk. Gå så frem med kongen før du flytter bonden.",
+          "explanation": "Kongen gikk foran og tok felter, og bonden kom trygt etter.",
+          "goal": "promote",
+          "maxMoves": 24
+        }
+      ],
+      "recap": [
+        "Opposisjon: Kongene står rett mot hverandre med ett felt imellom.",
+        "Den som må trekke, må gi vei.",
+        "Et bondetrekk kan gi trekket videre til motstanderen.",
+        "På avstand teller du felter. Tre eller fem imellom er også opposisjon."
+      ]
+    },
+    {
+      "id": "konge-og-bonde",
+      "title": "Konge og bonde mot konge",
+      "summary": "Nøkkelfeltene avgjør om det blir seier eller remis.",
+      "level": 1000,
+      "theme": "endgame",
+      "intro": [
+        {
+          "text": "Hver bonde har nøkkelfelter. For bonden på e4 er det d6, e6 og f6. Når kongen din ett av dem, vinner du, uansett hvem som er i trekket.",
+          "fen": "4k3/8/8/8/4P3/4K3/8/8 w - - 0 1",
+          "marked": ["d6", "e6", "f6"]
+        },
+        {
+          "text": "Derfor går kongen foran bonden, ikke bak den. Her må svart gi vei, og hvit kommer til d6 eller f6.",
+          "fen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+          "arrows": ["e5d6", "e5f6"]
+        },
+        {
+          "text": "Kantbonden er et unntak. Når svart konge kommer til hjørnet foran a-bonden, blir det remis. Du får ikke jaget den bort. Prøver du, blir det patt.",
+          "fen": "1k6/8/1K6/P7/8/8/8/8 w - - 0 1",
+          "marked": ["a8", "b8"]
+        },
+        {
+          "text": "Når du forsvarer og må gi vei, går du rett bakover. Fra d8 svarer kongen med opposisjon både på Kc6 og Ke6.",
+          "fen": "8/3k4/3P4/4K3/8/8/8/8 b - - 0 1",
+          "arrows": ["d7d8"]
+        }
+      ],
+      "example": {
+        "text": "Den hvite kongen står på et nøkkelfelt foran bonden. Se hvordan bonden kommer helt frem.",
+        "fen": "4k3/8/4K3/8/4P3/8/8/8 w - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "e4e5", "text": "Et bondetrekk gir trekket til svart. Nå må svart gi vei." },
+          { "move": "e8d8", "text": "Svart velger d-linjen." },
+          { "move": "e6f7", "text": "Hvit går forbi på den andre siden. Kongen dekker e6, e7 og e8." },
+          { "move": "d8d7", "text": "Svart prøver å holde bonden igjen." },
+          { "move": "e5e6", "text": "Bonden går frem med sjakk, dekket av kongen." },
+          { "move": "d7d8", "text": "Kongen må vekk." },
+          { "move": "e6e7", "text": "Sjakk igjen." },
+          { "move": "d8d7", "text": "Svart kan ikke slå, for kongen på f7 dekker bonden." },
+          { "move": "e7e8q", "text": "Ny dronning. Svart kan ikke slå den heller." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "8/8/8/1k6/8/3K4/2P5/8 w - - 0 1",
+          "prompt": "Nøkkelfeltene til bonden på c2 er b4, c4 og d4. Finn trekket som vinner.",
+          "hint": "Bare ett av feltene er ledig for kongen din nå.",
+          "explanation": "På d4 står kongen på et nøkkelfelt. Da vinner hvit uansett hva svart gjør.",
+          "moves": ["d3d4"],
+          "check": "only",
+          "wrong": {
+            "c2c4": "Bonden går foran kongen. Svart stiller seg i veien med Kc5, og det blir remis.",
+            "d3c3": "Nå tar svart opposisjonen med Kc5, og du kommer ikke forbi."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/8/6k1/4K3/5P2/8/8/8 w - - 0 1",
+          "prompt": "Skal du gi sjakk med bonden eller gå med kongen?",
+          "hint": "Nøkkelfeltene til bonden på f4 er e6, f6 og g6.",
+          "explanation": "Fra e6 holder kongen svart unna, og bonden følger trygt etter. Kongen først, så bonden.",
+          "moves": ["e5e6"],
+          "check": "only",
+          "wrong": {
+            "f4f5": "Sjakken er fristende, men svart stiller seg i veien med Kf7. Da blir det remis."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/4k3/4P3/3K4/8/8/8/8 b - - 0 1",
+          "prompt": "Du er svart og må gi vei. Ett trekk holder remis.",
+          "hint": "Gå dit du kan svare med opposisjon på begge sider.",
+          "explanation": "Fra e8 svarer du på Kd6 med Kd8. Kommer så e7+, går du til e8. Da må hvit gi slipp på bonden eller sette deg patt.",
+          "moves": ["e7e8"],
+          "check": "only",
+          "wrong": {
+            "e7d8": "Hvit svarer Kd6. Etter Ke8 kommer e7, og etter Kf7 vinner Kd7.",
+            "e7f8": "Hvit svarer Kd6. Etter Ke8 kommer e7, og etter Kf7 vinner Kd7."
+          }
+        },
+        {
+          "kind": "play",
+          "fen": "8/8/2k5/8/8/8/3P1K2/8 w - - 0 1",
+          "prompt": "Få en ny dronning mot Stockfish. Nøkkelfeltene er c4, d4 og e4.",
+          "hint": "La bonden stå. Gå mot nøkkelfeltene med kongen først.",
+          "explanation": "Kongen nådde et nøkkelfelt før bonden begynte å gå. Det er hele hemmeligheten.",
+          "goal": "promote",
+          "maxMoves": 28
+        },
+        {
+          "kind": "play",
+          "fen": "8/4k3/8/8/3KP3/8/8/8 b - - 0 1",
+          "prompt": "Du er svart. Hold remis i 14 trekk mot Stockfish.",
+          "hint": "Hold deg foran bonden. Ta opposisjonen når du kan, og gå rett bakover når du må gi vei.",
+          "explanation": "Du holdt kongen foran bonden og slapp ikke hvit frem til nøkkelfeltene.",
+          "goal": "draw",
+          "maxMoves": 14
+        }
+      ],
+      "recap": [
+        "Gå med kongen først, og ta et nøkkelfelt.",
+        "For en bonde som ikke har passert 4. rad, ligger nøkkelfeltene to rader foran den.",
+        "Som forsvarer holder du deg foran bonden og går rett bakover når du må.",
+        "Kantbonden er et unntak. Når forsvareren hjørnet, blir det remis."
+      ]
+    },
+    {
+      "id": "philidor",
+      "title": "Philidors stilling",
+      "summary": "Hold remis med tårn mot tårn og bonde.",
+      "level": 1500,
+      "theme": "endgame",
+      "intro": [
+        {
+          "text": "Hvit har en bonde mer, men svart holder remis. Kongen står foran bonden, og tårnet står på 6. rad. Dermed kommer ikke hvit konge frem til d6, e6 eller f6.",
+          "fen": "4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1",
+          "marked": ["b6", "c6", "d6", "e6", "f6", "g6", "h6"]
+        },
+        {
+          "text": "Hvit kommer bare videre ved å skyve bonden til 6. rad. Men da mister hvit konge skjulestedet sitt, og svart flytter tårnet helt bak.",
+          "fen": "4k3/7R/1r2P3/3K4/8/8/8/8 b - - 0 1",
+          "arrows": ["b6b1"]
+        },
+        {
+          "text": "Nå kan tårnet sjakke bakfra. Bonden på e6 gir ikke ly lenger, og hvit konge finner ikke noe sted å gjemme seg.",
+          "fen": "4k3/7R/3KP3/8/8/8/8/1r6 b - - 0 1",
+          "arrows": ["b1d1"]
+        },
+        {
+          "text": "Slik går det galt: Tårnet står passivt på 8. rad, og hvit konge har nådd 6. rad mens bonden fortsatt står på e5. Denne stillingen er tapt for svart.",
+          "fen": "4kr2/7R/3K4/4P3/8/8/8/8 b - - 0 1",
+          "marked": ["d6", "f8"]
+        }
+      ],
+      "example": {
+        "text": "Du ser stillingen fra svarts side. Tårnet venter på 6. rad til bonden går.",
+        "fen": "4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "a6b6", "text": "Tårnet venter på 6. rad. Mer trenger ikke svart å gjøre." },
+          { "move": "h7a7", "text": "Hvit prøver fra den andre siden." },
+          { "move": "b6g6", "text": "Svart venter igjen. Hvit konge kommer fortsatt ikke til 6. rad." },
+          { "move": "e5e6", "text": "Bonden går til 6. rad. Nå vil hvit spille Kd6 og true matt." },
+          { "move": "g6g1", "text": "Dette er øyeblikket. Tårnet går helt bak for å sjakke derfra." },
+          { "move": "d5d6", "text": "Hvit truer Ta8 matt." },
+          { "move": "g1d1", "text": "Sjakk bakfra. Kongen må bort fra d6." },
+          { "move": "d6e5", "text": "Hvit holder seg ved bonden, men finner ikke ly." },
+          { "move": "d1e1", "text": "Sjakk igjen. Kongen kan ikke både passe på bonden og slippe unna sjakkene. Det blir remis." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "1r2k3/7R/4K3/4P3/8/8/8/8 b - - 0 1",
+          "prompt": "Du er svart, og hvit truer Th8 matt. Finn redningen.",
+          "hint": "Tårnet hører hjemme på 6. rad.",
+          "explanation": "Sjakken tvinger kongen bort fra 6. rad. Tårnet ditt står nå akkurat der det skal i Philidors stilling.",
+          "moves": ["b8b6"],
+          "check": "only"
+        },
+        {
+          "kind": "find",
+          "fen": "3k4/R7/3P3r/2K5/8/8/8/8 b - - 0 1",
+          "prompt": "Bonden har gått til 6. rad. Hva gjør tårnet ditt nå?",
+          "hint": "Hvit vil spille Kc6 og true Ta8 matt. Hvor kan du sjakke fra da?",
+          "explanation": "Tårnet går langt bak. Spiller hvit Kc6, sjakker du bakfra på c-linjen, og kongen finner ikke ly.",
+          "moves": ["h6h1"],
+          "also": ["h6h2", "h6h3", "h6h4"],
+          "check": "only",
+          "wrong": {
+            "h6g6": "Nå kommer Kc6 med mattrussel, og tårnet ditt rekker ikke å sjakke bakfra."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "2k5/7R/2PK4/8/8/8/8/1r6 b - - 0 1",
+          "prompt": "Hvit truer Th8 matt. Hold remis.",
+          "hint": "Tårnet står allerede bak. Bruk det.",
+          "explanation": "Sjakken tvinger kongen bort fra d6, og matten er borte. Fortsett å sjakke bakfra så lenge du må.",
+          "moves": ["b1d1"],
+          "check": "only"
+        },
+        {
+          "kind": "play",
+          "fen": "3k4/R7/7r/3PK3/8/8/8/8 b - - 0 1",
+          "prompt": "Du er svart. Hold remis i 15 trekk mot Stockfish.",
+          "hint": "Vent på 6. rad. Når bonden går til d6, går du helt bak med tårnet og sjakker.",
+          "explanation": "Så lenge tårnet holder 6. rad og er klart til å sjakke bakfra, kommer ikke hvit videre.",
+          "goal": "draw",
+          "maxMoves": 15
+        }
+      ],
+      "recap": [
+        "Kongen står foran bonden, og tårnet holder 6. rad.",
+        "Vent til bonden går til 6. rad.",
+        "Da går tårnet helt bak og sjakker kongen bakfra."
+      ]
+    },
+    {
+      "id": "lucena",
+      "title": "Lucenas stilling",
+      "summary": "Bygg bro, og få bonden helt frem.",
+      "level": 1500,
+      "theme": "endgame",
+      "intro": [
+        {
+          "text": "Bonden mangler ett felt, og kongen din står foran den. Tårnet på f1 holder svart konge borte. Dette er Lucenas stilling, og hvit vinner.",
+          "fen": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1",
+          "marked": ["f2", "f3", "f4", "f5", "f6", "f7", "f8"]
+        },
+        {
+          "text": "Men går kongen ut med en gang, sjakker svart bakfra. Uten hjelp av tårnet finner ikke kongen ly, og du kommer ikke videre.",
+          "fen": "8/3PK1k1/8/8/8/8/4r3/5R2 w - - 0 1",
+          "arrows": ["e2e7"]
+        },
+        {
+          "text": "Løsningen er å bygge bro. Tårnet går først til 4. rad. Der kan det senere stille seg imellom når svart sjakker.",
+          "fen": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1",
+          "arrows": ["f1f4"]
+        },
+        {
+          "text": "Pass på kantbonden. Med bonde på a- eller h-linjen kommer kongen bare ut på den ene siden. Her er svart konge nær nok, og det blir remis.",
+          "fen": "K7/P3k3/8/8/8/8/1r6/3R4 w - - 0 1",
+          "marked": ["b7", "b8"]
+        }
+      ],
+      "example": {
+        "text": "Tårnet har allerede gått til 4. rad. Nå kan kongen gå ut og ta imot sjakkene.",
+        "fen": "3K4/3P2k1/8/8/5R2/8/8/2r5 w - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "d8e7", "text": "Kongen går ut, og bonden truer med å bli dronning." },
+          { "move": "c1e1", "text": "Svart må sjakke bakfra." },
+          { "move": "e7d6", "text": "Kongen holder seg ved bonden og dekker den." },
+          { "move": "e1d1", "text": "Ny sjakk." },
+          { "move": "d6e6", "text": "Kongen dekker fortsatt bonden og er klar til å gå mot sitt eget tårn." },
+          { "move": "d1e1", "text": "Svart fortsetter å sjakke." },
+          { "move": "e6d5", "text": "Nå går kongen ned til 5. rad, rett ved raden til tårnet." },
+          { "move": "e1d1", "text": "Svart sjakker en siste gang." },
+          { "move": "f4d4", "text": "Broen er ferdig. Tårnet stenger for sjakken og er dekket av kongen. Bonden blir dronning." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1",
+          "prompt": "Svart konge står tett på og hindrer deg i å gå ut. Jag den bort først.",
+          "hint": "Gi sjakk med tårnet.",
+          "explanation": "Går svart til f-linjen, holder tårnet kongen borte, og du kan bygge bro. Går svart til d6, kommer Kd8, og bonden blir dronning.",
+          "moves": ["d1e1"],
+          "check": "good"
+        },
+        {
+          "kind": "find",
+          "fen": "4K3/4P2k/8/8/8/8/3r4/6R1 w - - 0 1",
+          "prompt": "Kongen din er stengt inne foran bonden. Begynn å bygge bro.",
+          "hint": "Tårnet må til raden der det senere kan stenge for sjakker bakfra.",
+          "explanation": "Fra g4 kan tårnet stille seg imellom når kongen går ut og svart begynner å sjakke.",
+          "moves": ["g1g4"],
+          "check": "good",
+          "wrong": {
+            "e8f7": "Svart sjakker med Tf2+, og kongen finner ikke ly. Bygg broen først.",
+            "g1g8": "Her slår svart konge tårnet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/1k2P3/4K3/8/2R5/8/8/4r3 w - - 0 1",
+          "prompt": "Svart sjakker bakfra. Hvor går kongen?",
+          "hint": "Kongen må dekke e7 og samtidig være på vei mot tårnet på c4.",
+          "explanation": "På d6 dekker kongen bonden og er på vei mot tårnet. Snart kan tårnet stenge for sjakkene.",
+          "moves": ["e6d6"],
+          "check": "good",
+          "wrong": {
+            "e6d5": "Nå er ikke bonden dekket lenger. Svart slår den på e7.",
+            "e6f5": "Nå er ikke bonden dekket lenger. Svart slår den på e7.",
+            "c4e4": "Broen er ikke klar. Kongen dekker ikke e4, så svart slår tårnet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/2P2k2/8/2K5/4R3/8/8/2r5 w - - 0 1",
+          "prompt": "Svart sjakker igjen. Gjør broen ferdig.",
+          "hint": "Tårnet kan stille seg mellom kongen og det svarte tårnet.",
+          "explanation": "Tårnet på c4 stenger for sjakken og er dekket av kongen. Svart kan ikke stoppe bonden.",
+          "moves": ["e4c4"],
+          "check": "good",
+          "wrong": {
+            "c5b5": "Kongen slipper bonden. Svart slår den på c7.",
+            "c5d5": "Kongen slipper bonden. Svart slår den på c7."
+          }
+        },
+        {
+          "kind": "play",
+          "fen": "5K2/2k2P2/8/8/3R4/8/8/6r1 w - - 0 1",
+          "prompt": "Tårnet står klart på 4. rad. Bygg broen, og få en ny dronning mot Stockfish.",
+          "hint": "Gå ut med kongen, og hold den ved bonden. Når kongen når 5. rad, kan tårnet stenge for sjakken.",
+          "explanation": "Slik vinner du når kongen står foran bonden på 7. rad og svart konge er sperret ute.",
+          "goal": "promote",
+          "maxMoves": 16
+        }
+      ],
+      "recap": [
+        "Kongen står foran bonden på 7. rad, og tårnet holder svart konge borte.",
+        "Flytt tårnet til 4. rad før kongen går ut.",
+        "Hold kongen ved bonden, gå mot tårnet, og steng for sjakken."
+      ]
+    }
+  ]
 }

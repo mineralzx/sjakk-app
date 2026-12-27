@@ -2,5 +2,451 @@
   "id": "matt",
   "title": "Matt",
   "description": "Gjør partiet ferdig når du ligger foran.",
-  "lessons": []
+  "lessons": [
+    {
+      "id": "stigematt",
+      "title": "Stigematt",
+      "summary": "To tårn jager kongen til kanten, rad for rad.",
+      "level": 500,
+      "theme": "ladderMate",
+      "intro": [
+        {
+          "text": "Et tårn sperrer en hel rad. Så lenge tårnet står på a4, kommer ikke den svarte kongen forbi 4. rad.",
+          "fen": "8/8/8/4k3/R7/8/8/6K1 w - - 0 1",
+          "marked": ["b4", "c4", "d4", "e4", "f4", "g4", "h4"]
+        },
+        {
+          "text": "Det andre tårnet sjakker på raden over. Etter Th5+ må kongen opp til 6. rad, for 4. rad er sperret.",
+          "fen": "8/8/8/4k3/R7/7R/8/6K1 w - - 0 1",
+          "arrows": ["h3h5"]
+        },
+        {
+          "text": "Så bytter tårnene rolle. Nå sperrer tårnet på h5, og Ta6+ jager kongen videre. Slik klatrer du oppover som i en stige.",
+          "fen": "8/8/4k3/7R/R7/8/8/6K1 w - - 0 1",
+          "arrows": ["a4a6"]
+        },
+        {
+          "text": "Angriper kongen et tårn, flytter du det langt bort på samme rad. Velg en annen linje enn det andre tårnet, så de ikke står i veien for hverandre.",
+          "fen": "8/6k1/7R/R7/8/8/8/6K1 w - - 0 1",
+          "arrows": ["h6b6"]
+        },
+        {
+          "text": "På kanten er det slutt. Tårnet på a7 sperrer 7. rad, og tårnet på b8 dekker hele 8. rad. Det er matt.",
+          "fen": "1R2k3/R7/8/8/8/8/8/6K1 b - - 0 1",
+          "marked": ["d7", "e7", "f7", "d8", "f8"]
+        }
+      ],
+      "example": {
+        "text": "Hvit har to tårn mot en ensom konge. Se hvordan de bytter på å sperre og å sjakke.",
+        "fen": "8/8/5k2/R7/7R/8/6K1/8 w - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "h4h6", "text": "Tårnet på a5 sperrer 5. rad. Derfor må kongen opp til 7. rad." },
+          { "move": "f6g7", "text": "Kongen går mot tårnet og angriper det." },
+          { "move": "h6b6", "text": "Tårnet går langt bort, men blir på 6. rad. Kongen kommer fortsatt ikke ned." },
+          { "move": "g7f7", "text": "Svart har bare 7. og 8. rad å gå på." },
+          { "move": "a5a7", "text": "Nå sperrer tårnet på b6, og sjakken tvinger kongen helt ut på kanten." },
+          { "move": "f7e8", "text": "Kongen står på 8. rad. Det er siste trinn på stigen." },
+          { "move": "b6b8", "text": "Matt. Tårnet på a7 sperrer 7. rad, og tårnet på b8 dekker hele 8. rad." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "4k3/R7/8/1R6/8/8/6K1/8 w - - 0 1",
+          "prompt": "Kongen står på kanten. Sett matt i ett trekk.",
+          "hint": "Tårnet på a7 sperrer 7. rad. La det stå, og bruk det andre.",
+          "explanation": "Tb8 er matt. Det ene tårnet sperrer 7. rad, og det andre dekker 8. rad.",
+          "moves": ["b5b8"],
+          "check": "mate",
+          "wrong": {
+            "b5e5": "Det er sjakk, men kongen går bare til d8 eller f8. Sjakken må komme på 8. rad.",
+            "a7a8": "Det er sjakk, men nå er 7. rad åpen, og kongen slipper ut."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/4k3/R7/1R6/8/8/6K1/8 w - - 0 1",
+          "prompt": "Sett matt i to trekk. Hvilket tårn sjakker først?",
+          "hint": "Tårnet på a6 sperrer 6. rad. Bruk det andre tårnet til å jage kongen opp.",
+          "explanation": "Etter Tb7+ må kongen opp til 8. rad, siden 6. rad er sperret. Så er Ta8 matt.",
+          "moves": ["b5b7", "e7d8", "a6a8"],
+          "check": "mate",
+          "wrong": {
+            "a6a7": "Nå er 6. rad åpen, og kongen går ned igjen. Tårnet på a6 må bli stående."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/2k5/1R6/7R/8/8/6K1/8 w - - 0 1",
+          "prompt": "Kongen angriper tårnet på b6. Flytt det til det beste feltet, og sett matt i tre trekk.",
+          "hint": "Bli på 6. rad, gå langt bort fra kongen, og hold deg unna linjen til det andre tårnet.",
+          "explanation": "På g6 er tårnet trygt, og 6. rad er fortsatt sperret. Så kommer Th7+ og Tg8 matt.",
+          "moves": ["b6g6", "c7b7", "h5h7", "b7c8", "g6g8"],
+          "check": "mate",
+          "wrong": {
+            "b6h6": "Nå står tårnene på samme linje, og tårnet på h5 kommer ikke frem til h7.",
+            "b6a6": "Tårnet er for nær. Kongen angriper det igjen med Kb7.",
+            "b6f6": "Tårnet er trygt, men matten tar ett trekk mer. Gå enda lenger bort."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/3k4/7R/6Q1/8/8/6K1/8 w - - 0 1",
+          "prompt": "En dronning og et tårn kan også bygge en stige. Sett matt i to trekk.",
+          "hint": "Tårnet på h6 sperrer 6. rad. Sjakk på raden over med dronningen.",
+          "explanation": "Dg7+ tvinger kongen til 8. rad, fordi tårnet sperrer 6. rad. Så er Th8 matt.",
+          "moves": ["g5g7", "d7d8", "h6h8"],
+          "check": "mate",
+          "wrong": {
+            "h6h7": "Nå er 6. rad åpen, og kongen slipper ned til c6. La tårnet stå."
+          }
+        },
+        {
+          "kind": "play",
+          "fen": "8/8/3k4/8/8/8/8/R5KR w - - 0 1",
+          "prompt": "Bruk stigen helt fra midten av brettet. Sett matt mot Stockfish.",
+          "hint": "Sperr 5. rad med det ene tårnet. Sjakk så på 6. rad med det andre.",
+          "explanation": "De to tårnene klarer jobben alene. Kongen din trenger ikke å hjelpe til.",
+          "goal": "mate",
+          "maxMoves": 16
+        }
+      ],
+      "recap": [
+        "Ett tårn sperrer raden, det andre sjakker på raden over.",
+        "Blir et tårn angrepet, flytter du det langt bort på samme rad.",
+        "La tårnene stå på hver sin linje."
+      ]
+    },
+    {
+      "id": "dronning-og-konge",
+      "title": "Dronning og konge",
+      "summary": "Steng kongen inne med dronningen, og unngå patt.",
+      "level": 600,
+      "theme": "endgame",
+      "intro": [
+        {
+          "text": "Dronningen kan ikke sette matt alene, men den kan stenge kongen inne. Sett den et springersprang fra kongen. Da er den trygg, og her har kongen bare tre felter igjen.",
+          "fen": "8/8/8/4k3/2Q5/8/8/6K1 b - - 0 1",
+          "marked": ["d6", "f5", "f6"]
+        },
+        {
+          "text": "Når kongen flytter, følger dronningen etter på samme måte. Her gikk kongen på skrå fra e5 til d6. Da går dronningen på skrå fra c4 til b5, og buret krymper.",
+          "fen": "8/8/3k4/8/2Q5/8/8/6K1 w - - 0 1",
+          "arrows": ["c4b5"]
+        },
+        {
+          "text": "Når kongen går i hjørnet, må du slutte å følge etter. Her er det patt: Svart har ingen lovlige trekk, men står ikke i sjakk. Da blir det remis.",
+          "fen": "7k/5Q2/8/8/5K2/8/8/8 b - - 0 1",
+          "marked": ["g7", "h7", "g8"]
+        },
+        {
+          "text": "La heller dronningen stå på 7. rad. Svart kan bare gå mellom g8 og h8, og du får tid til å hente kongen din.",
+          "fen": "7k/4Q3/8/8/5K2/8/8/8 w - - 0 1",
+          "marked": ["g8", "h8"],
+          "arrows": ["f4g5"]
+        },
+        {
+          "text": "Slik ser matten ut. Dronningen sjakker rett foran kongen, og kongen din dekker den.",
+          "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+          "arrows": ["g6g7"]
+        }
+      ],
+      "example": {
+        "text": "Dronningen styrer den svarte kongen inn i hjørnet. Så kommer den hvite kongen og hjelper til.",
+        "fen": "5k2/8/4Q3/8/5K2/8/8/8 w - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "e6d7", "text": "Et springersprang fra kongen. Hele 7. rad er stengt, og svart har bare ett trekk." },
+          { "move": "f8g8", "text": "Kongen må gå mot hjørnet." },
+          { "move": "d7e7", "text": "Kongen gikk ett felt til høyre, så dronningen gjør det samme." },
+          { "move": "g8h8", "text": "Kongen står i hjørnet. Nå ville Df7 vært patt." },
+          { "move": "f4g5", "text": "Dronningen blir stående, og den hvite kongen kommer nærmere." },
+          { "move": "h8g8", "text": "Svart kan bare gå frem og tilbake." },
+          { "move": "g5g6", "text": "Kongen dekker g7. Nå truer hvit matt." },
+          { "move": "g8h8", "text": "Svart har ikke noe annet trekk." },
+          { "move": "e7g7", "text": "Matt. Kongen på g6 dekker dronningen, så den kan ikke slås." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/8/6K1/8/3Q4/8/8/8 w - - 0 1",
+          "prompt": "Kongen din står klar på g6. Sett matt i ett trekk.",
+          "hint": "Gi sjakk på 8. rad, eller på et felt som kongen din dekker.",
+          "explanation": "Kongen på g6 dekker f7, g7 og h7. Derfor er Dd8 matt. Dg7 er også matt.",
+          "moves": ["d4d8"],
+          "check": "mate",
+          "wrong": {
+            "d4f6": "Det er patt. Svart har ingen lovlige trekk, men står ikke i sjakk. Partiet blir remis."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/8/8/3k4/8/8/8/1K4Q1 w - - 0 1",
+          "prompt": "Flytt dronningen til et felt som ligger et springersprang fra den svarte kongen.",
+          "hint": "Se på diagonalen fra g1 mot a7.",
+          "explanation": "Et springersprang unna er dronningen trygg, og kongen mister mange felter. Fra e3 dekker den hele 3. rad og hele e-linjen.",
+          "moves": ["g1e3"],
+          "also": ["g1b6"],
+          "check": "good",
+          "wrong": {
+            "g1d4": "Her står dronningen helt inntil kongen uten å være dekket. Svart slår den.",
+            "g1c5": "Her står dronningen helt inntil kongen uten å være dekket. Svart slår den."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "k7/3Q4/8/8/2K5/8/8/8 w - - 0 1",
+          "prompt": "Den svarte kongen har gått i hjørnet. Hva gjør du nå?",
+          "hint": "Dronningen står riktig. Svart må ha et lovlig trekk, ellers blir det patt.",
+          "explanation": "Dronningen holder svart på a8 og b8. Imens går kongen din mot b6 eller c6 for å hjelpe til med matten.",
+          "moves": ["c4b5"],
+          "also": ["c4c5", "c4d5"],
+          "check": "good",
+          "wrong": {
+            "d7c7": "Det er patt. Svart har ingen lovlige trekk. I hjørnet må dronningen holde avstand."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/k2K4/8/1Q6/8/8/8/8 w - - 0 1",
+          "prompt": "Svart er stengt inne på a-linjen. Sett matt i to trekk.",
+          "hint": "Dronningen står riktig. Gå nærmere med kongen, så den dekker b7.",
+          "explanation": "Kongen dekker b7, og svart må gå til a8. Så er Db7 matt.",
+          "moves": ["d7c7", "a7a8", "b5b7"],
+          "also": ["d7c6", "d7c8"],
+          "check": "mate"
+        },
+        {
+          "kind": "play",
+          "fen": "8/8/8/4k3/8/8/8/K2Q4 w - - 0 1",
+          "prompt": "Nå gjør du alt selv. Sett matt mot Stockfish.",
+          "hint": "Start et springersprang fra kongen, og følg etter til den står i hjørnet. Hent så din egen konge.",
+          "explanation": "Dronningen lager buret, og kongen gjør matten mulig. Du unngikk patt.",
+          "goal": "mate",
+          "maxMoves": 20
+        }
+      ],
+      "recap": [
+        "Sett dronningen et springersprang fra kongen, og følg etter når den flytter.",
+        "Slutt å følge etter når kongen går i hjørnet. Da truer patt.",
+        "Hent din egen konge. Uten den blir det ikke matt."
+      ]
+    },
+    {
+      "id": "matt-pa-bakerste-rad",
+      "title": "Matt på bakerste rad",
+      "summary": "Straff en konge uten luft, og pass på din egen.",
+      "level": 650,
+      "theme": "backRankMate",
+      "intro": [
+        {
+          "text": "Kongen er stengt inne av sine egne bønder. Da er et tårn på 8. rad matt, fordi ingen kan slå det eller stille seg imellom.",
+          "fen": "3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+          "marked": ["f7", "g7", "h7"]
+        },
+        {
+          "text": "Tell hvem som angriper og hvem som forsvarer bakerste rad. Her angriper dronningen og tårnet d8, og bare tårnet på a8 forsvarer. Da virker Dd8+. Slår svart, er Txd8 matt.",
+          "fen": "r5k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1",
+          "arrows": ["d2d8", "d1d8", "a8d8"]
+        },
+        {
+          "text": "En brikke som vokter bakerste rad, er opptatt. Tårnet på e8 dekker springeren på e5, men hvit kan slå den likevel. Tar tårnet igjen, kommer Tc8+ og matt.",
+          "fen": "4r1k1/5ppp/8/4n3/8/8/5PPP/2R1R1K1 w - - 0 1",
+          "arrows": ["e1e5", "c1c8"]
+        },
+        {
+          "text": "Slik beskytter du deg selv: Flytt en bonde foran kongen, så den får luft. Her står bonden på h3, og kongen går rolig til h2.",
+          "fen": "6k1/5ppp/8/8/8/7P/5PP1/3r2K1 w - - 0 1",
+          "marked": ["h3"],
+          "arrows": ["g1h2"]
+        }
+      ],
+      "example": {
+        "text": "Svart har to tårn mot ett. Men kongen på g8 mangler luft, og hvit har to angripere på d-linjen.",
+        "fen": "2rr2k1/pp3ppp/8/1q6/8/7P/PP1Q1PP1/3R2K1 w - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "d2d8", "text": "Hvit gir bort dronningen. Tårnet på d1 står klart bak den." },
+          { "move": "c8d8", "text": "Svart slår tilbake med det andre tårnet. Nå er bare ett tårn igjen til å forsvare." },
+          { "move": "d1d8", "text": "Tårnet slår tilbake med sjakk. Bøndene på f7, g7 og h7 stenger kongen inne." },
+          { "move": "b5e8", "text": "Svart kan bare stille dronningen imellom." },
+          { "move": "d8e8", "text": "Matt. Med en bonde på h6 kunne kongen gått til h7." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "6k1/p4ppp/1p6/8/3r4/8/PP3PPP/4R1K1 w - - 0 1",
+          "prompt": "Svart har glemt bakerste rad. Sett matt i ett trekk.",
+          "hint": "Ingen svart brikke vokter e8.",
+          "explanation": "Te8 er matt. Bøndene på f7, g7 og h7 stenger kongen inne, og tårnet på d4 rekker ikke å hjelpe.",
+          "moves": ["e1e8"],
+          "check": "mate"
+        },
+        {
+          "kind": "find",
+          "fen": "3r2k1/pp3ppp/8/8/8/4Q2P/PPq2PP1/4R1K1 w - - 0 1",
+          "prompt": "Ett tårn vokter 8. rad, men du har to angripere. Sett matt i to trekk.",
+          "hint": "Dronningen og tårnet står på samme linje. Hvem bør gå først?",
+          "explanation": "De8+ tvinger svart til å slå med tårnet. Så slår du tilbake på e8, og kongen har ingen felter.",
+          "moves": ["e3e8", "d8e8", "e1e8"],
+          "check": "mate",
+          "wrong": {
+            "e3a7": "Det vinner bare en bonde. Se etter noe mye bedre på 8. rad."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/1R3pk1/6pp/8/PP6/8/3r1PPP/6K1 w - - 0 1",
+          "prompt": "Du har to bønder mer, men svart truer noe. Gi kongen din luft.",
+          "hint": "Hva skjer hvis svart spiller Td1+? Flytt en av bøndene foran kongen.",
+          "explanation": "Svart truet Td1 matt. Nå har kongen et felt å gå til, og du kan skyve a- og b-bonden videre.",
+          "moves": ["h2h3"],
+          "also": ["g2g3", "h2h4", "g2g4", "f2f3", "f2f4", "g1f1"],
+          "check": "good",
+          "wrong": {
+            "a4a5": "Nå kommer Td1 matt. Kongen er stengt inne av f2, g2 og h2.",
+            "b4b5": "Nå kommer Td1 matt. Kongen er stengt inne av f2, g2 og h2.",
+            "b7f7": "Kongen på g7 dekker bonden, så du mister tårnet."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "6k1/ppq2ppp/8/4n3/8/4Q2P/1r3PP1/3R2K1 w - - 0 1",
+          "prompt": "Dronningen på c7 dekker springeren på e5. Kan du slå den likevel?",
+          "hint": "Dronningen på c7 har to jobber. Den må også vokte d8.",
+          "explanation": "Dxe5 vinner springeren. Slår svart dronningen, kommer Td8+, og De8 utsetter bare matten.",
+          "moves": ["e3e5", "c7e5", "d1d8", "e5e8", "d8e8"],
+          "check": "only",
+          "wrong": {
+            "d1d8": "Dronningen på c7 vokter d8 og slår tårnet. Lokk den bort først."
+          }
+        }
+      ],
+      "recap": [
+        "En konge bak tre urørte bønder kan bli matt på bakerste rad.",
+        "Tell angripere og forsvarere på raden før du slår til.",
+        "Gi din egen konge luft med h3 eller g3 før faren kommer."
+      ]
+    },
+    {
+      "id": "tarn-og-konge",
+      "title": "Tårn og konge",
+      "summary": "Sperr, vent og press kongen ut på kanten.",
+      "level": 900,
+      "theme": "endgame",
+      "intro": [
+        {
+          "text": "Ett tårn sperrer en hel linje. Så lenge tårnet står på e1, kommer ikke den svarte kongen over til høyre side av brettet.",
+          "fen": "8/8/8/3k4/8/8/8/4R1K1 w - - 0 1",
+          "marked": ["e2", "e3", "e4", "e5", "e6", "e7", "e8"]
+        },
+        {
+          "text": "Her står kongene rett mot hverandre med ett felt imellom. Det kalles opposisjon. Kongen din dekker d4, e4 og f4. Derfor må svart et skritt bakover etter Ta5+.",
+          "fen": "8/8/8/4k3/R7/4K3/8/8 w - - 0 1",
+          "marked": ["d4", "e4", "f4"],
+          "arrows": ["a4a5"]
+        },
+        {
+          "text": "Står kongene ikke rett mot hverandre, kan du vente. Flytt tårnet ett felt langs 5. rad, så må svart gjøre noe. Går svart til d6, er kongene i opposisjon, og du sjakker på 6. rad.",
+          "fen": "8/8/2k5/7R/3K4/8/8/8 w - - 0 1",
+          "arrows": ["h5g5", "c6d6"]
+        },
+        {
+          "text": "Angriper kongen tårnet, går tårnet langt bort på samme rad. Da er 5. rad fortsatt sperret.",
+          "fen": "8/8/6k1/7R/8/4K3/8/8 w - - 0 1",
+          "arrows": ["h5a5"]
+        },
+        {
+          "text": "Slik ser matten ut. Den svarte kongen står på kanten, kongen din står rett foran, og tårnet sjakker langs kanten.",
+          "fen": "2k4R/8/2K5/8/8/8/8/8 b - - 0 1",
+          "marked": ["b7", "c7", "d7"]
+        }
+      ],
+      "example": {
+        "text": "Tårnet sperrer 6. rad. Hvit bruker opposisjon og ventetrekk til å komme helt frem.",
+        "fen": "8/2k5/7R/3K4/8/8/8/8 w - - 0 1",
+        "check": "good",
+        "moves": [
+          { "move": "h6g6", "text": "Kongene står ikke rett mot hverandre. Hvit venter, og 6. rad er fortsatt sperret." },
+          { "move": "c7d7", "text": "Svart stiller seg rett foran den hvite kongen. Det var dette hvit ventet på." },
+          { "move": "g6g7", "text": "Kongen på d5 dekker c6, d6 og e6. Svart må bakover til 8. rad." },
+          { "move": "d7c8", "text": "Nå står kongen på kanten." },
+          { "move": "d5c6", "text": "Den hvite kongen går nærmere og stiller seg rett foran." },
+          { "move": "c8b8", "text": "Svart går til siden." },
+          { "move": "g7h7", "text": "Et nytt ventetrekk. Tårnet blir på 7. rad, og svart må flytte igjen." },
+          { "move": "b8c8", "text": "Kongen er tilbake rett foran den hvite. Etter Ka8 hadde hvit svart Kb6 og satt matt i neste trekk." },
+          { "move": "h7h8", "text": "Matt. Kongen på c6 dekker b7, c7 og d7, og tårnet dekker 8. rad." }
+        ]
+      },
+      "tasks": [
+        {
+          "kind": "find",
+          "fen": "4k3/8/4K3/8/8/8/8/7R w - - 0 1",
+          "prompt": "Kongene står rett mot hverandre på kanten. Sett matt.",
+          "hint": "Kongen din dekker allerede 7. rad. Hvor må tårnet sjakke?",
+          "explanation": "Kongen på e6 dekker d7, e7 og f7. Tårnet på h8 dekker resten av 8. rad.",
+          "moves": ["h1h8"],
+          "check": "mate",
+          "wrong": {
+            "h1h7": "Kongen din dekker allerede feltene på 7. rad. Tårnet må sjakke på 8. rad."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/8/8/1k6/R7/8/3K4/8 w - - 0 1",
+          "prompt": "Kongen angriper tårnet. Flytt det langt bort, og hold 4. rad sperret.",
+          "hint": "Bli på 4. rad, men gå til den andre siden av brettet.",
+          "explanation": "Tårnet er trygt, og svart kommer fortsatt ikke forbi 4. rad.",
+          "moves": ["a4h4"],
+          "also": ["a4g4", "a4f4", "a4e4"],
+          "check": "good",
+          "wrong": {
+            "a4a1": "Tårnet er trygt, men nå er 4. rad åpen, og kongen slipper ned.",
+            "a4d4": "Tårnet er for nær. Svart angriper det igjen med Kc5."
+          }
+        },
+        {
+          "kind": "find",
+          "fen": "8/8/8/3k4/7R/3K4/8/8 w - - 0 1",
+          "prompt": "Kongene står i opposisjon. Tving svart et skritt bakover.",
+          "hint": "Kongen din dekker c4, d4 og e4. Sjakk på raden der svart står.",
+          "explanation": "Kongen på d3 stenger veien ned. Etter Th5+ må svart opp til 6. rad, og buret blir mindre.",
+          "moves": ["h4h5"],
+          "check": "good"
+        },
+        {
+          "kind": "find",
+          "fen": "3k4/8/4K3/8/8/8/8/2R5 w - - 0 1",
+          "prompt": "Finn ventetrekket som gir matt i to.",
+          "hint": "La tårnet bli på c-linjen. Hvor må svart gå da?",
+          "explanation": "Tårnet venter på c-linjen, og svart har bare Ke8. Da står kongene rett mot hverandre, og Tc8 er matt.",
+          "moves": ["c1c3", "d8e8", "c3c8"],
+          "also": ["c1c2", "c1c4", "c1c5", "c1c6"],
+          "check": "mate",
+          "wrong": {
+            "c1d1": "Sjakken slipper svart ut over c-linjen. Hold den sperret.",
+            "e6d6": "Kongen din står allerede riktig. La tårnet gjøre ventetrekket."
+          }
+        },
+        {
+          "kind": "play",
+          "fen": "8/8/4k3/8/4K3/8/8/R7 w - - 0 1",
+          "prompt": "Press kongen ut på kanten, og sett matt mot Stockfish.",
+          "hint": "Sperr med tårnet. Sjakk når kongene står rett mot hverandre, og vent når de ikke gjør det.",
+          "explanation": "Du brukte tårnet til å sperre og kongen til å ta felter. Slik vinner du alltid dette sluttspillet.",
+          "goal": "mate",
+          "maxMoves": 24
+        }
+      ],
+      "recap": [
+        "Bruk tårnet til å sperre, så buret blir mindre og mindre.",
+        "Sjakk når kongene står rett mot hverandre med ett felt imellom.",
+        "Gjør et ventetrekk med tårnet når de ikke gjør det.",
+        "Er tårnet angrepet, går det langt bort på samme rad eller linje."
+      ]
+    }
+  ]
 }
