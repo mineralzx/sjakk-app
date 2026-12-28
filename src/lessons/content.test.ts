@@ -1,7 +1,7 @@
 import { Chess } from 'chess.js';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { bestScore, chanceLoss, clearLoss, replay, scoreAfter, selfPlay } from '../../scripts/content-checks.ts';
-import { startNodeEngine } from '../../scripts/node-engine.ts';
+import { withEngine } from '../../scripts/node-engine.ts';
 import type { Engine } from '../engine/engine.ts';
 import { winChance } from '../engine/uci.ts';
 import { THEMES } from '../puzzles/themes.ts';
@@ -13,17 +13,11 @@ import type { FindTask, Lesson, PlayTask } from './types.ts';
 const SQUARE = /^[a-h][1-8]$/;
 const hasText = (text: string | undefined) => expect(text?.trim().length ?? 0, 'missing text').toBeGreaterThan(5);
 
-let engine: Engine;
-beforeAll(async () => {
-  engine = await startNodeEngine();
-});
-afterAll(() => engine.close());
-
 it('has unique lesson ids', () => {
   expect(new Set(LESSONS.map(({ id }) => id)).size).toBe(LESSONS.length);
 });
 
-describe.each(COURSES.map((course) => [course.title, course] as const))('%s', (_, course) => {
+describe.concurrent.each(COURSES.map((course) => [course.title, course] as const))('%s', (_, course) => {
   it('has lessons', () => expect(course.lessons.length).toBeGreaterThan(0));
 
   describe.each(course.lessons.map((lesson) => [lesson.id, lesson] as const))('%s', (id, lesson: Lesson) => {
@@ -51,24 +45,26 @@ describe.each(COURSES.map((course) => [course.title, course] as const))('%s', (_
       expect(moves.length).toBeGreaterThan(0);
       moves.forEach(({ text }) => hasText(text));
       if (check === 'rule') return;
-      for (const [ply, { move, mistake }] of moves.entries()) {
-        if (ply % 2 === 1 || mistake) continue;
-        const best = await bestScore(engine, fens[ply]!);
-        const loss = chanceLoss(best.score, await scoreAfter(engine, fens[ply]!, move));
-        expect(loss, `${move} in ${fens[ply]}, best is ${best.move}`).toBeLessThanOrEqual(7);
-      }
+      await withEngine(async (engine) => {
+        for (const [ply, { move, mistake }] of moves.entries()) {
+          if (ply % 2 === 1 || mistake) continue;
+          const best = await bestScore(engine, fens[ply]!);
+          const loss = chanceLoss(best.score, await scoreAfter(engine, fens[ply]!, move));
+          expect(loss, `${move} in ${fens[ply]}, best is ${best.move}`).toBeLessThanOrEqual(7);
+        }
+      });
     }, 60_000);
 
     it.each(lesson.tasks.map((task, i) => [i + 1, task] as const))('task %i is sound', async (_, task) => {
       [task.prompt, task.hint, task.explanation].forEach(hasText);
       task.marked?.forEach((square) => expect(square).toMatch(SQUARE));
       expect(new Chess(task.fen).isGameOver()).toBe(false);
-      await (task.kind === 'find' ? checkFind(task) : checkPlay(task));
+      await withEngine((engine) => (task.kind === 'find' ? checkFind(engine, task) : checkPlay(engine, task)));
     }, 180_000);
   });
 });
 
-async function checkFind({ fen, moves, also = [], check, wrong = {} }: FindTask) {
+async function checkFind(engine: Engine, { fen, moves, also = [], check, wrong = {} }: FindTask) {
   expect(moves.length % 2, 'must end with the player').toBe(1);
   const { fens, end } = replay(fen, moves);
   for (const move of [...also, ...Object.keys(wrong)]) replay(fen, [move]);
@@ -108,7 +104,7 @@ async function checkFind({ fen, moves, also = [], check, wrong = {} }: FindTask)
   }
 }
 
-async function checkPlay({ fen, goal, maxMoves }: PlayTask) {
+async function checkPlay(engine: Engine, { fen, goal, maxMoves }: PlayTask) {
   const player = fen.split(' ')[1];
   const { score } = await bestScore(engine, fen, 18);
   if (goal === 'draw') {

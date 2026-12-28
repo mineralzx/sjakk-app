@@ -18,3 +18,9 @@ export function startNodeEngine(): Promise<Engine> {
     close: () => child.kill(),
   });
 }
+
+/** An engine for one check only. Several checks can then run side by side, and the answers never depend on the order. */
+export async function withEngine(check: (engine: Engine) => Promise<void>) {
+  const engine = await startNodeEngine();
+  await check(engine).finally(() => engine.close());
+}

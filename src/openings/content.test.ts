@@ -1,7 +1,6 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { bestScore, chanceLoss, replay, scoreAfter } from '../../scripts/content-checks.ts';
-import { startNodeEngine } from '../../scripts/node-engine.ts';
-import type { Engine } from '../engine/engine.ts';
+import { withEngine } from '../../scripts/node-engine.ts';
 import { flip, winChance } from '../engine/uci.ts';
 import { OPENINGS } from './openings.ts';
 
@@ -9,17 +8,11 @@ import { OPENINGS } from './openings.ts';
 
 const hasText = (text: string | undefined) => expect(text?.trim().length ?? 0, 'missing text').toBeGreaterThan(5);
 
-let engine: Engine;
-beforeAll(async () => {
-  engine = await startNodeEngine();
-});
-afterAll(() => engine.close());
-
 it('has unique ids', () => {
   expect(new Set(OPENINGS.map(({ id }) => id)).size).toBe(OPENINGS.length);
 });
 
-describe.each(OPENINGS.map((opening) => [opening.name, opening] as const))('%s', (_, opening) => {
+describe.concurrent.each(OPENINGS.map((opening) => [opening.name, opening] as const))('%s', (_, opening) => {
   const { color, lines, traps, plans } = opening;
   const playerPly = color === 'w' ? 0 : 1;
 
@@ -52,13 +45,15 @@ describe.each(OPENINGS.map((opening) => [opening.name, opening] as const))('%s',
     expect(moves.length).toBeGreaterThanOrEqual(i === 0 ? 11 : 9);
     expect((moves.length - 1) % 2, 'must end with the player').toBe(playerPly);
     const { fens } = replay(undefined, moves.map(({ move }) => move));
-    for (const [ply, { move, why }] of moves.entries()) {
-      const own = ply % 2 === playerPly;
-      if (own) hasText(why);
-      const best = await bestScore(engine, fens[ply]!);
-      const loss = chanceLoss(best.score, await scoreAfter(engine, fens[ply]!, move));
-      expect(loss, `ply ${ply + 1}: ${move}, best is ${best.move}`).toBeLessThanOrEqual(own ? 7 : 14);
-    }
+    await withEngine(async (engine) => {
+      for (const [ply, { move, why }] of moves.entries()) {
+        const own = ply % 2 === playerPly;
+        if (own) hasText(why);
+        const best = await bestScore(engine, fens[ply]!);
+        const loss = chanceLoss(best.score, await scoreAfter(engine, fens[ply]!, move));
+        expect(loss, `ply ${ply + 1}: ${move}, best is ${best.move}`).toBeLessThanOrEqual(own ? 7 : 14);
+      }
+    });
   }, 120_000);
 
   it.each(traps.map((trap) => [trap.id, trap] as const))('trap %s works', async (_, { name, text, winner, moves }) => {
@@ -69,7 +64,9 @@ describe.each(OPENINGS.map((opening) => [opening.name, opening] as const))('%s',
       expect(end.turn()).not.toBe(winner);
       return;
     }
-    const { score } = await bestScore(engine, end.fen(), 16);
-    expect(winChance(end.turn() === winner ? score : flip(score)), 'the trap must win').toBeGreaterThanOrEqual(72);
+    await withEngine(async (engine) => {
+      const { score } = await bestScore(engine, end.fen(), 16);
+      expect(winChance(end.turn() === winner ? score : flip(score)), 'the trap must win').toBeGreaterThanOrEqual(72);
+    });
   }, 60_000);
 });

@@ -1,6 +1,6 @@
 import { Chess, type Move } from 'chess.js';
 import type { Engine } from '../src/engine/engine.ts';
-import { centipawns, flip, winChance, type Score } from '../src/engine/uci.ts';
+import { centipawns, flip, winChance, type EngineLine, type Score } from '../src/engine/uci.ts';
 
 const DEPTH = 14;
 
@@ -22,19 +22,30 @@ export function replay(fen: string | undefined, moves: string[]): { moves: Move[
   return { moves: played, fens, end: game };
 }
 
+const searches = new WeakMap<Engine, Map<string, Promise<EngineLine>>>();
+
+/** The best line. Remembered, because the lines of an opening go through many of the same positions. */
+function bestLine(engine: Engine, fen: string, depth: number): Promise<EngineLine> {
+  const done = searches.get(engine) ?? new Map<string, Promise<EngineLine>>();
+  searches.set(engine, done);
+  const key = `${depth} ${fen}`;
+  const line = done.get(key) ?? engine.search(fen, { depth }).then(({ lines }) => lines[0]!);
+  done.set(key, line);
+  return line;
+}
+
 /** The score after a move, seen from the side that played it. */
 export async function scoreAfter(engine: Engine, fen: string, move: string, depth = DEPTH): Promise<Score> {
   const game = new Chess(fen);
   game.move(move);
   if (game.isCheckmate()) return { type: 'mate', value: 1 };
   if (game.isDraw()) return { type: 'cp', value: 0 };
-  const { lines } = await engine.search(game.fen(), { depth });
-  return flip(lines[0]!.score);
+  return flip((await bestLine(engine, game.fen(), depth)).score);
 }
 
 export async function bestScore(engine: Engine, fen: string, depth = DEPTH): Promise<{ score: Score; move: string }> {
-  const { lines } = await engine.search(fen, { depth });
-  return { score: lines[0]!.score, move: lines[0]!.moves[0]! };
+  const { score, moves } = await bestLine(engine, fen, depth);
+  return { score, move: moves[0]! };
 }
 
 /** How much worse, in percent winning chance. */
