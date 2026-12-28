@@ -1,12 +1,11 @@
 import { Chess } from 'chess.js';
 import { describe, expect, it } from 'vitest';
-import { bestScore, chanceLoss, clearLoss, replay, scoreAfter, selfPlay } from '../../scripts/content-checks.ts';
+import { bestScore, chanceLoss, checkPlay, clearLoss, replay, scoreAfter } from '../../scripts/content-checks.ts';
 import { withEngine } from '../../scripts/node-engine.ts';
 import type { Engine } from '../engine/engine.ts';
-import { winChance } from '../engine/uci.ts';
 import { THEMES } from '../puzzles/themes.ts';
 import { COURSES, LESSONS } from './courses.ts';
-import type { FindTask, Lesson, PlayTask } from './types.ts';
+import type { FindTask, Lesson } from './types.ts';
 
 // Checks one course: npx vitest run src/lessons/content.test.ts -t "Taktikk"
 
@@ -102,28 +101,4 @@ async function checkFind(engine: Engine, { fen, moves, also = [], check, wrong =
       expect(clearLoss(best.score, score), `${move} is also good in ${position}`).toBeGreaterThanOrEqual(7);
     }
   }
-}
-
-async function checkPlay(engine: Engine, { fen, goal, maxMoves }: PlayTask) {
-  const player = fen.split(' ')[1];
-  const { score } = await bestScore(engine, fen, 18);
-  if (goal === 'draw') {
-    expect(Math.abs(winChance(score) - 50), 'must be a draw').toBeLessThanOrEqual(15);
-    const end = await selfPlay(engine, fen, maxMoves, () => false);
-    expect(end.isCheckmate(), 'the player must be able to hold').toBe(false);
-    return;
-  }
-  expect(winChance(score), 'must be won').toBeGreaterThanOrEqual(85);
-  if (goal === 'mate') {
-    const end = await selfPlay(engine, fen, maxMoves, () => false);
-    expect(end.isCheckmate() && end.turn() !== player, `the engine must mate within ${maxMoves} moves`).toBe(true);
-    return;
-  }
-  let promoted = false;
-  await selfPlay(engine, fen, maxMoves, (game, move) => {
-    if (move.color !== player || !move.promotion) return false;
-    promoted = !game.moves({ verbose: true }).some(({ to }) => to === move.to);
-    return promoted;
-  });
-  expect(promoted, `the engine must promote within ${maxMoves} moves`).toBe(true);
 }

@@ -2,11 +2,13 @@ import { useEffect } from 'react';
 import { href } from '../app/router.ts';
 import { useData } from '../app/store.ts';
 import { PageHeader, Status } from '../app/ui.tsx';
+import { EndgameTrainer } from '../endgames/EndgameTrainer.tsx';
+import { getEndgame } from '../endgames/endgames.ts';
 import { LessonPlayer } from '../lessons/LessonPlayer.tsx';
 import { getLine } from '../openings/openings.ts';
 import { LineTrainer } from '../openings/LineTrainer.tsx';
 import { PuzzlePlayer } from '../puzzles/PuzzlePlayer.tsx';
-import { ratingNote } from '../puzzles/useTraining.ts';
+import { ratingNote, repeatReason } from '../puzzles/useTraining.ts';
 import type { SessionStep } from './plan.ts';
 import { GameStep, PositionStep } from './PlaySteps.tsx';
 import { isFinished, nextStep, openSession, retry, savePuzzle, skipNewPuzzles, useSession, type Session } from './session.ts';
@@ -15,7 +17,7 @@ import './session.css';
 
 const NEXT_LABELS: Record<SessionStep['kind'], string> = {
   review: 'Neste puzzle', new: 'Neste puzzle', line: 'Videre til åpningen', lesson: 'Videre til leksjonen',
-  position: 'Videre til stillingen', game: 'Videre til partiet',
+  endgame: 'Videre til sluttspillet', position: 'Videre til stillingen', game: 'Videre til partiet',
 };
 
 export function SessionPage() {
@@ -75,6 +77,10 @@ function Step({ session }: { session: Session }) {
     const found = getLine(step.opening, step.line);
     return found ? <LineTrainer {...found} back={href()} onDone={go} doneLabel={nextLabel} /> : null;
   }
+  if (step.kind === 'endgame') {
+    const endgame = getEndgame(step.endgame);
+    return endgame ? <EndgameTrainer endgame={endgame} back={href()} onDone={go} doneLabel={nextLabel} /> : null;
+  }
   if (step.kind === 'position') return <PositionStep session={session} position={step.position} nextLabel={nextLabel} />;
   if (step.kind === 'game') return <GameStep session={session} nextLabel={nextLabel} />;
   if (puzzle) {
@@ -84,7 +90,7 @@ function Step({ session }: { session: Session }) {
     return (
       <PuzzlePlayer
         key={puzzle.id} puzzle={puzzle} back={href()} title={`Puzzle ${number} av ${steps.filter(isPuzzle).length}`}
-        aside={<span className="tag">{step.kind === 'review' ? 'Repetisjon' : step.weak ? 'Noe du bør øve på' : 'På ditt nivå'}</span>}
+        aside={<span className="tag">{step.kind === 'review' ? repeatReason(puzzle) : step.weak ? 'Noe du bør øve på' : 'På ditt nivå'}</span>}
         onResult={savePuzzle} onNext={go} nextLabel={nextLabel}
         note={done && ratingNote({ rating: Math.round(ratings.puzzles.rating), difference: done.difference })}
       />

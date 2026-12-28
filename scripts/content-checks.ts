@@ -1,5 +1,7 @@
 import { Chess, type Move } from 'chess.js';
+import { expect } from 'vitest';
 import type { Engine } from '../src/engine/engine.ts';
+import type { PlayTask } from '../src/lessons/types.ts';
 import { centipawns, flip, winChance, type EngineLine, type Score } from '../src/engine/uci.ts';
 
 const DEPTH = 14;
@@ -63,4 +65,29 @@ export async function selfPlay(engine: Engine, fen: string, maxMoves: number, st
     if (stop(game, game.move(best!))) break;
   }
   return game;
+}
+
+/** The task must be possible: the engine plays both sides, and the player gets there in time. */
+export async function checkPlay(engine: Engine, { fen, goal, maxMoves }: PlayTask) {
+  const player = fen.split(' ')[1];
+  const { score } = await bestScore(engine, fen, 18);
+  if (goal === 'draw') {
+    expect(Math.abs(winChance(score) - 50), 'must be a draw').toBeLessThanOrEqual(15);
+    const end = await selfPlay(engine, fen, maxMoves, () => false);
+    expect(end.isCheckmate(), 'the player must be able to hold').toBe(false);
+    return;
+  }
+  expect(winChance(score), 'must be won').toBeGreaterThanOrEqual(85);
+  if (goal === 'mate') {
+    const end = await selfPlay(engine, fen, maxMoves, () => false);
+    expect(end.isCheckmate() && end.turn() !== player, `the engine must mate within ${maxMoves} moves`).toBe(true);
+    return;
+  }
+  let promoted = false;
+  await selfPlay(engine, fen, maxMoves, (game, move) => {
+    if (move.color !== player || !move.promotion) return false;
+    promoted = !game.moves({ verbose: true }).some(({ to }) => to === move.to);
+    return promoted;
+  });
+  expect(promoted, `the engine must promote within ${maxMoves} moves`).toBe(true);
 }

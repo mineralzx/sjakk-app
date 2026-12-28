@@ -1,4 +1,5 @@
-import { CheckIcon, ForwardIcon, LearnIcon, OpeningIcon } from '../app/icons.tsx';
+import { dueReviews } from '../adaptive/repetition.ts';
+import { CheckIcon, CrownIcon, ForwardIcon, LearnIcon, OpeningIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
 import { useData } from '../app/store.ts';
 import { LinkCard, PageHeader, ProgressBar, Status } from '../app/ui.tsx';
@@ -11,6 +12,7 @@ import type { Course } from './types.ts';
 export function LearnPage() {
   const data = useData();
   const next = nextLesson(data);
+  const endgamesDue = dueReviews(data.reviews, Date.now()).filter(({ kind }) => kind === 'endgame').length;
   const latest = data.lessons.reduce<LessonResult | null>((a, b) => (a && a.time > b.time ? a : b), null);
   // Open what the player needs now, so nobody has to scroll past the rest.
   const open = [next, latest].map((lesson) => lesson && getCourseOf(lesson.id));
@@ -31,6 +33,9 @@ export function LearnPage() {
       )}
       <LinkCard href={href('laer', 'apninger')} icon={<OpeningIcon />} title="Åpninger">
         Lær de første trekkene, og hvorfor de spilles
+      </LinkCard>
+      <LinkCard href={href('laer', 'sluttspill')} icon={<CrownIcon />} title="Øv på sluttspill" badge={endgamesDue || undefined}>
+        Vinn de viktigste mot Stockfish til de sitter
       </LinkCard>
       <h2>Kurs</h2>
       {COURSES.map((course) => (

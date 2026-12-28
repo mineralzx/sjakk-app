@@ -1,11 +1,12 @@
 import { themeRating, type PuzzleResult } from '../adaptive/ratings.ts';
-import { lineReviewId } from '../adaptive/repetition.ts';
+import { endgameReviewId, lineReviewId } from '../adaptive/repetition.ts';
 import { targetPuzzleRating } from '../adaptive/selection.ts';
 import { play } from '../app/sound.ts';
 import { dayKey, getData, recordPuzzle, recordSession, setSession, useData } from '../app/store.ts';
 import { findPuzzle } from '../puzzles/load.ts';
 import type { ThemeChoice } from '../puzzles/pick.ts';
 import type { Puzzle } from '../puzzles/types.ts';
+import { seenPuzzles } from '../puzzles/useTraining.ts';
 import { planSession, type SessionStep } from './plan.ts';
 
 export interface PuzzleDone {
@@ -67,7 +68,9 @@ function isStepDone({ steps, index, puzzles, startedAt }: Session): boolean {
   const step = steps[index]!;
   const { lessons, reviews, games } = getData();
   if (step.kind === 'lesson') return lessons.some(({ id, time }) => id === step.lesson.id && time >= startedAt);
-  if (step.kind === 'line') return !reviews.some(({ id, due }) => id === lineReviewId(step.opening, step.line) && due <= Date.now());
+  const isDue = (reviewId: string) => reviews.some(({ id, due }) => id === reviewId && due <= Date.now());
+  if (step.kind === 'line') return !isDue(lineReviewId(step.opening, step.line));
+  if (step.kind === 'endgame') return !isDue(endgameReviewId(step.endgame));
   if (step.kind === 'game') return games.some(({ time }) => time >= startedAt);
   if (step.kind === 'position') return false; // The review is still there.
   return index in puzzles;
@@ -128,12 +131,9 @@ async function goTo(index: number) {
   show(step?.kind === 'review' ? { puzzle: step.puzzle } : {});
 }
 
-const RECENT = 1000;
-
 function findNew(theme: ThemeChoice): Promise<Puzzle> {
-  const { ratings, attempts, reviews } = getData();
-  const seen = [...attempts.slice(-RECENT).map(({ puzzleId }) => puzzleId), ...reviews.flatMap((r) => (r.kind === 'puzzle' ? [r.puzzle.id] : []))];
-  return findPuzzle(targetPuzzleRating(theme === 'all' ? ratings.puzzles : themeRating(ratings, theme)), theme, seen);
+  const { ratings } = getData();
+  return findPuzzle(targetPuzzleRating(theme === 'all' ? ratings.puzzles : themeRating(ratings, theme)), theme, seenPuzzles());
 }
 
 /** Saves the result of the puzzle in this step. */

@@ -61,6 +61,14 @@ describe('planSession', () => {
     expect([count(steps, 'line'), count(steps, 'new')]).toEqual([1, 3]);
   });
 
+  it('has an endgame that is due instead of a position', () => {
+    const endgame = (id: string, due = NOW - 1): Review => ({ id: `endgame:${id}`, kind: 'endgame', endgame: id, step: 0, due });
+    const steps = plan(player({ reviews: [endgame('borte'), endgame('lucena')] }));
+    expect(kinds(steps)).toEqual([...Array(6).fill('new'), 'endgame', 'lesson']);
+    expect(steps.find(({ kind }) => kind === 'endgame')).toEqual({ kind: 'endgame', endgame: 'lucena' });
+    expect(count(plan(player({ reviews: [endgame('lucena', NOW + DAY)] })), 'endgame')).toBe(0);
+  });
+
   it('leaves out what is not due, and lines that no longer exist', () => {
     const steps = plan(player({ reviews: [puzzleReview('a', NOW + DAY), lineReview('italiensk', NOW + DAY), lineReview('borte')] }));
     expect(kinds(steps)).toEqual([...Array(6).fill('new'), 'position', 'lesson']);
