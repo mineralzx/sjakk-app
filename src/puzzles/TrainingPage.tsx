@@ -12,7 +12,7 @@ export function TrainingPage({ mode }: { mode: TrainingMode }) {
     return (
       <PuzzlePlayer
         key={task.number} puzzle={task.puzzle} back={href('puzzles')} title={title}
-        aside={mode.kind === 'recommended' && <span className="tag">{task.reason}</span>}
+        aside={mode.kind !== 'theme' && <span className="tag">{task.reason}</span>}
         onResult={record} onNext={next} note={ratingNote(change)}
       />
     );
@@ -24,7 +24,7 @@ export function TrainingPage({ mode }: { mode: TrainingMode }) {
       {status === 'empty' && (
         <>
           <Status tone="good" title="Ingenting å repetere nå" >
-            <p>Puzzles du bommer på, kommer tilbake her etter 1, 3, 7 og 21 dager.</p>
+            <p>Puzzles du bommer på, og feil fra partiene du gransker, kommer tilbake her etter 1, 3, 7 og 21 dager.</p>
           </Status>
           <a className="button primary" href={href('puzzles', 'anbefalt')}>Løs nye puzzles</a>
         </>

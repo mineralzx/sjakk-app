@@ -111,7 +111,7 @@ export function GameStep({ session: { play, startedAt }, nextLabel }: { session:
     if (reviewing) {
       return (
         <GameReview
-          game={{ moves: record.moves }} color={record.color} opponent={name} lead={resultText(record, name)} back={href()}
+          game={{ moves: record.moves }} gameId={record.id} color={record.color} opponent={name} lead={resultText(record, name)} back={href()}
           next={{ label: nextLabel, go }}
         />
       );

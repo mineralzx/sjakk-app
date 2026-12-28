@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { RepeatIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
 import { BoardLayout, MoveStepper, PageHeader, ProgressBar, Status } from '../app/ui.tsx';
 import { Board } from '../board/Board.tsx';
@@ -6,6 +7,7 @@ import type { PlayedMoves } from '../engine/engine.ts';
 import { getTheme } from '../puzzles/themes.ts';
 import { biggestMistakes, type Review, type ReviewedMove } from './analyse.ts';
 import { betterMove, comment, moveName, verdictName, winChances } from './comment.ts';
+import { useMistakes } from './useMistakes.ts';
 import { useReview } from './useReview.ts';
 import { isError, VERDICTS } from './verdict.ts';
 import { VerdictBadge } from './VerdictBadge.tsx';
@@ -14,9 +16,11 @@ import './review.css';
 
 interface GameReviewProps {
   game: PlayedMoves;
+  /** For saved games: the mistakes become puzzles. */
+  gameId?: string;
   /** The player's side. */
   color: 'w' | 'b';
-  /** The name of the bot. */
+  /** The name of the bot, or the other player. */
   opponent: string;
   lead: string;
   back: string;
@@ -28,8 +32,9 @@ interface GameReviewProps {
 
 /** Goes through a finished game: first an overview, then move by move. */
 export function GameReview(props: GameReviewProps) {
-  const { game, lead, back, next } = props;
+  const { game, gameId, color, opponent, lead, back, next } = props;
   const { review, progress, failed, retry } = useReview(game);
+  const mistakes = useMistakes(review, gameId, color, opponent);
   const [ply, setPly] = useState<number | null>(null);
   const walking = ply !== null;
   useEffect(() => {
@@ -37,7 +42,7 @@ export function GameReview(props: GameReviewProps) {
   }, [walking]);
 
   if (review && walking) return <Walk {...props} review={review} ply={ply} onPly={setPly} />;
-  if (review?.moves.length) return <Overview {...props} review={review} onPly={setPly} />;
+  if (review?.moves.length) return <Overview {...props} review={review} mistakes={mistakes} onPly={setPly} />;
   return (
     <div className="page">
       <PageHeader title="Partigransker" lead={lead} back={back} />
@@ -62,7 +67,11 @@ function highlightsOf(review: Review, color: 'w' | 'b'): ReviewedMove[] {
   return [...finds, ...biggestMistakes(review, color)].sort((a, b) => a.ply - b.ply);
 }
 
-function Overview({ review, color, opponent, lead, back, summary, next, onPly }: GameReviewProps & { review: Review; onPly: (ply: number) => void }) {
+function Overview({ review, mistakes, color, opponent, lead, back, summary, next, onPly }: GameReviewProps & {
+  review: Review;
+  mistakes: { working: boolean; count: number };
+  onPly: (ply: number) => void;
+}) {
   const { moves, accuracy } = review;
   const highlights = highlightsOf(review, color);
   const other = color === 'w' ? 'b' : 'w';
@@ -80,6 +89,13 @@ function Overview({ review, color, opponent, lead, back, summary, next, onPly }:
         <button type="button" className={next ? 'button' : 'button primary'} onClick={() => onPly(0)}>Se alle trekkene</button>
         {highlights[0] && <button type="button" className="button" onClick={() => onPly(highlights[0]!.ply)}>Høydepunktene</button>}
       </div>
+      {(mistakes.working || mistakes.count > 0) && (
+        <p className="own-mistakes" role="status">
+          <RepeatIcon />
+          {mistakes.working ? 'Ser etter feil du kan øve på …'
+            : `${mistakes.count === 1 ? 'Én feil' : `${mistakes.count} feil`} herfra kommer tilbake som ${mistakes.count === 1 ? 'puzzle' : 'puzzles'}, så du lærer av ${mistakes.count === 1 ? 'den' : 'dem'}.`}
+        </p>
+      )}
       <section className="win-section">
         <h2>Vinnersjansen din</h2>
         <WinChart moves={moves} color={color} highlights={highlights} onSelect={onPly} />

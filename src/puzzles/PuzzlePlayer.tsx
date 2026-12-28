@@ -24,8 +24,8 @@ interface PuzzlePlayerProps {
   back: string;
   title: string;
   aside?: ReactNode;
-  /** In a test there are no hints and no solution, only the next puzzle. */
-  test?: boolean;
+  /** In a test there are no hints and no solution, only what this says about the answer and then the next puzzle. */
+  test?: { right: string; wrong: string };
   onResult: (result: PuzzleResult) => void;
   onNext: () => void;
   nextLabel?: string;
@@ -73,8 +73,8 @@ export function PuzzlePlayer({ puzzle, back, title, aside, test, onResult, onNex
           </button>
         }
       >
-        {outcome ? <Status tone="good" title="Riktig!"><p>Neste blir litt vanskeligere.</p></Status>
-          : game.madeMistake ? <Status tone="bad" title="Ikke helt"><p>Neste blir litt lettere.</p></Status>
+        {outcome ? <Status tone="good" title="Riktig!"><p>{test.right}</p></Status>
+          : game.madeMistake ? <Status tone="bad" title="Ikke helt"><p>{test.wrong}</p></Status>
           : <Prompt game={game} color={color} />}
       </BoardLayout>
     );
@@ -117,11 +117,15 @@ function Explanation({ puzzle, outcome, note }: { puzzle: Puzzle; outcome: Outco
   const shown = outcome === 'shown';
   return (
     <Status tone={shown ? 'neutral' : 'good'} icon={shown ? <EyeIcon /> : undefined} title={TITLES[outcome]}>
-      <p><strong>{themes.map(({ name }) => name).join(' · ')}.</strong> {themes[0]?.explanation}</p>
-      <p className="meta">
-        {note && <>{note} · </>}Vanskelighetsgrad {puzzle.rating} ·{' '}
-        <a href={`https://lichess.org/training/${puzzle.id}`} target="_blank" rel="noreferrer">Se på Lichess</a>
-      </p>
+      {themes.length > 0 && <p><strong>{themes.map(({ name }) => name).join(' · ')}.</strong> {themes[0]!.explanation}</p>}
+      {puzzle.own ? (
+        <p>Dette er fra partiet ditt mot {puzzle.own.opponent}. Da spilte du {norwegianSan(puzzle.own.played)}.</p>
+      ) : (
+        <p className="meta">
+          {note && <>{note} · </>}Vanskelighetsgrad {puzzle.rating} ·{' '}
+          <a href={`https://lichess.org/training/${puzzle.id}`} target="_blank" rel="noreferrer">Se på Lichess</a>
+        </p>
+      )}
     </Status>
   );
 }
@@ -146,9 +150,10 @@ function Prompt({ game, color }: { game: ReturnType<typeof usePuzzlePlay>; color
     return <Status tone="good" title="Riktig, fortsett"><p>Finn det beste trekket.</p></Status>;
   }
   const inCheck = game.solver.lastMove?.san.includes('+');
+  const find = game.puzzle.own ? 'Finn et bedre trekk enn du spilte da.' : 'Finn det beste trekket.';
   return (
     <Status icon={<span className={`turn turn-${color}`} />} title={`Du spiller ${color === 'w' ? 'hvit' : 'svart'}`}>
-      <p>{!game.playersTurn ? 'Motstanderen flytter …' : inCheck ? 'Du står i sjakk. Finn det beste trekket.' : 'Finn det beste trekket.'}</p>
+      <p>{!game.playersTurn ? 'Motstanderen flytter …' : inCheck ? `Du står i sjakk. ${find}` : find}</p>
     </Status>
   );
 }

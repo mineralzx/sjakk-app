@@ -72,11 +72,12 @@ export function usePuzzlePlay(puzzle: Puzzle, onResult: (result: PuzzleResult) =
     report('failed');
   }
 
-  const line = useMemo(() => solutionLine(puzzle), [puzzle]);
+  // A solved puzzle shows the player's own moves: another mate, for example, is just as right.
+  const line = useMemo(() => solutionLine(solver.solved ? { ...puzzle, moves: solver.played } : puzzle), [puzzle, solver.solved]);
   const expected = !outcome && isPlayersTurn(solver) ? expectedMove(solver) : null;
 
   return {
-    solver, outcome, wrongMove, madeMistake, line, reviewStep, setReviewStep, hintLevel,
+    puzzle, solver, outcome, wrongMove, madeMistake, line, reviewStep, setReviewStep, hintLevel,
     hintSquares: expected ? [expected.slice(0, 2), expected.slice(2, 4)].slice(0, hintLevel) : [],
     playersTurn: expected !== null,
     move, hint, showSolution,

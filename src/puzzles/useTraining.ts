@@ -19,20 +19,27 @@ interface Task {
 
 const RECENT = 1000;
 
+/** Those the player has had lately, and those that come back by themselves. */
+export function seenPuzzles(): string[] {
+  const { attempts, reviews } = getData();
+  return [...attempts.slice(-RECENT).map(({ puzzleId }) => puzzleId), ...reviews.flatMap((r) => (r.kind === 'puzzle' ? [r.puzzle.id] : []))];
+}
+
+export const repeatReason = ({ own }: Puzzle) => (own ? 'Fra partiet ditt' : 'Repetisjon');
+
 /** Null when there is nothing left to repeat. */
 async function nextTask(mode: TrainingMode): Promise<Omit<Task, 'number'> | null> {
-  const { ratings, reviews, attempts } = getData();
+  const { ratings, reviews } = getData();
   if (mode.kind === 'mistakes') {
     const review = dueReviews(reviews, Date.now()).find((r) => r.kind === 'puzzle');
-    return review?.kind === 'puzzle' ? { puzzle: review.puzzle, reason: 'Repetisjon' } : null;
+    return review?.kind === 'puzzle' ? { puzzle: review.puzzle, reason: repeatReason(review.puzzle) } : null;
   }
   const next = mode.kind === 'recommended'
     ? chooseNext(ratings, reviews, Date.now())
     : { kind: 'level' as const, theme: mode.theme, target: targetPuzzleRating(themeRating(ratings, mode.theme)) };
-  if (next.kind === 'review') return { puzzle: next.review.puzzle, reason: 'Repetisjon' };
-  const recent = [...attempts.slice(-RECENT).map((a) => a.puzzleId), ...reviews.flatMap((r) => (r.kind === 'puzzle' ? [r.puzzle.id] : []))];
+  if (next.kind === 'review') return { puzzle: next.review.puzzle, reason: repeatReason(next.review.puzzle) };
   return {
-    puzzle: await findPuzzle(next.target, next.theme, recent),
+    puzzle: await findPuzzle(next.target, next.theme, seenPuzzles()),
     reason: next.kind === 'weak' ? 'Noe du bør øve på' : 'På ditt nivå',
   };
 }
