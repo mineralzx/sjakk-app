@@ -155,3 +155,26 @@ test('fits the screen without sideways scrolling', async ({ page }) => {
   const actions = (await page.getByRole('button', { name: 'Vis løsning' }).boundingBox())!;
   expect(actions.y + actions.height).toBeLessThanOrEqual(page.viewportSize()!.height);
 });
+
+test('counts how many puzzles the player solves in a row, and keeps the record', async ({ page }) => {
+  await page.route('**/puzzles/index.json', (route) => route.fulfill({ json: { ...index, buckets: [{ ...index.buckets[0], count: 9 }] } }));
+  await page.route('**/puzzles/0400.json', (route) => route.fulfill({ json: Array.from({ length: 9 }, (_, i) => ({ ...TWO_MATES, id: `mates${i}` })) }));
+  await page.goto('./#/puzzles');
+  await page.getByRole('link', { name: /Puzzle-rekke/ }).click();
+  await expect(page.getByText('Du har ingen rekord ennå')).toBeVisible();
+  await page.getByRole('button', { name: 'Start' }).click();
+  for (let solved = 1; solved <= 2; solved++) {
+    await expect(page.getByText('Finn det beste trekket.')).toBeVisible();
+    await tapMove(page, 'b1', 'b8');
+    await expect(page.getByText('Neste blir litt vanskeligere.')).toBeVisible();
+    await expect(page.locator('.streak-tag')).toHaveText(String(solved)); // The next puzzle comes by itself.
+  }
+  await expect(page.getByText('Finn det beste trekket.')).toBeVisible();
+  await tapMove(page, 'b1', 'b7');
+  await expect(page.getByText('Der stoppet rekken.')).toBeVisible();
+  await expect(page.getByText('Ny rekord: 2!')).toBeVisible();
+
+  await page.goto('./#/puzzles');
+  await page.reload();
+  await expect(page.getByText('Rekorden din er 2 på rad')).toBeVisible();
+});

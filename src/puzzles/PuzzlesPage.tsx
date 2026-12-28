@@ -1,13 +1,13 @@
 import { themeRating } from '../adaptive/ratings.ts';
 import { dueReviews } from '../adaptive/repetition.ts';
-import { RepeatIcon, TargetIcon } from '../app/icons.tsx';
+import { FlameIcon, RepeatIcon, TargetIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
 import { useData } from '../app/store.ts';
 import { LinkCard, PageHeader } from '../app/ui.tsx';
 import { THEMES } from './themes.ts';
 
 export function PuzzlesPage() {
-  const { ratings, reviews } = useData();
+  const { ratings, reviews, records } = useData();
   const due = dueReviews(reviews, Date.now()).filter(({ kind }) => kind === 'puzzle').length;
   return (
     <div className="page">
@@ -21,6 +21,9 @@ export function PuzzlesPage() {
       </a>
       <LinkCard href={href('puzzles', 'repeter')} icon={<RepeatIcon />} title="Repeter feil" badge={due || undefined}>
         {due ? `${due} ${due === 1 ? 'puzzle er klar' : 'puzzles er klare'} i dag` : 'Ingenting å repetere i dag'}
+      </LinkCard>
+      <LinkCard href={href('puzzles', 'rekke')} icon={<FlameIcon />} title="Puzzle-rekke">
+        {records.puzzleStreak ? `Rekorden din er ${records.puzzleStreak} på rad` : 'Hvor mange klarer du på rad?'}
       </LinkCard>
       <h2>Velg tema</h2>
       <ul className="theme-grid">

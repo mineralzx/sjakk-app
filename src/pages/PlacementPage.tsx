@@ -20,6 +20,8 @@ const CHOICES: { id: Experience; piece: string; name: string; text: string }[] =
   { id: 'often', piece: 'Q', name: 'Spiller mye', text: 'Spiller ofte eller i klubb' },
 ];
 
+const TEXTS = { right: 'Neste blir litt vanskeligere.', wrong: 'Neste blir litt lettere.' };
+
 interface Test {
   experience: Experience;
   start: Rating;
@@ -86,7 +88,7 @@ export function PlacementPage() {
   const number = test.answers.findIndex((a) => a.puzzle.id === test.puzzle.id) + 1 || test.answers.length + 1;
   return (
     <PuzzlePlayer
-      key={test.puzzle.id} test puzzle={test.puzzle} back={href()} title="Nivåtest"
+      key={test.puzzle.id} test={TEXTS} puzzle={test.puzzle} back={href()} title="Nivåtest"
       aside={<><ProgressBar value={number - 1} max={PLACEMENT_LENGTH} label="Hvor langt du er kommet" /><span className="tag">{number} av {PLACEMENT_LENGTH}</span></>}
       onResult={(result) => {
         if (test.answers.some((a) => a.puzzle.id === test.puzzle.id)) return;
