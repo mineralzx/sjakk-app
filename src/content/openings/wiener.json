@@ -154,7 +154,7 @@
         },
         {
           "move": "c7c6",
-          "why": "Gir dronningen et felt på c7 og tar kontroll over d5."
+          "why": "Får bonden bort fra c7, der den var truet, og tar kontroll over d5."
         },
         {
           "move": "e1c1",
@@ -365,7 +365,7 @@
     {
       "id": "dronningen-til-g4",
       "name": "Dronningen til g4",
-      "text": "Spiller svart ...Lc5 i stedet for ...Sf6 i tredje trekk, kan dronningen gå til g4. Da ser ...Df6 naturlig ut, men det taper. Svart klarer seg med ...Kf8.",
+      "text": "Spiller svart ...Lc5 i stedet for ...Sf6 i tredje trekk, kan dronningen gå til g4. Da ser ...Df6 naturlig ut, men det er en feil. Svart klarer seg bedre med ...g6.",
       "winner": "w",
       "moves": [
         {

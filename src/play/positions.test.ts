@@ -24,7 +24,7 @@ describe.each([...CHOSEN, ...AFTER_OPENINGS].map((position) => [position.id, pos
   it('is as good for the player as it says', async () => {
     const game = new Chess(fen);
     expect(game.isGameOver()).toBe(false);
-    const { lines } = await engine.search(fen, { depth: 14, movetime: 1500 });
+    const { lines } = await engine.search(fen, { depth: 14 });
     const chance = winChance(game.turn() === color ? lines[0]!.score : flip(lines[0]!.score));
     expect(chance).toBeGreaterThanOrEqual(RANGE[goal][0]);
     expect(chance).toBeLessThanOrEqual(RANGE[goal][1]);
