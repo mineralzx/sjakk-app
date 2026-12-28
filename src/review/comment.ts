@@ -27,7 +27,7 @@ export function comment(move: ReviewedMove, player: string | null): string {
   switch (move.verdict) {
     case 'brilliant': return `${player ? `${player} ga fra seg` : 'Du ga fra deg'} materiale, og det var helt riktig.`;
     case 'great': return 'Det eneste gode trekket. Alle andre var klart dårligere.';
-    case 'book': return `Kjent åpningsteori: ${move.opening}.`;
+    case 'book': return move.opening ? `Kjent åpningsteori: ${move.opening}.` : 'Kjent åpningsteori.';
     case 'best': return 'Stockfish ville spilt det samme.';
     default: return better && loss >= 1 ? `Et godt trekk. Stockfish liker ${better} enda litt bedre.` : 'Et godt trekk, like bra som valget til Stockfish.';
   }

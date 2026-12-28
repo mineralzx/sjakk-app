@@ -426,5 +426,101 @@
       "channel": "Hanging Pawns",
       "url": "https://www.youtube.com/watch?v=mND6TK5dSKQ"
     }
+  ],
+  "wiener": [
+    {
+      "title": "WIN WITH 1. E4 | The Vienna Gambit",
+      "channel": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=JVxENCPcCjU"
+    },
+    {
+      "title": "The Vienna Game: Ideas, Principles and Common Variations · Chess Openings",
+      "channel": "Hanging Pawns",
+      "url": "https://www.youtube.com/watch?v=FV67KSxkJQw"
+    }
+  ],
+  "skotsk": [
+    {
+      "title": "A Magical Chess Opening for ALL Levels",
+      "channel": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=LdqbaqdHkPE"
+    },
+    {
+      "title": "Scotch Game Basics - Main Lines, Ideas, Traps",
+      "channel": "Chess Vibes",
+      "url": "https://www.youtube.com/watch?v=af8Air9_kKY"
+    }
+  ],
+  "spansk": [
+    {
+      "title": "Ruy Lopez - Ideas, Principles and Common Variations ⎸Chess Openings",
+      "channel": "Hanging Pawns",
+      "url": "https://www.youtube.com/watch?v=GFWI3gkizZg"
+    },
+    {
+      "title": "Ruy Lopez Basics - Main Lines, Ideas, Traps",
+      "channel": "Chess Vibes",
+      "url": "https://www.youtube.com/watch?v=7xqmsvniunw"
+    }
+  ],
+  "engelsk": [
+    {
+      "title": "How to play the English Opening | 10-Minute Chess Openings",
+      "channel": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=va0s92praEM"
+    },
+    {
+      "title": "Introduction to the English Opening",
+      "channel": "Hanging Pawns",
+      "url": "https://www.youtube.com/watch?v=3aedSwUI9UU"
+    }
+  ],
+  "skandinavisk": [
+    {
+      "title": "CRUSH People with the Scandinavian Defense!",
+      "channel": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=Up9c5bbMJvE"
+    },
+    {
+      "title": "Scandinavian Defense | Ideas, Principles and Common Variations",
+      "channel": "Hanging Pawns",
+      "url": "https://www.youtube.com/watch?v=Wpd8jcVKcJw"
+    }
+  ],
+  "fransk": [
+    {
+      "title": "Learn the French Defense | 10-Minute Chess Openings",
+      "channel": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=5pec-u6PSvA"
+    },
+    {
+      "title": "Introduction to the French Defense ⎸Chess Openings",
+      "channel": "Hanging Pawns",
+      "url": "https://www.youtube.com/watch?v=pig559oP5OM"
+    }
+  ],
+  "avslatt-dronninggambit": [
+    {
+      "title": "Introduction to the Queen’s Gambit Declined",
+      "channel": "Hanging Pawns",
+      "url": "https://www.youtube.com/watch?v=CMy65JeSShw"
+    },
+    {
+      "title": "Queen's Gambit Declined Repertoire for Black",
+      "channel": "Hanging Pawns",
+      "url": "https://www.youtube.com/watch?v=Vs78ZWvoB2U"
+    }
+  ],
+  "slavisk": [
+    {
+      "title": "Learn the Slav Defense | 10-Minute Chess Openings",
+      "channel": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=cs54KXnGc-0"
+    },
+    {
+      "title": "Introduction to the Slav Defense",
+      "channel": "Hanging Pawns",
+      "url": "https://www.youtube.com/watch?v=9RXEvHZmbZU"
+    }
   ]
 }

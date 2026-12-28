@@ -3,7 +3,7 @@ import { href } from '../app/router.ts';
 import { useData } from '../app/store.ts';
 import { LinkCard, PageHeader } from '../app/ui.tsx';
 import { PieceImage } from '../board/pieces.tsx';
-import { OPENINGS, recommendedOpenings } from './openings.ts';
+import { answerTo, OPENINGS, recommendedOpenings } from './openings.ts';
 import { countPractised, dueLines } from './schedule.ts';
 import type { Opening } from './types.ts';
 import './openings.css';
@@ -25,6 +25,7 @@ export function OpeningsPage() {
       >
         {opening.summary}
         <span className="opening-facts">
+          {opening.color === 'b' && <span>Mot {answerTo(opening)}</span>}
           {showLevel && <span>Passer fra rating {opening.level}</span>}
           <span>{own.practised} av {own.total} linjer øvd</span>
           {ready > 0 && <strong>{ready} klar i dag</strong>}
@@ -32,6 +33,16 @@ export function OpeningsPage() {
       </LinkCard>
     );
   };
+
+  const byColor = (openings: Opening[], showLevel: boolean) => (['w', 'b'] as const).map((color) => {
+    const own = openings.filter((opening) => opening.color === color);
+    return own.length > 0 && (
+      <section key={color} className="opening-group">
+        <h3>{color === 'w' ? 'Når du har hvit' : 'Når du har svart'}</h3>
+        {own.map((opening) => card(opening, showLevel))}
+      </section>
+    );
+  });
 
   return (
     <div className="page">
@@ -43,16 +54,11 @@ export function OpeningsPage() {
         {due.length ? `${due.length} ${due.length === 1 ? 'linje er klar' : 'linjer er klare'} i dag` : 'Ingenting å repetere i dag'}
       </LinkCard>
       <h2>Anbefalt for deg</h2>
-      {(['w', 'b'] as const).map((color) => (
-        <section key={color} className="opening-group">
-          <h3>{color === 'w' ? 'Når du har hvit' : 'Når du har svart'}</h3>
-          {recommended.filter((opening) => opening.color === color).map((opening) => card(opening, false))}
-        </section>
-      ))}
+      {byColor(recommended, false)}
       {others.length > 0 && (
         <>
           <h2>Flere åpninger</h2>
-          <div className="opening-group">{others.map((opening) => card(opening, true))}</div>
+          {byColor(others, true)}
         </>
       )}
     </div>

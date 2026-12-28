@@ -1,0 +1,517 @@
+{
+  "id": "slavisk",
+  "name": "Slavisk",
+  "color": "b",
+  "level": 1200,
+  "summary": "Støtt d5 med c-bonden, og få løperen ut på f5.",
+  "idea": "Du dekker d5 med c6 i stedet for e6. Da er løperen på c8 ikke stengt inne, og den kan gå til f5. Bonden på c6 gjør det også mulig å slå på c4 og støtte bonden med b5. Du står solid og har få svakheter.",
+  "plans": [
+    "Få løperen til f5 eller g4 før du spiller e6.",
+    "Har du slått på c4, bruker hvit tid på å ta tilbake. Bruk den tiden til å få ut brikkene.",
+    "Har hvit spilt a4, er b4 et godt felt for løperen eller en springer.",
+    "Når brikkene er ute, spiller du c5 eller e5 for å få mer plass."
+  ],
+  "lines": [
+    {
+      "id": "hovedlinjen",
+      "name": "Hovedlinjen",
+      "text": "Du slår på c4 og får løperen ut på f5 mens hvit tar bonden tilbake.",
+      "moves": [
+        {
+          "move": "d2d4"
+        },
+        {
+          "move": "d7d5",
+          "why": "Stopper e4 og tar din del av sentrum."
+        },
+        {
+          "move": "c2c4",
+          "why": "Angriper d5."
+        },
+        {
+          "move": "c7c6",
+          "why": "Dekker d5 uten å stenge for løperen på c8."
+        },
+        {
+          "move": "g1f3"
+        },
+        {
+          "move": "g8f6",
+          "why": "Dekker d5 en gang til."
+        },
+        {
+          "move": "b1c3"
+        },
+        {
+          "move": "d5c4",
+          "why": "Slår nå, siden du kan støtte bonden med b5."
+        },
+        {
+          "move": "a2a4",
+          "why": "Stopper b5."
+        },
+        {
+          "move": "c8f5",
+          "why": "Får løperen ut før du spiller e6."
+        },
+        {
+          "move": "e2e3"
+        },
+        {
+          "move": "e7e6",
+          "why": "Åpner for løperen på f8."
+        },
+        {
+          "move": "f1c4"
+        },
+        {
+          "move": "f8b4",
+          "why": "Bruker feltet som ble svakt da hvit spilte a4."
+        },
+        {
+          "move": "e1g1"
+        },
+        {
+          "move": "b8d7",
+          "why": "Får ut den siste springeren."
+        },
+        {
+          "move": "d1e2",
+          "why": "Gjør klar til e4."
+        },
+        {
+          "move": "f5g6",
+          "why": "Går unna før e4 kommer."
+        },
+        {
+          "move": "e3e4"
+        },
+        {
+          "move": "e8g8",
+          "why": "Kongen er trygg. Senere kan du angripe sentrum med c5 eller e5."
+        }
+      ]
+    },
+    {
+      "id": "bytte",
+      "name": "Byttevarianten",
+      "text": "Hvit bytter på d5, og bøndene står likt på begge sider. Få brikkene ut på de samme feltene som hvit, og pass på c6.",
+      "moves": [
+        {
+          "move": "d2d4"
+        },
+        {
+          "move": "d7d5",
+          "why": "Stopper e4 og tar din del av sentrum."
+        },
+        {
+          "move": "c2c4",
+          "why": "Angriper d5."
+        },
+        {
+          "move": "c7c6",
+          "why": "Dekker d5 uten å stenge for løperen på c8."
+        },
+        {
+          "move": "c4d5"
+        },
+        {
+          "move": "c6d5",
+          "why": "Tar tilbake med c-bonden."
+        },
+        {
+          "move": "b1c3"
+        },
+        {
+          "move": "g8f6",
+          "why": "Får ut springeren og dekker d5."
+        },
+        {
+          "move": "c1f4"
+        },
+        {
+          "move": "b8c6",
+          "why": "Får ut den andre springeren."
+        },
+        {
+          "move": "e2e3"
+        },
+        {
+          "move": "c8f5",
+          "why": "Får løperen ut før du spiller e6."
+        },
+        {
+          "move": "g1f3"
+        },
+        {
+          "move": "e7e6",
+          "why": "Støtter d5 og åpner for løperen på f8."
+        },
+        {
+          "move": "f1b5",
+          "why": "Legger press på springeren på c6."
+        },
+        {
+          "move": "f6d7",
+          "why": "Hjelper springeren på c6."
+        },
+        {
+          "move": "e1g1"
+        },
+        {
+          "move": "f8e7",
+          "why": "Gjør klar til rokade."
+        }
+      ]
+    },
+    {
+      "id": "rolig",
+      "name": "Rolig med e3",
+      "text": "Hvit stenger inne sin egen løper på c1, mens du får din ut på f5. Bytter hvit den mot en springer, får tårnet ditt en linje.",
+      "moves": [
+        {
+          "move": "d2d4"
+        },
+        {
+          "move": "d7d5",
+          "why": "Stopper e4 og tar din del av sentrum."
+        },
+        {
+          "move": "c2c4",
+          "why": "Angriper d5."
+        },
+        {
+          "move": "c7c6",
+          "why": "Dekker d5 uten å stenge for løperen på c8."
+        },
+        {
+          "move": "g1f3"
+        },
+        {
+          "move": "g8f6",
+          "why": "Dekker d5 en gang til."
+        },
+        {
+          "move": "e2e3"
+        },
+        {
+          "move": "c8f5",
+          "why": "Nå er det trygt å få ut løperen."
+        },
+        {
+          "move": "b1c3"
+        },
+        {
+          "move": "e7e6",
+          "why": "Støtter d5 og åpner for løperen på f8."
+        },
+        {
+          "move": "f3h4",
+          "why": "Går etter løperen på f5."
+        },
+        {
+          "move": "f5g6",
+          "why": "Lar hvit bytte. Du vil ta tilbake med h-bonden."
+        },
+        {
+          "move": "h4g6"
+        },
+        {
+          "move": "h7g6",
+          "why": "Tårnet på h8 får en halvåpen linje mot h2."
+        },
+        {
+          "move": "f1d3"
+        },
+        {
+          "move": "b8d7",
+          "why": "Får ut den siste springeren."
+        },
+        {
+          "move": "e1g1"
+        },
+        {
+          "move": "f8d6",
+          "why": "Løperen og tårnet peker begge mot h2."
+        }
+      ]
+    },
+    {
+      "id": "geller-gambit",
+      "name": "Geller-gambiten",
+      "text": "Hvit gir bonden på c4 for et stort sentrum. Hold på den, og sett løperen på b7.",
+      "moves": [
+        {
+          "move": "d2d4"
+        },
+        {
+          "move": "d7d5",
+          "why": "Stopper e4 og tar din del av sentrum."
+        },
+        {
+          "move": "c2c4",
+          "why": "Angriper d5."
+        },
+        {
+          "move": "c7c6",
+          "why": "Dekker d5 uten å stenge for løperen på c8."
+        },
+        {
+          "move": "g1f3"
+        },
+        {
+          "move": "g8f6",
+          "why": "Dekker d5 en gang til."
+        },
+        {
+          "move": "b1c3"
+        },
+        {
+          "move": "d5c4",
+          "why": "Slår nå, siden du kan støtte bonden med b5."
+        },
+        {
+          "move": "e2e4",
+          "why": "Tar hele sentrum i stedet for å ta bonden tilbake."
+        },
+        {
+          "move": "b7b5",
+          "why": "Støtter bonden på c4."
+        },
+        {
+          "move": "e4e5"
+        },
+        {
+          "move": "f6d5",
+          "why": "Springeren står godt midt på brettet."
+        },
+        {
+          "move": "a2a4",
+          "why": "Angriper b5."
+        },
+        {
+          "move": "e7e6",
+          "why": "Støtter springeren og åpner for løperen på f8."
+        },
+        {
+          "move": "a4b5"
+        },
+        {
+          "move": "d5c3",
+          "why": "Bytter springerne før du tar tilbake på b5."
+        },
+        {
+          "move": "b2c3"
+        },
+        {
+          "move": "c6b5",
+          "why": "Tar tilbake. Du er fortsatt en bonde foran."
+        },
+        {
+          "move": "f3g5"
+        },
+        {
+          "move": "c8b7",
+          "why": "Tar den lange diagonalen og stopper Df3."
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "name": "Hvit spiller London",
+      "text": "Mot Lf4 gjør du det samme selv. Løperen går til f5, og du kan bytte begge løperne.",
+      "moves": [
+        {
+          "move": "d2d4"
+        },
+        {
+          "move": "d7d5",
+          "why": "Stopper e4 og tar din del av sentrum."
+        },
+        {
+          "move": "c1f4"
+        },
+        {
+          "move": "g8f6",
+          "why": "Får ut springeren og tar kontroll over e4."
+        },
+        {
+          "move": "e2e3"
+        },
+        {
+          "move": "c8f5",
+          "why": "Samme idé som hvit: løperen ut før du spiller e6."
+        },
+        {
+          "move": "g1f3"
+        },
+        {
+          "move": "e7e6",
+          "why": "Støtter d5 og åpner for løperen på f8."
+        },
+        {
+          "move": "f1d3",
+          "why": "Tilbyr løperbytte."
+        },
+        {
+          "move": "f5d3",
+          "why": "Bytter, så hvits løper ikke får peke mot h7."
+        },
+        {
+          "move": "d1d3"
+        },
+        {
+          "move": "f8d6",
+          "why": "Tilbyr å bytte den andre løperen også."
+        },
+        {
+          "move": "f4d6"
+        },
+        {
+          "move": "d8d6",
+          "why": "Tar tilbake med dronningen i sentrum."
+        },
+        {
+          "move": "b1d2"
+        },
+        {
+          "move": "e8g8",
+          "why": "Får kongen i sikkerhet."
+        },
+        {
+          "move": "e1g1"
+        },
+        {
+          "move": "c7c5",
+          "why": "Angriper d4 og tar din del av sentrum."
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "for-tidlig-lf5",
+      "name": "For tidlig Lf5",
+      "text": "Etter 4.Sc3 slår du på c4 før løperen går ut. Setter du den på f5 med en gang, mangler b7 og d5 en forsvarer, og hvit angriper begge med Db3.",
+      "winner": "w",
+      "moves": [
+        {
+          "move": "d2d4"
+        },
+        {
+          "move": "d7d5"
+        },
+        {
+          "move": "c2c4"
+        },
+        {
+          "move": "c7c6"
+        },
+        {
+          "move": "g1f3"
+        },
+        {
+          "move": "g8f6"
+        },
+        {
+          "move": "b1c3",
+          "why": "Legger mer press på d5."
+        },
+        {
+          "move": "c8f5",
+          "why": "For tidlig."
+        },
+        {
+          "move": "c4d5",
+          "why": "Bytter bort bonden på c6."
+        },
+        {
+          "move": "c6d5"
+        },
+        {
+          "move": "d1b3",
+          "why": "Angriper både b7 og d5."
+        },
+        {
+          "move": "b7b6",
+          "why": "Dekker b7, men svekker feltene på dronningsiden."
+        },
+        {
+          "move": "e2e4",
+          "why": "Åpner sentrum før svart har rokert."
+        },
+        {
+          "move": "d5e4"
+        },
+        {
+          "move": "f3e5",
+          "why": "Truer matt på f7."
+        },
+        {
+          "move": "e7e6",
+          "why": "Stenger for dronningen."
+        },
+        {
+          "move": "f1b5",
+          "why": "Sjakk, og svart får ikke dekket alt på en gang."
+        }
+      ]
+    },
+    {
+      "id": "springeren-paa-e4",
+      "name": "Springeren på e4",
+      "text": "Du kan støtte bonden på c4 med b5. Jager hvit den med a4, svarer du b4. Da må springeren på c3 flytte seg, og e4 er feil felt.",
+      "winner": "b",
+      "moves": [
+        {
+          "move": "d2d4"
+        },
+        {
+          "move": "d7d5"
+        },
+        {
+          "move": "c2c4"
+        },
+        {
+          "move": "c7c6"
+        },
+        {
+          "move": "g1f3"
+        },
+        {
+          "move": "g8f6"
+        },
+        {
+          "move": "b1c3"
+        },
+        {
+          "move": "d5c4",
+          "why": "Tar bonden på c4."
+        },
+        {
+          "move": "e2e3"
+        },
+        {
+          "move": "b7b5",
+          "why": "Støtter bonden på c4."
+        },
+        {
+          "move": "a2a4",
+          "why": "Angriper b5."
+        },
+        {
+          "move": "b5b4",
+          "why": "Går videre og angriper springeren."
+        },
+        {
+          "move": "c3e4",
+          "why": "Feilen. Springeren på f6 dekker e4."
+        },
+        {
+          "move": "f6e4",
+          "why": "Tar springeren gratis."
+        }
+      ]
+    }
+  ]
+}

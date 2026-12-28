@@ -1,0 +1,420 @@
+{
+  "id": "wiener",
+  "name": "Wienerpartiet",
+  "color": "w",
+  "level": 800,
+  "summary": "Få ut springeren først, og angrip sentrum med f4.",
+  "idea": "Med Sc3 dekker du e4 før noe annet. Springeren på g1 venter, så f-bonden er fri til å gå til f4 og angripe e5. Slår svart på f4, jager du springeren på f6 med e5. Svarer svart med ...d5, får tårnet ditt en åpen f-linje. Mot ...Sc6 og ...Lc5 velger du en roligere oppstilling.",
+  "plans": [
+    "Rokér kort når f-linjen er åpen. Da står tårnet på f1 rett mot svarts kongefløy.",
+    "Flytt dronningen til e1 og videre til g3 når du vil angripe kongen.",
+    "Spill d4 så snart det passer. Da slipper løperen på c1 ut, og du får et bredt sentrum.",
+    "Slår svart på f4, har du god tid til å ta bonden tilbake. Få ut brikkene først."
+  ],
+  "lines": [
+    {
+      "id": "gambit",
+      "name": "Wienergambiten",
+      "text": "Hovedlinjen. Svart slår tilbake med ...d5, og du får åpen f-linje og raskt spill for brikkene.",
+      "moves": [
+        {
+          "move": "e2e4",
+          "why": "Tar plass i sentrum og åpner for løperen på f1."
+        },
+        {
+          "move": "e7e5"
+        },
+        {
+          "move": "b1c3",
+          "why": "Dekker e4 og lar f-bonden være fri til å gå fram."
+        },
+        {
+          "move": "g8f6",
+          "why": "Får ut springeren og gjør klar til ...d5."
+        },
+        {
+          "move": "f2f4",
+          "why": "Angriper e5. Slår svart, kommer e5 med angrep på springeren."
+        },
+        {
+          "move": "d7d5",
+          "why": "Det beste svaret. Svart slår tilbake i sentrum med en gang."
+        },
+        {
+          "move": "f4e5",
+          "why": "Tar bonden og angriper springeren på f6."
+        },
+        {
+          "move": "f6e4",
+          "why": "Springeren hopper inn i sentrum, støttet av bonden på d5."
+        },
+        {
+          "move": "g1f3",
+          "why": "Får ut springeren og stopper ...Dh4+."
+        },
+        {
+          "move": "f8e7"
+        },
+        {
+          "move": "d2d4",
+          "why": "Støtter e5 og åpner for løperen på c1."
+        },
+        {
+          "move": "e8g8"
+        },
+        {
+          "move": "f1d3",
+          "why": "Angriper springeren på e4 og sikter mot h7."
+        },
+        {
+          "move": "f7f5",
+          "why": "Dekker springeren på e4."
+        },
+        {
+          "move": "e5f6",
+          "why": "Slår i forbifarten, så springeren på e4 mister støtten fra f5."
+        },
+        {
+          "move": "e7f6"
+        },
+        {
+          "move": "e1g1",
+          "why": "Kongen er trygg, og tårnet står på den åpne f-linjen."
+        }
+      ]
+    },
+    {
+      "id": "svart-slar-f4",
+      "name": "Svart slår på f4",
+      "text": "Slår svart på f4, går e-bonden videre og springeren må hjem igjen. Du får tid til å bygge et stort sentrum.",
+      "moves": [
+        {
+          "move": "e2e4",
+          "why": "Tar plass i sentrum og åpner for løperen på f1."
+        },
+        {
+          "move": "e7e5"
+        },
+        {
+          "move": "b1c3",
+          "why": "Dekker e4 og lar f-bonden være fri til å gå fram."
+        },
+        {
+          "move": "g8f6",
+          "why": "Får ut springeren og gjør klar til ...d5."
+        },
+        {
+          "move": "f2f4",
+          "why": "Angriper e5. Slår svart, kommer e5 med angrep på springeren."
+        },
+        {
+          "move": "e5f4",
+          "why": "Tar bonden, men gir deg tid i sentrum."
+        },
+        {
+          "move": "e4e5",
+          "why": "Jager springeren. Alle andre felt enn g8 er dekket."
+        },
+        {
+          "move": "f6g8"
+        },
+        {
+          "move": "g1f3",
+          "why": "Stopper ...Dh4+ og får ut en brikke til."
+        },
+        {
+          "move": "d7d6",
+          "why": "Angriper e5."
+        },
+        {
+          "move": "d2d4",
+          "why": "Støtter e5 og åpner for løperen, som nå ser mot f4."
+        },
+        {
+          "move": "d6e5"
+        },
+        {
+          "move": "d1e2",
+          "why": "Binder e-bonden til kongen, så du får bonden tilbake."
+        },
+        {
+          "move": "f8e7",
+          "why": "Setter løperen imellom."
+        },
+        {
+          "move": "e2e5",
+          "why": "Tar bonden, og dronningen står godt i midten."
+        },
+        {
+          "move": "g8f6"
+        },
+        {
+          "move": "c1f4",
+          "why": "Tar den andre bonden også. Løperen og dronningen peker begge mot c7."
+        },
+        {
+          "move": "c7c6",
+          "why": "Gir dronningen et felt på c7 og tar kontroll over d5."
+        },
+        {
+          "move": "e1c1",
+          "why": "Kongen er trygg, og tårnet støtter d4."
+        }
+      ]
+    },
+    {
+      "id": "springer-c6",
+      "name": "Svart spiller ...Sc6",
+      "text": "Her venter du med f4. Sett løperen på c4, dekk sentrum med d3 og bytt til deg den sterke løperen på c5.",
+      "moves": [
+        {
+          "move": "e2e4",
+          "why": "Tar plass i sentrum og åpner for løperen på f1."
+        },
+        {
+          "move": "e7e5"
+        },
+        {
+          "move": "b1c3",
+          "why": "Dekker e4 og lar f-bonden være fri til å gå fram."
+        },
+        {
+          "move": "b8c6",
+          "why": "Dekker e5 først."
+        },
+        {
+          "move": "f1c4",
+          "why": "Legger press på f7 og gjør klar til rokade."
+        },
+        {
+          "move": "g8f6"
+        },
+        {
+          "move": "d2d3",
+          "why": "Dekker e4. Ellers kan svart slå på e4 og få brikken tilbake med gaffelen ...d5."
+        },
+        {
+          "move": "f8c5"
+        },
+        {
+          "move": "g1f3",
+          "why": "Får ut den andre springeren og angriper e5."
+        },
+        {
+          "move": "d7d6"
+        },
+        {
+          "move": "c3a4",
+          "why": "Går etter løperen på c5, den beste angrepsbrikken til svart."
+        },
+        {
+          "move": "c5b6"
+        },
+        {
+          "move": "a4b6",
+          "why": "Bytter springeren mot løperen. Nå har bare du begge løperne."
+        },
+        {
+          "move": "a7b6"
+        },
+        {
+          "move": "e1g1",
+          "why": "Får kongen i sikkerhet og tårnet i spill."
+        },
+        {
+          "move": "e8g8"
+        },
+        {
+          "move": "c2c3",
+          "why": "Holder springeren på c6 unna b4 og d4, og gjør klar til d4."
+        }
+      ]
+    },
+    {
+      "id": "loper-c5",
+      "name": "Svart spiller ...Lc5",
+      "text": "Svart setter løperen på c5 først. Da er f4 vanskeligere, så du åpner sentrum med d4 i stedet.",
+      "moves": [
+        {
+          "move": "e2e4",
+          "why": "Tar plass i sentrum og åpner for løperen på f1."
+        },
+        {
+          "move": "e7e5"
+        },
+        {
+          "move": "b1c3",
+          "why": "Dekker e4 og lar f-bonden være fri til å gå fram."
+        },
+        {
+          "move": "f8c5",
+          "why": "Sikter mot f2 og gjør f4 risikabelt."
+        },
+        {
+          "move": "g1f3",
+          "why": "Angriper e5 og får ut en brikke."
+        },
+        {
+          "move": "d7d6",
+          "why": "Dekker e5."
+        },
+        {
+          "move": "d2d4",
+          "why": "Angriper både e5 og løperen på c5."
+        },
+        {
+          "move": "e5d4"
+        },
+        {
+          "move": "f3d4",
+          "why": "Tar tilbake og får en sterk springer i midten."
+        },
+        {
+          "move": "g8f6"
+        },
+        {
+          "move": "c1g5",
+          "why": "Binder springeren på f6 til dronningen."
+        },
+        {
+          "move": "h7h6"
+        },
+        {
+          "move": "g5h4",
+          "why": "Beholder bindingen."
+        },
+        {
+          "move": "e8g8"
+        },
+        {
+          "move": "d4b3",
+          "why": "Springeren går unna løperen på c5 og angriper den."
+        },
+        {
+          "move": "c5b6"
+        },
+        {
+          "move": "f1e2",
+          "why": "Gjør klar til rokade. Du har litt mer plass i sentrum."
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "springeren-til-d5",
+      "name": "Springeren til d5",
+      "text": "Svart slår på f4 og binder e-bonden din med ...De7. Du svarer med De2. Spiller svart ...d6 for tidlig, hopper springeren til d5, og c7 faller.",
+      "winner": "w",
+      "moves": [
+        {
+          "move": "e2e4"
+        },
+        {
+          "move": "e7e5"
+        },
+        {
+          "move": "b1c3"
+        },
+        {
+          "move": "g8f6"
+        },
+        {
+          "move": "f2f4"
+        },
+        {
+          "move": "e5f4"
+        },
+        {
+          "move": "e4e5",
+          "why": "Angriper springeren på f6."
+        },
+        {
+          "move": "d8e7",
+          "why": "Binder e-bonden, så den ikke truer springeren likevel."
+        },
+        {
+          "move": "d1e2",
+          "why": "Dekker kongen. Nå er bonden fri igjen."
+        },
+        {
+          "move": "f6g8"
+        },
+        {
+          "move": "g1f3",
+          "why": "Får ut springeren og støtter e5."
+        },
+        {
+          "move": "d7d6",
+          "why": "Et naturlig trekk, men her er det feil."
+        },
+        {
+          "move": "c3d5",
+          "why": "Angriper dronningen og bonden på c7."
+        },
+        {
+          "move": "e7d8",
+          "why": "Dronningen går hjem for å dekke c7."
+        },
+        {
+          "move": "e5d6",
+          "why": "Sjakk fra dronningen på e2. Etter ...Le6 kommer Sxc7+, og bonden på d6 dekker springeren."
+        }
+      ]
+    },
+    {
+      "id": "dronningen-til-g4",
+      "name": "Dronningen til g4",
+      "text": "Spiller svart ...Lc5 i stedet for ...Sf6 i tredje trekk, kan dronningen gå til g4. Da ser ...Df6 naturlig ut, men det taper. Svart klarer seg med ...Kf8.",
+      "winner": "w",
+      "moves": [
+        {
+          "move": "e2e4"
+        },
+        {
+          "move": "e7e5"
+        },
+        {
+          "move": "b1c3"
+        },
+        {
+          "move": "b8c6"
+        },
+        {
+          "move": "f1c4"
+        },
+        {
+          "move": "f8c5"
+        },
+        {
+          "move": "d1g4",
+          "why": "Angriper bonden på g7."
+        },
+        {
+          "move": "d8f6",
+          "why": "Dekker g7 og truer f2, men dronningen står utsatt."
+        },
+        {
+          "move": "c3d5",
+          "why": "Angriper dronningen og c7."
+        },
+        {
+          "move": "f6f2",
+          "why": "Tar bonden med sjakk, men nå er g7 uten forsvar."
+        },
+        {
+          "move": "e1d1",
+          "why": "Kongen går unna. Svart rekker ikke å dekke både g7 og c7."
+        },
+        {
+          "move": "d7d6",
+          "why": "Løperen på c8 angriper dronningen."
+        },
+        {
+          "move": "g4g7",
+          "why": "Slår på g7 og angriper tårnet på h8. Springeren truer fortsatt c7."
+        }
+      ]
+    }
+  ]
+}

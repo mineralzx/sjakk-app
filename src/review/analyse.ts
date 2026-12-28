@@ -18,8 +18,8 @@ export interface ReviewedMove extends Judgement {
   san: string;
   /** The best moves from the position before, in UCI. */
   best: string[];
-  /** For opening moves. */
-  opening?: string;
+  /** For opening moves. Null when it can still become several openings. */
+  opening?: string | null;
   /** What a mistake was about, if we can tell. */
   theme: ThemeId | null;
 }
@@ -53,7 +53,7 @@ export async function analyseGame(
     const judgement = judge({ fen: before, move, previous: moves[ply - 1], lines: now.lines, after: next.score, book: Boolean(opening) });
     const best = now.lines[0]?.moves ?? [];
     reviewed.push({
-      ...judgement, ply, color, san, fen: before, fenAfter: after, move, best, opening,
+      ...judgement, ply, color, san, fen: before, fenAfter: after, move, best, opening: opening?.name,
       theme: isError(judgement.verdict) ? themeOf(before, best, after, next.lines[0]?.moves ?? [], judgement.chanceAfter) : null,
     });
     onProgress((ply + 1) / moves.length);
