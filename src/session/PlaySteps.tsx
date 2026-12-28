@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { href } from '../app/router.ts';
+import { play as playSound } from '../app/sound.ts';
 import { setCurrentGame, useData } from '../app/store.ts';
 import { BoardLayout, Status } from '../app/ui.tsx';
 import { Board } from '../board/Board.tsx';
@@ -47,10 +48,14 @@ export function PositionStep({ session: { play }, position, nextLabel }: { sessi
   const bot = suggestBot(useData().ratings.bots.rating);
   const { title, text, goal, fen, color } = position;
   if (!play) {
+    const start = () => {
+      playSound('start');
+      setPlay({ moves: [], over: false });
+    };
     return (
       <Intro
         title="Spill stillingen" bot={bot} fen={fen} color={color} heading={title}
-        startLabel="Start" onStart={() => setPlay({ moves: [], over: false })}
+        startLabel="Start" onStart={start}
       >
         <p>{text}</p>
         <p><strong>{GOALS[goal]}</strong> Du spiller {color === 'w' ? 'hvit' : 'svart'} mot {bot.name} i {POSITION_MOVES} trekk, og så ser vi på dem sammen.</p>
@@ -121,6 +126,7 @@ export function GameStep({ session: { play, startedAt }, nextLabel }: { session:
 
   const bot = currentGame ? getBot(currentGame.botId) : suggestBot(ratings.bots.rating);
   function start() {
+    playSound('start');
     if (!currentGame) setCurrentGame({ botId: bot.id, color: Math.random() < 0.5 ? 'w' : 'b', moves: [], helped: false });
     setPlay({ moves: [], over: false });
   }

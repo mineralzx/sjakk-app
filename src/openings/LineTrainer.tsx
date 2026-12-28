@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { lineReviewId } from '../adaptive/repetition.ts';
 import { BulbIcon, EyeIcon, RepeatIcon } from '../app/icons.tsx';
+import { play } from '../app/sound.ts';
 import { recordLine, useData } from '../app/store.ts';
 import { BoardLayout, ProgressBar, Status } from '../app/ui.tsx';
 import { Board } from '../board/Board.tsx';
@@ -49,6 +50,8 @@ export function LineTrainer({ opening, line, back, onDone, doneLabel }: LineTrai
 
   function move(uci: string) {
     const next = playMove(training, uci);
+    if (next.misses > training.misses) play('wrong');
+    else if (isFinished(next)) play('solved');
     setTraining(next);
     if (isFinished(next) && next.phase === 'memory') recordLine(opening.id, line.id, next.clean);
   }

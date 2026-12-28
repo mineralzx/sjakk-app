@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { go, href } from '../app/router.ts';
+import { play } from '../app/sound.ts';
 import { setCurrentGame, useData } from '../app/store.ts';
 import { LinkCard, PageHeader } from '../app/ui.tsx';
 import { PieceImage } from '../board/pieces.tsx';
@@ -23,6 +24,7 @@ export function PlayPage() {
 
   function start() {
     const side = color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : color;
+    play('start');
     setCurrentGame({ botId, color: side, moves: [], helped: false });
     go('spill', 'parti');
   }

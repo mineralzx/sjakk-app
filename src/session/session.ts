@@ -1,6 +1,7 @@
 import { themeRating, type PuzzleResult } from '../adaptive/ratings.ts';
 import { lineReviewId } from '../adaptive/repetition.ts';
 import { targetPuzzleRating } from '../adaptive/selection.ts';
+import { play } from '../app/sound.ts';
 import { dayKey, getData, recordPuzzle, recordSession, setSession, useData } from '../app/store.ts';
 import { findPuzzle } from '../puzzles/load.ts';
 import type { ThemeChoice } from '../puzzles/pick.ts';
@@ -120,7 +121,10 @@ async function goTo(index: number) {
     }
     return;
   }
-  if (!step && steps.some((_, i) => !skipped.includes(i))) recordSession();
+  if (!step && steps.some((_, i) => !skipped.includes(i))) {
+    recordSession();
+    play('done');
+  }
   show(step?.kind === 'review' ? { puzzle: step.puzzle } : {});
 }
 

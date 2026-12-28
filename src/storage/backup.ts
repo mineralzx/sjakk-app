@@ -23,6 +23,8 @@ export function readBackup(text: string): AppData {
     throw new Error('Filen er laget av en nyere versjon av appen. Oppdater appen først.');
   }
   const data = { ...EMPTY_DATA, ...file.data, session: null } as AppData;
+  // Copies made before a setting existed.
+  if (isObject(data.settings)) data.settings = { ...EMPTY_DATA.settings, ...data.settings };
   if (!isValid(data)) throw new Error('Filen er skadet og kan ikke brukes.');
   return data;
 }

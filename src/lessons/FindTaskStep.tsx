@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BulbIcon, EyeIcon } from '../app/icons.tsx';
+import { play } from '../app/sound.ts';
 import { BoardLayout, MoveStepper, Status } from '../app/ui.tsx';
 import { Board } from '../board/Board.tsx';
 import { norwegianSan } from '../board/notation.ts';
@@ -36,10 +37,12 @@ export function FindTaskStep({ task, label, frame, onFinish, onNext, nextLabel }
   function move(uci: string) {
     const attempt = tryMove(state, uci);
     if ('wrong' in attempt) {
+      play('wrong');
       setWrong(attempt.wrong);
       setMadeMistake(true);
       return;
     }
+    play(attempt.right.solved ? 'solved' : 'right');
     setState(attempt.right);
     setWrong(null);
     setHintLevel(0);

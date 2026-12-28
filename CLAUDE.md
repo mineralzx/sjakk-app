@@ -18,7 +18,7 @@ A PWA that teaches chess and adapts to the player's level. The full spec is in [
 
 ## Structure
 
-- `src/app/` – hash router, store (the player's data in memory), shared UI and icons
+- `src/app/` – hash router, store (the player's data in memory), shared UI and icons. `sound.ts` makes all sounds with Web Audio, no files
 - `src/adaptive/` – Glicko-2, level test, what to serve next, repetition. Pure functions, no UI
 - `src/board/` – the shared board (drag, tap, promotion), our own piece set, Norwegian notation
 - `src/puzzles/` – puzzle logic (`solver.ts`, `pick.ts` are pure functions) and UI

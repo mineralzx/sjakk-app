@@ -1,6 +1,8 @@
 import { Chess, type Square } from 'chess.js';
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Chessboard, defaultArrowOptions } from 'react-chessboard';
+import { play as playSound } from '../app/sound.ts';
+import { moveSound } from './move-sound.ts';
 import { PieceImage, pieces } from './pieces.tsx';
 
 const PROMOTIONS = ['q', 'r', 'b', 'n'] as const;
@@ -32,6 +34,13 @@ export function Board({ fen, orientation, lastMove, marked = [], arrows = [], ba
   // Tied to the position, so they disappear by themselves when it changes.
   const [selection, setSelection] = useState<{ fen: string; square: Square } | null>(null);
   const [promotion, setPromotion] = useState<{ fen: string; from: string; to: string } | null>(null);
+
+  const heard = useRef(fen);
+  useEffect(() => {
+    const sound = heard.current === fen ? null : moveSound(heard.current, fen);
+    heard.current = fen;
+    if (sound) playSound(sound);
+  }, [fen]);
 
   const selected = onMove && selection?.fen === fen ? selection.square : null;
   const pending = onMove && promotion?.fen === fen ? promotion : null;

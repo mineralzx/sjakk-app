@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { BulbIcon, FlagIcon, UndoIcon } from '../app/icons.tsx';
+import { play } from '../app/sound.ts';
 import { recordGame } from '../app/store.ts';
 import { BoardLayout, Status } from '../app/ui.tsx';
 import { Board } from '../board/Board.tsx';
@@ -151,7 +152,9 @@ export function Game({ current, back, exercise, onChange, onEnd }: GameProps) {
 
 /** Saves a finished game against a bot, with the change in rating. */
 export function saveGame({ botId, color, moves, helped }: CurrentGame, end: GameEnd): GameRecord {
-  return recordGame({ botId, botRating: getBot(botId).rating, color, score: scoreFor(end, color), reason: end.reason, moves, rated: !helped });
+  const score = scoreFor(end, color);
+  play(score === 1 ? 'win' : score === 0 ? 'loss' : 'draw');
+  return recordGame({ botId, botRating: getBot(botId).rating, color, score, reason: end.reason, moves, rated: !helped });
 }
 
 /** The result, with the way on to the review. */

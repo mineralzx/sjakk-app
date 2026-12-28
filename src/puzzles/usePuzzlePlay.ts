@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PuzzleResult } from '../adaptive/ratings.ts';
+import { play } from '../app/sound.ts';
 import { norwegianSan } from '../board/notation.ts';
 import { expectedMove, isPlayersTurn, playOpponentMove, solutionLine, startPuzzle, tryMove } from './solver.ts';
 import type { Puzzle } from './types.ts';
@@ -43,11 +44,13 @@ export function usePuzzlePlay(puzzle: Puzzle, onResult: (result: PuzzleResult) =
     const attempt = tryMove(solver, uci);
     if (attempt.result === 'illegal') return;
     if (attempt.result === 'wrong') {
+      play('wrong');
       setMadeMistake(true);
       setWrongMove(norwegianSan(attempt.move.san));
       report('failed');
       return;
     }
+    play(attempt.state.solved ? 'solved' : 'right');
     setSolver(attempt.state);
     setWrongMove(null);
     setHintLevel(0);

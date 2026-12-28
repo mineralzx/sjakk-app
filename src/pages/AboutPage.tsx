@@ -1,7 +1,8 @@
 import { href } from '../app/router.ts';
+import { play } from '../app/sound.ts';
 import { updateSettings, useData } from '../app/store.ts';
 import { PageHeader } from '../app/ui.tsx';
-import type { Appearance, BoardColor } from '../storage/index.ts';
+import type { Appearance, BoardColor, SoundLevel } from '../storage/index.ts';
 
 /** Set by the deploy workflow, so the link always points to the repo the app was built from. */
 const SOURCE_URL: string | undefined = import.meta.env.VITE_SOURCE_URL;
@@ -19,8 +20,20 @@ const BOARDS: { id: BoardColor; name: string }[] = [
   { id: 'sol', name: 'Sol' },
 ];
 
+const SOUND_LEVELS: { id: SoundLevel; name: string }[] = [
+  { id: 'high', name: 'Vanlig' },
+  { id: 'low', name: 'Lav' },
+  { id: 'off', name: 'Av' },
+];
+
 export function AboutPage() {
   const { settings } = useData();
+
+  function changeSound(sound: SoundLevel) {
+    updateSettings({ sound });
+    play('solved'); // To hear how loud it is.
+  }
+
   return (
     <div className="page">
       <PageHeader title="Innstillinger" back={href()} />
@@ -40,6 +53,12 @@ export function AboutPage() {
         <span>Lyst eller mørkt</span>
         <select value={settings.appearance} onChange={(event) => updateSettings({ appearance: event.target.value as Appearance })}>
           {APPEARANCES.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </label>
+      <label className="field">
+        <span>Lyd</span>
+        <select value={settings.sound} onChange={(event) => changeSound(event.target.value as SoundLevel)}>
+          {SOUND_LEVELS.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
         </select>
       </label>
       <p><a href={href('nivatest')}>Ta nivåtesten på nytt</a></p>

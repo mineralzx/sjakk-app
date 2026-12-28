@@ -6,10 +6,12 @@ import type { Session } from '../session/session.ts';
 
 export type Appearance = 'auto' | 'light' | 'dark';
 export type BoardColor = 'hav' | 'fiolett' | 'korall' | 'sol';
+export type SoundLevel = 'off' | 'low' | 'high';
 
 export interface Settings {
   appearance: Appearance;
   board: BoardColor;
+  sound: SoundLevel;
   /** Null until the player has told us about themselves. */
   profile: null | { experience: Experience; test: PlacementResult | null };
 }
@@ -75,7 +77,7 @@ export interface AppData {
 }
 
 export const EMPTY_DATA: AppData = {
-  settings: { appearance: 'auto', board: 'hav', profile: null },
+  settings: { appearance: 'auto', board: 'hav', sound: 'high', profile: null },
   ratings: START_RATINGS,
   attempts: [],
   reviews: [],

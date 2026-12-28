@@ -12,7 +12,7 @@ const attempt = (id: string, time: number): PuzzleAttempt => ({
 
 const FULL: AppData = {
   ...EMPTY_DATA,
-  settings: { appearance: 'dark', board: 'korall', profile: { experience: 'sometimes', test: null } },
+  settings: { appearance: 'dark', board: 'korall', sound: 'low', profile: { experience: 'sometimes', test: null } },
   ratings: { puzzles: newRating(1234), bots: newRating(1000), themes: { fork: newRating(1300) } },
   attempts: [attempt('a', 1), attempt('b', 2)],
   reviews: [{ id: 'line:italiensk/hoved', kind: 'line', opening: 'italiensk', line: 'hoved', step: 1, due: 5 }],
@@ -51,6 +51,11 @@ const damaged = (data: object) => JSON.stringify({ app: 'sjakktrener', version: 
 describe('backup', () => {
   it('survives a round trip', () => {
     expect(readBackup(createBackup(FULL))).toEqual(FULL);
+  });
+
+  it('fills in settings from before they existed', () => {
+    const { sound: _, ...settings } = FULL.settings;
+    expect(readBackup(damaged({ settings })).settings).toEqual({ ...FULL.settings, sound: 'high' });
   });
 
   it('leaves out the session that is going on', () => {

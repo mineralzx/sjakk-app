@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BulbIcon, RepeatIcon } from '../app/icons.tsx';
+import { play as playSound } from '../app/sound.ts';
 import { BoardLayout, Status } from '../app/ui.tsx';
 import { Board } from '../board/Board.tsx';
 import { norwegianSan } from '../board/notation.ts';
@@ -29,6 +30,11 @@ export function PlayTaskStep({ task, label, frame, onFinish, onNext, nextLabel }
   const thinking = !end && game.turn() !== player;
   const last = game.history({ verbose: true }).at(-1);
   const suggested = suggestion?.fen === game.fen() ? suggestion.move : null;
+
+  const result = end && (end.won ? 'solved' : 'wrong');
+  useEffect(() => {
+    if (result) playSound(result);
+  }, [result]);
 
   // Have the engine ready before the first move. If it fails, the search below says so.
   useEffect(() => {

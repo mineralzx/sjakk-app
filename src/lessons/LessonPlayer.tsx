@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BackIcon, CheckIcon, PuzzleIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
+import { play } from '../app/sound.ts';
 import { recordLesson } from '../app/store.ts';
 import { BoardLayout, LinkCard, ProgressBar, Status } from '../app/ui.tsx';
 import { VideoLinks } from '../app/VideoLinks.tsx';
@@ -48,7 +49,10 @@ export function LessonPlayer({ lesson, back, onDone, doneLabel }: LessonPlayerPr
       </div>
     ),
   };
-  const next = () => setStep(step + 1);
+  function next() {
+    if (step === slides.length + tasks.length - 1) play('done');
+    setStep(step + 1);
+  }
 
   const slide = slides[step];
   if (slide) {
