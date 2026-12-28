@@ -28,6 +28,14 @@ const PROMOTION: Puzzle = {
 };
 
 describe('solver', () => {
+  it('accepts every good answer to a puzzle from the player’s own game, but only as the first move', () => {
+    const own = { ...FORK, also: ['a5a2', 'e1e3'] };
+    const state = playOpponentMove(startPuzzle(own));
+    expect(tryMove(state, 'a5a2').result).toBe('correct');
+    expect(tryMove(state, 'a5b5').result).toBe('wrong');
+    expect(tryMove(playOpponentMove(startPuzzle(FORK)), 'a5a2').result).toBe('wrong');
+  });
+
   it('plays the first move for the opponent and gives the player the other colour', () => {
     const start = startPuzzle(FORK);
     expect(playerColor(FORK)).toBe('b');

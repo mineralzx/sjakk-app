@@ -43,8 +43,8 @@ export function playOpponentMove(state: SolverState): SolverState {
 }
 
 /**
- * Tries the player's move. All moves in a solution are "only moves", with one
- * exception: any move that gives mate is just as good as the one in the solution.
+ * Tries the player's move. All moves in a solution are "only moves", with two exceptions:
+ * any move that gives mate, and the ones a puzzle from the player's own game lists.
  */
 export function tryMove(state: SolverState, uci: string): Attempt {
   if (!isPlayersTurn(state)) return { result: 'illegal' };
@@ -55,7 +55,8 @@ export function tryMove(state: SolverState, uci: string): Attempt {
   } catch {
     return { result: 'illegal' };
   }
-  if (move.lan !== expectedMove(state) && !game.isCheckmate()) return { result: 'wrong', move };
+  const alsoGood = state.played.length === 1 && state.puzzle.also?.includes(move.lan);
+  if (move.lan !== expectedMove(state) && !alsoGood && !game.isCheckmate()) return { result: 'wrong', move };
   return { result: 'correct', state: advance(state, game, move) };
 }
 

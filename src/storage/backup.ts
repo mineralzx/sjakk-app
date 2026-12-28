@@ -1,3 +1,4 @@
+import { TIME_CONTROLS } from '../play/clock.ts';
 import { THEMES } from '../puzzles/themes.ts';
 import { EMPTY_DATA, type AppData } from './types.ts';
 
@@ -42,10 +43,11 @@ function isValid(data: AppData): boolean {
   const isGame = (value: unknown) => isObject(value) && typeof value.botId === 'string' && isList(value.moves, 'string');
   const { settings } = data;
   const test = settings?.profile?.test;
-  const lists = [data.attempts, data.reviews, data.lessons, data.games];
+  const lists = [data.attempts, data.reviews, data.lessons, data.games, data.imports];
   return (
     isObject(settings) &&
     (settings.profile === null || isObject(settings.profile)) &&
+    TIME_CONTROLS.some(({ id }) => id === settings.timeControl) && Number.isFinite(settings.weeklyGoal) &&
     (!test || (Number.isFinite(test.rating) && isThemes(test.strengths) && isThemes(test.weaknesses))) &&
     isObject(data.ratings) &&
     isRating(data.ratings.puzzles) &&
@@ -56,9 +58,12 @@ function isValid(data: AppData): boolean {
     data.attempts.every(({ time, ratingAfter, themes }) => Number.isFinite(time) && Number.isFinite(ratingAfter) && isThemes(themes)) &&
     data.lessons.every(({ time, firstTry, tasks }) => [time, firstTry, tasks].every(Number.isFinite)) &&
     data.games.every((game) => Number.isFinite(game.time) && Number.isFinite(game.ratingAfter) && isGame(game)) &&
+    data.imports.every(({ time, white, black, moves }) => Number.isFinite(time) && isList([white, black], 'string') && isList(moves, 'string')) &&
+    isObject(data.records) && Number.isFinite(data.records.puzzleStreak) &&
     (data.currentGame === null || isGame(data.currentGame)) &&
     data.reviews.every((r) => Number.isFinite(r.due) && (r.kind === 'line'
       ? typeof r.opening === 'string' && typeof r.line === 'string'
+      : r.kind === 'endgame' ? typeof r.endgame === 'string'
       : isObject(r.puzzle) && typeof r.puzzle.fen === 'string' && isList(r.puzzle.moves, 'string') && isThemes(r.puzzle.themes))) &&
     isList(data.sessionDays, 'string')
   );

@@ -2,11 +2,11 @@ import { useSyncExternalStore } from 'react';
 import { ratingsAfterPlacement, type Experience, type PlacementAnswer, type PlacementResult } from '../adaptive/placement.ts';
 import { newRating, type Rating } from '../adaptive/glicko2.ts';
 import { applyBotGame, applyPuzzleResult, type PuzzleResult } from '../adaptive/ratings.ts';
-import { firstReview, lineReviewId, nextLineReview, nextReview, puzzleReviewId, type Review } from '../adaptive/repetition.ts';
+import { endgameReviewId, firstReview, lineReviewId, nextLastingReview, nextReview, puzzleReviewId, type Review } from '../adaptive/repetition.ts';
 import type { Puzzle } from '../puzzles/types.ts';
 import type { Session } from '../session/session.ts';
 import {
-  EMPTY_DATA, storage, type AppData, type CurrentGame, type GameRecord, type LessonResult, type PuzzleAttempt, type Settings,
+  EMPTY_DATA, storage, type AppData, type CurrentGame, type GameRecord, type ImportedGame, type LessonResult, type PuzzleAttempt, type Settings,
 } from '../storage/index.ts';
 
 /** The player's data in memory. Every change is shown at once and saved in the background. */
@@ -75,7 +75,7 @@ export function recordPuzzle(puzzle: Puzzle, result: PuzzleResult, now = Date.no
     const next = nextReview(review, result === 'solved', now);
     if (next) setReview({ ...review, ...next });
     else dropReview(id);
-  } else {
+  } else if (!puzzle.own) {
     set({ ratings: applyPuzzleResult(data.ratings, puzzle, result) });
     save(storage.save('ratings', data.ratings));
     if (result === 'failed') setReview({ id, kind: 'puzzle', puzzle, ...firstReview(now) });
@@ -86,9 +86,36 @@ export function recordPuzzle(puzzle: Puzzle, result: PuzzleResult, now = Date.no
 /** Saves how a practised opening line went. New lines come back too, not just failed ones. */
 export function recordLine(opening: string, line: string, correct: boolean, now = Date.now()) {
   const id = lineReviewId(opening, line);
+  const next = lastingReview(id, correct, now);
+  if (next) setReview({ id, kind: 'line', opening, line, ...next });
+}
+
+/** The same for an endgame against the engine. */
+export function recordEndgame(endgame: string, correct: boolean, now = Date.now()) {
+  const id = endgameReviewId(endgame);
+  const next = lastingReview(id, correct, now);
+  if (next) setReview({ id, kind: 'endgame', endgame, ...next });
+}
+
+/** Null when nothing changes: extra practice before it is due. */
+function lastingReview(id: string, correct: boolean, now: number) {
   const review = data.reviews.find((r) => r.id === id);
-  if (review && correct && review.due > now) return; // Extra practice before it is due.
-  setReview({ id, kind: 'line', opening, line, ...(review ? nextLineReview(review, correct, now) : firstReview(now)) });
+  if (review && correct && review.due > now) return null;
+  return review ? nextLastingReview(review, correct, now) : firstReview(now);
+}
+
+/** A puzzle in the streak. It does not count for the rating, but a missed one comes back. */
+export function recordStreakPuzzle(puzzle: Puzzle, solved: boolean, now = Date.now()) {
+  if (!solved) setReview({ id: puzzleReviewId(puzzle.id), kind: 'puzzle', puzzle, ...firstReview(now) });
+  addAttempt(puzzle, solved ? 'solved' : 'failed', 'streak', now);
+}
+
+/** True when it is a new personal best. */
+export function recordStreak(length: number): boolean {
+  if (length <= data.records.puzzleStreak) return false;
+  set({ records: { ...data.records, puzzleStreak: length } });
+  save(storage.save('records', data.records));
+  return true;
 }
 
 /** Asks the browser not to delete the data when the device runs low on space. */
@@ -135,6 +162,28 @@ export function recordGame(game: Omit<GameRecord, 'id' | 'time' | 'ratingAfter'>
   save(storage.put('games', record));
   setCurrentGame(null);
   return record;
+}
+
+/** Saves a pasted game. The same game twice is only one. */
+export function importGame(game: Omit<ImportedGame, 'id' | 'time'>): ImportedGame {
+  const same = data.imports.find(({ color, fen, moves }) => color === game.color && fen === game.fen && moves.join() === game.moves.join());
+  if (same) return same;
+  const saved: ImportedGame = { ...game, id: newId(), time: Date.now() };
+  set({ imports: [...data.imports, saved] });
+  save(storage.put('imports', saved));
+  return saved;
+}
+
+/** Mistakes from a reviewed game become puzzles that come back from tomorrow. Only once for each game. */
+export function recordMistakes(gameId: string, puzzles: Puzzle[], now = Date.now()) {
+  for (const list of ['games', 'imports'] as const) {
+    const game = data[list].find(({ id }) => id === gameId);
+    if (!game || game.mistakesSaved) continue;
+    const saved = { ...game, mistakesSaved: true };
+    set({ [list]: (data[list] as { id: string }[]).map((item) => (item.id === gameId ? saved : item)) });
+    save(storage.put(list, saved as never));
+    puzzles.forEach((puzzle) => setReview({ id: puzzleReviewId(puzzle.id), kind: 'puzzle', puzzle, ...firstReview(now) }));
+  }
 }
 
 export function dayKey(time = Date.now()): string {

@@ -1,6 +1,6 @@
 import type { Puzzle } from '../puzzles/types.ts';
 
-/** Days until a failed puzzle or an opening line comes back. */
+/** Days until a failed puzzle, an opening line or an endgame comes back. */
 export const INTERVALS = [1, 3, 7, 21] as const;
 
 export interface Schedule {
@@ -11,10 +11,15 @@ export interface Schedule {
 }
 
 export type Review = Schedule &
-  ({ id: string; kind: 'puzzle'; puzzle: Puzzle } | { id: string; kind: 'line'; opening: string; line: string });
+  (
+    | { id: string; kind: 'puzzle'; puzzle: Puzzle }
+    | { id: string; kind: 'line'; opening: string; line: string }
+    | { id: string; kind: 'endgame'; endgame: string }
+  );
 
 export const puzzleReviewId = (puzzleId: string) => `puzzle:${puzzleId}`;
 export const lineReviewId = (opening: string, line: string) => `line:${opening}/${line}`;
+export const endgameReviewId = (endgame: string) => `endgame:${endgame}`;
 
 export function firstReview(now: number): Schedule {
   return { step: 0, due: midnightAfter(now, INTERVALS[0]) };
@@ -27,8 +32,8 @@ export function nextReview({ step }: Schedule, correct: boolean, now: number): S
   return days === undefined ? null : { step: step + 1, due: midnightAfter(now, days) };
 }
 
-/** Opening lines are easy to forget, so they never leave: the last interval repeats. */
-export function nextLineReview(schedule: Schedule, correct: boolean, now: number): Schedule {
+/** Opening lines and endgames are easy to forget, so they never leave: the last interval repeats. */
+export function nextLastingReview(schedule: Schedule, correct: boolean, now: number): Schedule {
   return nextReview(schedule, correct, now) ?? { step: schedule.step, due: midnightAfter(now, INTERVALS[INTERVALS.length - 1]!) };
 }
 

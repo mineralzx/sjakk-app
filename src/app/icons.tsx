@@ -30,5 +30,9 @@ export const VideoIcon = icon(<><rect x="3" y="6" width="18" height="12.5" rx="3
 export const FlagIcon = icon(<path d="M6 20V5c3-1.5 6 1.5 12 0v8.5c-6 1.5-9-1.5-12 0" />);
 export const UndoIcon = icon(<path d="M9 14 4.5 9.5 9 5M5 9.5h8.5a5.5 5.5 0 0 1 0 11H11" />);
 export const SettingsIcon = icon(<><path d="M4 7.5h8.5m6 0H20M4 16.5h1.5m6 0H20" /><circle cx="15.5" cy="7.5" r="3" /><circle cx="8.5" cy="16.5" r="3" /></>);
+export const ClockIcon = icon(<><circle cx="12" cy="13" r="7.5" /><path d="M12 9v4l2.5 1.5M9.5 3h5" /></>);
+export const ImportIcon = icon(<path d="M12 4v10.5m-4-4 4 4 4-4M5 15.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5" />);
+export const FlameIcon = icon(<path d="M12 3.5c.6 3-3.8 5-3.8 9.2A4 4 0 0 0 9.6 16c-.3-1.8.7-3 1.9-4 .2 1.6 2.6 2.1 2.6 4.2M12 3.5c3.5 2.2 6 5.5 6 9.5a6 6 0 0 1-12 0c0-1.4.4-2.6 1.1-3.7" />);
+export const CrownIcon = icon(<path d="M5 18.5h14M5.5 15 4 7.5l4.5 3L12 5l3.5 5.5 4.5-3L18.5 15z" />);
 export const StarIcon = icon(<path d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9z" />);
 export const OpeningIcon = icon(<path d="M5 5h5v5H5zm9 0h5v5h-5zm-9 9h5v5H5zm9 0h5v5h-5z" />);

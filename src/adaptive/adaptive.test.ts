@@ -10,7 +10,7 @@ import {
   type Experience, type PlacementAnswer,
 } from './placement.ts';
 import { applyPuzzleResult, START_RATINGS, themeRating, weakestThemes, type Ratings } from './ratings.ts';
-import { dueReviews, firstReview, INTERVALS, nextLineReview, nextReview, type Review } from './repetition.ts';
+import { dueReviews, firstReview, INTERVALS, nextLastingReview, nextReview, type Review } from './repetition.ts';
 import { chooseNext, targetPuzzleRating } from './selection.ts';
 
 /** Same numbers every run. */
@@ -209,9 +209,9 @@ describe('repetition', () => {
 
   it('keeps opening lines coming every 21 days', () => {
     let schedule = firstReview(evening);
-    const waits = Array.from({ length: 6 }, () => days((schedule = nextLineReview(schedule, true, evening))));
+    const waits = Array.from({ length: 6 }, () => days((schedule = nextLastingReview(schedule, true, evening))));
     expect(waits).toEqual([3, 7, 21, 21, 21, 21]);
-    expect(nextLineReview(schedule, false, evening)).toEqual(firstReview(evening));
+    expect(nextLastingReview(schedule, false, evening)).toEqual(firstReview(evening));
   });
 
   it('starts over after a mistake', () => {

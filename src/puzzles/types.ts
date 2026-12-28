@@ -10,6 +10,14 @@ export interface Puzzle {
   /** Lichess puzzle rating. */
   rating: number;
   themes: ThemeId[];
+  /** Other first moves for the player that are just as good. Lichess puzzles have none. */
+  also?: string[];
+  /** Made from a mistake in one of the player's own games. */
+  own?: {
+    opponent: string;
+    /** What the player did instead, in English notation. */
+    played: string;
+  };
 }
 
 export interface PuzzleBucket {
