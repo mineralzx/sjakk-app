@@ -123,6 +123,8 @@ function wake(): AudioContext | null {
 
 export function play(sound: Sound) {
   if (typeof document === 'undefined' || document.hidden) return;
+  // Before the first touch the browser would save the sound for later, and play it at the wrong time.
+  if (navigator.userActivation?.hasBeenActive === false) return;
   const audio = wake();
   if (!audio) return;
   const now = performance.now();

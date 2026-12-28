@@ -3,6 +3,7 @@ import { HomeIcon, LearnIcon, PlayIcon, ProgressIcon, PuzzleIcon } from './app/i
 import { href, usePath } from './app/router.ts';
 import { loadData, useData } from './app/store.ts';
 import { PieceDefs } from './board/pieces.tsx';
+import { EndgamePage, EndgamesPage } from './endgames/EndgamesPage.tsx';
 import { LearnPage } from './lessons/LearnPage.tsx';
 import { LessonPage } from './lessons/LessonPage.tsx';
 import { LinePage } from './openings/LinePage.tsx';
@@ -13,10 +14,13 @@ import { HomePage } from './pages/HomePage.tsx';
 import { PlacementPage } from './pages/PlacementPage.tsx';
 import { GamePage } from './play/GamePage.tsx';
 import { PlayPage } from './play/PlayPage.tsx';
+import { ImportPage } from './review/ImportPage.tsx';
 import { ReviewPage } from './review/ReviewPage.tsx';
 import { ProgressPage } from './progress/ProgressPage.tsx';
+import { WeekPage } from './progress/WeekPage.tsx';
 import { PuzzlesPage } from './puzzles/PuzzlesPage.tsx';
 import { THEMES } from './puzzles/themes.ts';
+import { StreakPage } from './puzzles/StreakPage.tsx';
 import { TrainingPage } from './puzzles/TrainingPage.tsx';
 import { SessionPage } from './session/SessionPage.tsx';
 
@@ -72,20 +76,24 @@ function renderPage([page, first, second, third]: string[]) {
     case 'puzzles': {
       if (first === 'anbefalt') return <TrainingPage key="anbefalt" mode={{ kind: 'recommended' }} />;
       if (first === 'repeter') return <TrainingPage key="repeter" mode={{ kind: 'mistakes' }} />;
+      if (first === 'rekke') return <StreakPage />;
       const theme = first === 'tema' && THEMES.find(({ id }) => id === second);
       return theme ? <TrainingPage key={theme.id} mode={{ kind: 'theme', theme: theme.id }} /> : <PuzzlesPage />;
     }
     case 'laer':
       if (first === 'kurs' && second) return <LessonPage key={second} lessonId={second} />;
+      if (first === 'sluttspill') return second ? <EndgamePage key={second} endgameId={second} /> : <EndgamesPage />;
       if (first !== 'apninger') return <LearnPage />;
       if (second === 'repeter') return <LinePage key="repeter" />;
       if (second && third) return <LinePage key={`${second}/${third}`} openingId={second} lineId={third} />;
       return second ? <OpeningPage key={second} openingId={second} /> : <OpeningsPage />;
     case 'spill':
       if (first === 'parti') return <GamePage />;
+      if (first === 'importer') return <ImportPage />;
+      if (first === 'apning' && second) return <PlayPage key={`${second}/${third}`} openingId={second} lineId={third} />;
       return first === 'analyse' && second ? <ReviewPage key={second} gameId={second} /> : <PlayPage />;
     case 'fremgang':
-      return <ProgressPage />;
+      return first === 'uke' ? <WeekPage /> : <ProgressPage />;
     case 'okt':
       return <SessionPage />;
     case 'nivatest':
