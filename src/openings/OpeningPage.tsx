@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react';
-import { CheckIcon, EyeIcon, FlagIcon, RepeatIcon, StarIcon } from '../app/icons.tsx';
+import { CheckIcon, EyeIcon, FlagIcon, PlayIcon, RepeatIcon, StarIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
 import { useData } from '../app/store.ts';
 import { LinkCard, PageHeader } from '../app/ui.tsx';
 import { VideoLinks } from '../app/VideoLinks.tsx';
 import { LineBoard } from './LineSteps.tsx';
 import { getOpening } from './openings.ts';
-import { inDays, lineStatus, type LineStatus } from './schedule.ts';
+import { inDays, lineStatus, type ReviewStatus } from './schedule.ts';
 import type { Opening, OpeningTrap } from './types.ts';
 import './openings.css';
 
@@ -53,6 +53,9 @@ function Details({ opening }: { opening: Opening }) {
           );
         })}
       </div>
+      <LinkCard href={href('spill', 'apning', id)} title="Spill åpningen mot en bot" icon={<PlayIcon />}>
+        Boten følger linjene, og så fortsetter dere partiet
+      </LinkCard>
       <h2>Planer etter åpningen</h2>
       <ul className="plans">{plans.map((plan) => <li key={plan}>{plan}</li>)}</ul>
       <h2>Feller</h2>
@@ -68,9 +71,9 @@ function Details({ opening }: { opening: Opening }) {
   );
 }
 
-const STATUS_ICONS: Record<LineStatus['kind'], ReactNode> = { new: <StarIcon />, waiting: <CheckIcon />, due: <RepeatIcon /> };
+const STATUS_ICONS: Record<ReviewStatus['kind'], ReactNode> = { new: <StarIcon />, waiting: <CheckIcon />, due: <RepeatIcon /> };
 
-const statusText = (status: LineStatus) =>
+const statusText = (status: ReviewStatus) =>
   status.kind === 'new' ? 'Ny' : status.kind === 'due' ? 'Klar i dag' : `Øves, tilbake ${inDays(status.days)}`;
 
 function Trap({ trap, color, open, onToggle }: { trap: OpeningTrap; color: 'w' | 'b'; open: boolean; onToggle: () => void }) {

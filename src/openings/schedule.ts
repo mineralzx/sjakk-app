@@ -2,10 +2,14 @@ import { dueReviews, lineReviewId, type Review } from '../adaptive/repetition.ts
 import { getLine } from './openings.ts';
 import type { Opening, OpeningLine } from './types.ts';
 
-export type LineStatus = { kind: 'new' } | { kind: 'due' } | { kind: 'waiting'; days: number };
+export type ReviewStatus = { kind: 'new' } | { kind: 'due' } | { kind: 'waiting'; days: number };
 
-export function lineStatus(reviews: Review[], openingId: string, lineId: string, now: number): LineStatus {
-  const review = reviews.find(({ id }) => id === lineReviewId(openingId, lineId));
+export const lineStatus = (reviews: Review[], openingId: string, lineId: string, now: number) =>
+  reviewStatus(reviews, lineReviewId(openingId, lineId), now);
+
+/** Works for everything that comes back. */
+export function reviewStatus(reviews: Review[], reviewId: string, now: number): ReviewStatus {
+  const review = reviews.find(({ id }) => id === reviewId);
   if (!review) return { kind: 'new' };
   return review.due <= now ? { kind: 'due' } : { kind: 'waiting', days: daysUntil(review.due, now) };
 }

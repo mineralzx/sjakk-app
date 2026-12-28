@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { lineReviewId } from '../adaptive/repetition.ts';
-import { BulbIcon, EyeIcon, RepeatIcon } from '../app/icons.tsx';
+import { BulbIcon, EyeIcon, PlayIcon, RepeatIcon } from '../app/icons.tsx';
+import { href } from '../app/router.ts';
 import { play } from '../app/sound.ts';
 import { recordLine, useData } from '../app/store.ts';
 import { BoardLayout, ProgressBar, Status } from '../app/ui.tsx';
@@ -24,10 +25,12 @@ export interface LineTrainerProps {
   /** Called from the button on the last screen. The trainer saves the result itself. */
   onDone: () => void;
   doneLabel: string;
+  /** Offers a game against a bot with this line afterwards. */
+  canPlay?: boolean;
 }
 
 /** Use with a new `key` for every round. */
-export function LineTrainer({ opening, line, back, onDone, doneLabel }: LineTrainerProps) {
+export function LineTrainer({ opening, line, back, onDone, doneLabel, canPlay }: LineTrainerProps) {
   const { reviews } = useData();
   const { color } = opening;
   const [training, setTraining] = useState(() =>
@@ -74,7 +77,10 @@ export function LineTrainer({ opening, line, back, onDone, doneLabel }: LineTrai
       }
       actions={
         done ? (
-          <button type="button" className="button primary" onClick={onDone}>{doneLabel}</button>
+          <>
+            {canPlay && <a className="button" href={href('spill', 'apning', opening.id, line.id)}><PlayIcon /> Spill mot en bot</a>}
+            <button type="button" className="button primary" onClick={onDone}>{doneLabel}</button>
+          </>
         ) : phase === 'learn' ? (
           <button type="button" className={finished ? 'button primary' : 'button'} onClick={() => setTraining(startFromMemory)}>
             Prøv uten pil

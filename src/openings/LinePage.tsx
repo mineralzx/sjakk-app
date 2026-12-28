@@ -15,7 +15,7 @@ export function LinePage({ openingId, lineId }: { openingId?: string; lineId?: s
   return (
     <LineTrainer
       {...found} back={href('laer', 'apninger', openingId)}
-      onDone={() => go('laer', 'apninger', openingId)} doneLabel="Ferdig"
+      onDone={() => go('laer', 'apninger', openingId)} doneLabel="Ferdig" canPlay
     />
   );
 }
