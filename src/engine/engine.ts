@@ -62,17 +62,22 @@ export class Engine {
       channel.send(`position ${fen ? `fen ${fen}` : 'startpos'}${moves.length ? ` moves ${moves.join(' ')}` : ''}`);
       await channel.ask('isready', (line) => line === 'readyok');
 
-      const found = new Map<number, EngineLine>();
+      // The moves come in sets, the best first. When the time runs out, the last set can lack some of them,
+      // and then the one before it counts. Mixed together, a move could be there twice and another be gone.
+      let set: EngineLine[] = [];
+      let complete: EngineLine[] = [];
       let best: string | null = null;
       const limits = [depth && `depth ${depth}`, movetime && `movetime ${movetime}`].filter(Boolean).join(' ');
       await channel.ask(`go ${limits || 'depth 12'}`, (line) => {
         const info = parseInfo(line);
-        if (info) found.set(info.rank, info);
+        if (info?.rank === 1) set = [];
+        if (info?.rank === set.length + 1) set.push(info);
+        if (set.length >= complete.length) complete = set;
         const move = parseBestMove(line);
         if (move !== undefined) best = move;
         return move !== undefined;
       });
-      return { best, lines: [...found.values()].sort((a, b) => a.rank - b.rank) };
+      return { best, lines: complete };
     };
     const result = this.queue.then(run);
     this.queue = result.catch(() => {});
