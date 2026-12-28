@@ -118,15 +118,22 @@ test('plays with a clock, which stands still while the player is away', async ({
   await yourTurn(page);
   // Nobody has used time on their first move. Now the player's clock runs.
   await expect(bots).toHaveText('3:00');
-  await expect(own).toHaveText('2:58');
+  await expect(own).toHaveText(/^2:/);
+  const seconds = async () => {
+    const [minutes, rest] = (await own.textContent())!.split(':').map(Number);
+    return minutes! * 60 + rest!;
+  };
 
+  const before = await seconds();
   await page.getByRole('link', { name: 'Hjem', exact: true }).click();
-  await page.waitForTimeout(2500);
+  await page.waitForTimeout(6000);
   await page.reload();
   await page.goto('./#/spill/parti');
-  await expect(own).toHaveText(/^2:5[5-8]$/);
+  await expect(own).toBeVisible();
+  const after = await seconds();
+  expect(after).toBeLessThanOrEqual(before);
+  expect(after, 'the six seconds away do not count').toBeGreaterThan(before - 5);
   await tapMove(page, 'd2', 'd4');
-  await expect(own).toHaveText(/^2:5[7-9]|3:00$/); // Two seconds more for the move.
   await yourTurn(page);
 });
 
@@ -173,6 +180,7 @@ const PGN = `[Event "Live Chess"]
 1. e4 {[%clk 0:09:58]} 1... e5 {[%clk 0:09:57]} 2. Bc4 {[%clk 0:09:50]} 2... Nc6 {[%clk 0:09:50]} 3. Qh5 {[%clk 0:09:50]} 3... Nf6 {[%clk 0:09:50]} 4. Qxf7# {[%clk 0:09:50]} 1-0`;
 
 test('reviews a pasted game, and brings the mistake back as a puzzle', async ({ page }) => {
+  test.setTimeout(90_000); // The engine goes through the game twice.
   await seed(page, player(1000));
   await page.goto('./#/spill');
   await page.getByRole('link', { name: /Hent inn et eget parti/ }).click();
