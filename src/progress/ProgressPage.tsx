@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { FlagIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
 import { useData } from '../app/store.ts';
-import { PageHeader, ProgressBar } from '../app/ui.tsx';
+import { LinkCard, PageHeader, ProgressBar } from '../app/ui.tsx';
 import { COURSES } from '../lessons/courses.ts';
 import { getBot } from '../play/bots.ts';
 import type { AppData, GameRecord } from '../storage/index.ts';
@@ -25,6 +26,7 @@ export function ProgressPage() {
         </section>
       ) : (
         <>
+          <LinkCard href={href('fremgang', 'uke')} icon={<FlagIcon />} title="Ukesrapport">Ukens mål, hva som gikk bra, og hva du bør øve på</LinkCard>
           <Rating data={data} />
           <h2>Styrke per tema</h2>
           <ThemeStrengths ratings={data.ratings} />

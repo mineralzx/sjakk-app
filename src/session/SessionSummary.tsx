@@ -1,13 +1,15 @@
 import type { PuzzleResult } from '../adaptive/ratings.ts';
-import { INTERVALS } from '../adaptive/repetition.ts';
-import { BulbIcon, CheckIcon, LearnIcon, OpeningIcon, PlayIcon, RepeatIcon } from '../app/icons.tsx';
+import { INTERVALS, type Review } from '../adaptive/repetition.ts';
+import { BulbIcon, CheckIcon, CrownIcon, LearnIcon, OpeningIcon, PlayIcon, RepeatIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
 import { useData } from '../app/store.ts';
 import { PieceImage } from '../board/pieces.tsx';
+import { getEndgame } from '../endgames/endgames.ts';
 import { getLine } from '../openings/openings.ts';
 import { getBot } from '../play/bots.ts';
 import { RESULT_TITLES } from '../play/result.ts';
 import { THEMES } from '../puzzles/themes.ts';
+import { sessionDaysIn, weekStart } from '../progress/week.ts';
 import { ratingNote } from '../puzzles/useTraining.ts';
 import { dueTomorrow } from './plan.ts';
 import type { PuzzleDone, Session } from './session.ts';
@@ -20,12 +22,13 @@ const RESULTS: Record<PuzzleResult, { text: string; Icon: typeof CheckIcon }> = 
 };
 
 export function SessionSummary({ session: { steps, puzzles, skipped, startedAt } }: { session: Session }) {
-  const { ratings, reviews, lessons, games, sessionDays } = useData();
+  const { ratings, reviews, lessons, games, sessionDays, settings } = useData();
   const done = Object.values(puzzles);
   const solved = done.filter(({ result }) => result === 'solved').length;
   const difference = done.reduce((sum, puzzle) => sum + puzzle.difference, 0);
   const lessonCount = steps.filter(({ kind }) => kind === 'lesson').length;
   const days = streak(sessionDays);
+  const daysThisWeek = sessionDaysIn(sessionDays, weekStart(Date.now())).filter(Boolean).length;
 
   return (
     <div className="page">
@@ -48,6 +51,7 @@ export function SessionSummary({ session: { steps, puzzles, skipped, startedAt }
           </>
         )}
         {days > 1 && <p>{days} dager på rad</p>}
+        {daysThisWeek === settings.weeklyGoal && <p><strong>Du nådde ukens mål!</strong></p>}
       </div>
 
       <section className="card">
@@ -80,6 +84,9 @@ export function SessionSummary({ session: { steps, puzzles, skipped, startedAt }
           if (step.kind === 'line') {
             return <li key={i}><OpeningIcon /><strong>{getLine(step.opening, step.line)?.opening.name}</strong><span>Åpning repetert</span></li>;
           }
+          if (step.kind === 'endgame') {
+            return <li key={i}><CrownIcon /><strong>{getEndgame(step.endgame)?.name}</strong><span>Sluttspill øvd</span></li>;
+          }
           const puzzle = puzzles[i];
           return puzzle && <PuzzleRow key={i} {...puzzle} />;
         })}
@@ -92,17 +99,19 @@ function PuzzleRow({ puzzle, result }: PuzzleDone) {
   const { text, Icon } = RESULTS[result];
   return (
     <li data-result={result}>
-      <Icon /><strong>{THEMES.find(({ id }) => puzzle.themes.includes(id))?.name ?? 'Puzzle'}</strong><span>{text}</span>
+      <Icon /><strong>{THEMES.find(({ id }) => puzzle.themes.includes(id))?.name ?? (puzzle.own ? 'Fra partiet ditt' : 'Puzzle')}</strong><span>{text}</span>
     </li>
   );
 }
 
-function tomorrowText(due: ('puzzle' | 'line')[]): string {
-  const puzzles = due.filter((kind) => kind === 'puzzle').length;
-  const lines = due.length - puzzles;
-  const parts = [
-    puzzles && `${puzzles} ${puzzles === 1 ? 'puzzle' : 'puzzles'}`,
-    lines && `${lines} ${lines === 1 ? 'åpningslinje' : 'åpningslinjer'}`,
-  ].filter(Boolean);
-  return parts.length ? `${parts.join(' og ')} er klar${due.length > 1 ? 'e' : ''} til repetisjon.` : 'Ingenting å repetere, men en ny økt venter på deg.';
+const DUE_NAMES: [kind: Review['kind'], one: string, many: string][] = [
+  ['puzzle', 'puzzle', 'puzzles'], ['line', 'åpningslinje', 'åpningslinjer'], ['endgame', 'sluttspill', 'sluttspill'],
+];
+
+function tomorrowText(due: Review['kind'][]): string {
+  const parts = DUE_NAMES.flatMap(([kind, one, many]) => {
+    const count = due.filter((k) => k === kind).length;
+    return count ? [`${count} ${count === 1 ? one : many}`] : [];
+  });
+  return parts.length ? `${new Intl.ListFormat('nb').format(parts)} er klar${due.length > 1 ? 'e' : ''} til repetisjon.` : 'Ingenting å repetere, men en ny økt venter på deg.';
 }

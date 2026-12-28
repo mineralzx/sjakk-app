@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
-import { CheckIcon, LearnIcon, OpeningIcon, PlayIcon, PuzzleIcon, RepeatIcon, SettingsIcon } from '../app/icons.tsx';
+import { CheckIcon, CrownIcon, FlagIcon, LearnIcon, OpeningIcon, PlayIcon, PuzzleIcon, RepeatIcon, SettingsIcon } from '../app/icons.tsx';
 import { href } from '../app/router.ts';
 import { dayKey, useData } from '../app/store.ts';
 import { LinkCard } from '../app/ui.tsx';
 import { PieceImage } from '../board/pieces.tsx';
+import { getEndgame } from '../endgames/endgames.ts';
 import { getOpening } from '../openings/openings.ts';
 import { getBot, suggestBot } from '../play/bots.ts';
+import { hasNewReport, sessionDaysIn, weekStart } from '../progress/week.ts';
 import { planSession, sessionMinutes, type SessionStep } from '../session/plan.ts';
 import { isOpen, useSession } from '../session/session.ts';
 import { streak } from '../session/streak.ts';
@@ -44,6 +46,7 @@ function Home() {
           Mot {getBot(currentGame.botId).name}, trekk {Math.floor(currentGame.moves.length / 2) + 1}
         </LinkCard>
       )}
+      <WeekCard />
       <div className="two-columns">
         <a className="card home-figure" href={href('fremgang')}>
           <strong>{Math.round(ratings.puzzles.rating)}</strong>
@@ -58,6 +61,23 @@ function Home() {
         )}
       </div>
     </div>
+  );
+}
+
+/** The way to the weekly report, and how the goal is going. */
+function WeekCard() {
+  const data = useData();
+  const now = Date.now();
+  const { sessionDays, settings: { weeklyGoal } } = data;
+  if (hasNewReport(data, now)) {
+    return <LinkCard href={href('fremgang', 'uke')} icon={<FlagIcon />} title="Ukesrapporten er klar" badge={1}>Se hvordan forrige uke gikk</LinkCard>;
+  }
+  if (!sessionDays.length) return null;
+  const done = sessionDaysIn(sessionDays, weekStart(now)).filter(Boolean).length;
+  return (
+    <LinkCard href={href('fremgang', 'uke')} icon={<FlagIcon />} title={done >= weeklyGoal ? 'Ukens mål er nådd' : 'Ukens mål'}>
+      {done} av {weeklyGoal} dager med økt
+    </LinkCard>
   );
 }
 
@@ -105,6 +125,7 @@ function contents(steps: SessionStep[], bot: string): [icon: ReactNode, text: st
   if (puzzles) list.push([<PuzzleIcon />, `${puzzles} nye puzzles`]);
   for (const step of steps) {
     if (step.kind === 'lesson') list.push([<LearnIcon />, `Leksjon: ${step.lesson.title}`]);
+    if (step.kind === 'endgame') list.push([<CrownIcon />, `Sluttspill: ${getEndgame(step.endgame)?.name}`]);
     if (step.kind === 'position') list.push([<PlayIcon />, `Stilling: ${step.position.title}`]);
     if (step.kind === 'game') list.push([<PlayIcon />, `Parti mot ${bot}`]);
   }
