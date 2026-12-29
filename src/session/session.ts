@@ -36,11 +36,14 @@ export const useSession = (): Session | null => useData().session;
 
 export const isFinished = ({ index, steps }: Session) => index >= steps.length;
 
-/** The session the player has started today and can continue. */
-export const isOpen = (session: Session | null): session is Session =>
-  session !== null && session.day === dayKey() && !isFinished(session);
+/** A session started late in the evening is still the same one after midnight. */
+const LONGEST = 4 * 60 * 60 * 1000;
 
-/** Continues today's session, or plans a new one. */
+/** The session the player has started and can continue. */
+export const isOpen = (session: Session | null): session is Session =>
+  session !== null && !isFinished(session) && (session.day === dayKey() || Date.now() - session.startedAt < LONGEST);
+
+/** Continues the session, or plans a new one. */
 export function openSession() {
   const { session } = getData();
   if (!isOpen(session)) {
@@ -125,7 +128,7 @@ async function goTo(index: number) {
     return;
   }
   if (!step && steps.some((_, i) => !skipped.includes(i))) {
-    recordSession();
+    recordSession(current().day);
     play('done');
   }
   show(step?.kind === 'review' ? { puzzle: step.puzzle } : {});

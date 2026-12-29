@@ -127,6 +127,41 @@ test('plays on from a position, and sees how it went', async ({ page }) => {
   await expect(page.getByText('Stilling spilt')).toBeVisible();
 });
 
+test('goes on with a session after midnight, and counts it for the day it started', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 2, 12, 23, 50) });
+  await openLastStep(page, 'Videre til stillingen');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await yourTurn(page);
+  await playAnyMove(page);
+  await expect(page.getByText('Trekk 2 av 10')).toBeVisible();
+  await yourTurn(page);
+
+  await page.clock.setSystemTime(new Date(2026, 2, 13, 0, 10));
+  await page.reload();
+  await expect(page.getByText('Trekk 2 av 10')).toBeVisible();
+  await yourTurn(page);
+  await page.getByRole('button', { name: 'Avslutt her' }).click();
+  await page.getByRole('button', { name: 'Fullfør økten' }).click({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'Ferdig for i dag' })).toBeVisible();
+
+  // The new day has its own session. The one before counts as Thursday.
+  await page.getByRole('link', { name: 'Til hjem' }).click();
+  await expect(page.getByRole('link', { name: 'Start økten' })).toBeVisible();
+  await page.goto('./#/fremgang/uke');
+  await expect(page.getByLabel('torsdag: økt fullført')).toBeVisible();
+  await expect(page.getByLabel('fredag: ingen økt')).toBeVisible();
+});
+
+test('starts a new session the next morning', async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 2, 12, 23, 50) });
+  await openLastStep(page, 'Videre til stillingen');
+  await expect(page.getByRole('heading', { name: 'Spill stillingen' })).toBeVisible();
+  await page.clock.setSystemTime(new Date(2026, 2, 13, 8));
+  await page.goto('./#/');
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'Start økten' })).toBeVisible();
+});
+
 test('has a whole game the next time, and reviews it', async ({ page }) => {
   await openLastStep(page, 'Videre til partiet', { sessionDays: ['2026-01-01'] });
   await expect(page.getByText(/^Et helt parti mot /)).toBeVisible();

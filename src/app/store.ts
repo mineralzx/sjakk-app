@@ -191,10 +191,10 @@ export function dayKey(time = Date.now()): string {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 }
 
-export function recordSession() {
-  const today = dayKey();
-  if (data.sessionDays.includes(today)) return;
-  set({ sessionDays: [...data.sessionDays, today] });
+/** `day` is when the session started, also when it ends after midnight. */
+export function recordSession(day: string) {
+  if (data.sessionDays.includes(day)) return;
+  set({ sessionDays: [...data.sessionDays, day] });
   save(storage.save('sessionDays', data.sessionDays));
 }
 
